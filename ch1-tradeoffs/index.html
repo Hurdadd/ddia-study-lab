@@ -253,12 +253,14 @@
     <p>چکاوت یک <b>نقطه‌خوان</b> است: <code dir="ltr">SELECT * FROM orders WHERE id = 42</code>. یک ردیف، با کلید، در چند میلی‌ثانیه. نوشتنش هم کوچک است: یک ردیف درج می‌شود، یک وضعیت عوض می‌شود. دیتابیس باید این کار را هزاران بار در ثانیه انجام دهد و هر بار جواب تازه بدهد.</p>
     <p>گزارش یک <b>اسکن</b> است: <code dir="ltr">SELECT city, SUM(amount) FROM orders GROUP BY city</code>. میلیون‌ها ردیف، بدون کلید. ایندکس روی <code dir="ltr">city</code> اینجا کمکی نمی‌کند، چون باید همهٔ ردیف‌ها خوانده شوند؛ چیزی که کمک می‌کند ذخیره‌سازی ستونی و فشرده است.</p>
     <p class="beat-options"><b>اسم‌ها:</b> چکاوت = <b>OLTP</b> (پردازش تراکنشی)؛ گزارش = <b>OLAP</b> (پردازش تحلیلی).</p>
+    <p>تحلیلگرها با <span class="ltr">Tableau</span>، <span class="ltr">Looker</span> یا <span class="ltr">Power BI</span> کوئری می‌زنند؛ برای تحلیل بلادرنگ داخل محصول، <span class="ltr">Pinot</span>، <span class="ltr">Druid</span> و <span class="ltr">ClickHouse</span>.</p>
     <p>مارتین فاولر این الگو را <a href="https://martinfowler.com/bliki/ReportingDatabase.html" target="_blank" rel="noopener">Reporting Database</a> نامید: نیاز عملیاتی و نیاز گزارشی، اسکیمای متفاوت و الگوی دسترسی متفاوت می‌خواهند؛ وقتی تفاوت جدی شد، گزارش را به دیتابیسی جدا می‌بری که کپیِ داده با اسکیمای دیگر است.</p>
   </div>
   <div class="en">
     <p>Checkout is a <b>point read</b>: <code dir="ltr">SELECT * FROM orders WHERE id = 42</code>. One row, by key, in milliseconds. The write is small too: insert one row, update one status. The database does that thousands of times a second and returns fresh answers.</p>
     <p>The report is a <b>scan</b>: <code dir="ltr">SELECT city, SUM(amount) FROM orders GROUP BY city</code>. Millions of rows, no key. An index on <code dir="ltr">city</code> does not help, because every row has to be read; columnar, compressed storage does.</p>
     <p class="beat-options"><b>Names:</b> checkout = <b>OLTP</b> (transaction processing); report = <b>OLAP</b> (analytical processing).</p>
+    <p>Analysts query with <span class="ltr">Tableau</span>, <span class="ltr">Looker</span>, or <span class="ltr">Power BI</span>; for real-time product analytics, <span class="ltr">Pinot</span>, <span class="ltr">Druid</span>, and <span class="ltr">ClickHouse</span>.</p>
     <p>Martin Fowler named this pattern <a href="https://martinfowler.com/bliki/ReportingDatabase.html" target="_blank" rel="noopener">Reporting Database</a>: operational needs and reporting needs want different schemas and different access patterns. When the difference gets serious, reporting moves to a separate database that holds a copy of the data in a different shape.</p>
   </div>
 
@@ -312,11 +314,11 @@
 
   <h3><span class="fa">عمق: از OLTP تا تحلیل</span><span class="en">Depth: from OLTP to analytics</span></h3>
   <div class="fa">
-    <p>گزارش فقط یک <code dir="ltr">SELECT</code> نیست؛ یک زنجیره است: استخراج از چند منبع، تبدیل به یک مدل قابل‌تحلیل (fact و dimension)، بارگذاری در انبار، و بعد مصرف. به این زنجیره ETL می‌گویند؛ اگر تبدیل را بعد از بارگذاری انجام دهی، ELT است.</p>
+    <p>از اواخر دههٔ ۱۹۸۰ شرکت‌ها تحلیل را از OLTP جدا کردند و انبار داده ساختند. گزارش فقط یک <code dir="ltr">SELECT</code> نیست؛ یک زنجیره است: استخراج از چند منبع، تبدیل به یک مدل قابل‌تحلیل (fact و dimension)، بارگذاری در انبار، و بعد مصرف. به این زنجیره ETL می‌گویند؛ اگر تبدیل را بعد از بارگذاری انجام دهی، ELT است.</p>
     <p>دریاچهٔ داده همان انبار نیست: فایل خام را نگه می‌دارد و مصرف‌کننده بعداً به آن شکل می‌دهد. دریاچه انعطاف می‌خرد، به قیمت نظم و کیفیت؛ انبار نظم می‌خرد، به قیمت سختی تغییر. Reverse ETL هم نتیجهٔ تحلیل را برمی‌گرداند به ابزار عملیاتی، مثلاً یک segment به CRM.</p>
   </div>
   <div class="en">
-    <p>A report is not a <code dir="ltr">SELECT</code>; it is a chain: extract from several sources, transform into an analysis model (facts and dimensions), load it into a warehouse, then consume it. That chain is ETL; if the transform happens after loading, it is ELT.</p>
+    <p>From the late 1980s companies moved analytics off OLTP and built data warehouses. A report is not a <code dir="ltr">SELECT</code>; it is a chain: extract from several sources, transform into an analysis model (facts and dimensions), load it into a warehouse, then consume it. That chain is ETL; if the transform happens after loading, it is ELT.</p>
     <p>A data lake is not a warehouse: it keeps raw files and lets consumers shape them later. The lake buys flexibility at the price of order and quality; the warehouse buys order at the price of rigidity. Reverse ETL sends an analytical result back into an operational tool, such as a segment into a CRM.</p>
   </div>
 
@@ -361,12 +363,12 @@
 
   <div class="fa">
     <p><b>مشتق یعنی چه؟</b> هر داده‌ای که از روی دادهٔ دیگری ساخته می‌شود. مثل thumbnail یک عکس: اگر عکس اصلی را داشته باشی، thumbnail را می‌توانی از نو بسازی؛ ولی از thumbnail نمی‌توانی عکس اصلی را برگردانی. منبع، همان عکس اصلی است.</p>
-    <p>در معماری، هر داده یا <b>منبع</b> است یا <b>مشتق</b>. منبع حقیقت را نگه می‌دارد: سفارش ۴۲ در Postgres. مشتق از منبع ساخته می‌شود: کش Redis، ایندکس Elasticsearch، گزارش شبانه، feature برای مدل.</p>
+    <p>در معماری، هر داده یا <b>منبع</b> است یا <b>مشتق</b>. منبع حقیقت را نگه می‌دارد و هر واقعیت را دقیقاً یک بار (معمولاً <span class="ltr">normalized</span>): سفارش ۴۲ در Postgres. مشتق از منبع ساخته می‌شود: کش Redis، ایندکس Elasticsearch، گزارش شبانه، feature برای مدل.</p>
     <p>مشتق را می‌توان از نو ساخت، اگر منبع و ورودی‌های ساختش را داری. منبع را نمی‌توان از مشتق ساخت. امتحان ساده: اگر این کپی امروز بسوزد، از کجا بازسازی می‌شود؟</p>
   </div>
   <div class="en">
     <p><b>What does derived mean?</b> Any data built from other data. Think of a photo and its thumbnail: with the original you can regenerate the thumbnail, but from the thumbnail you cannot recover the original. The source is the original.</p>
-    <p>Every piece of data is either a <b>source</b> or <b>derived</b>. The source holds the truth: order 42 in Postgres. Derived data is built from it: a Redis cache, an Elasticsearch index, a nightly report, a feature for a model.</p>
+    <p>Every piece of data is either a <b>source</b> or <b>derived</b>. The source holds the truth, each fact exactly once (usually <span class="ltr">normalized</span>): order 42 in Postgres. Derived data is built from it: a Redis cache, an Elasticsearch index, a nightly report, a feature for a model.</p>
     <p>Derived data can be rebuilt if you still have the source and the inputs that built it. A source cannot be rebuilt from its derived copies. A simple test: if this copy burned down today, where would it be rebuilt from?</p>
   </div>
 
@@ -406,8 +408,8 @@
   <h2 class="reveal"><span class="secnum"><span class="fa">۴</span><span class="en">4</span></span> <span class="fa">چه کسی هزینهٔ خرابی را می‌دهد؟</span><span class="en">Who pays for failure?</span></h2>
   <p class="lede-sm"><span class="fa">همان حادثه یک درس دوم هم داشت: بازیابی ۱۸ ساعت طول کشید، چون دیسک‌های شبکه‌ای حدود ۶۰Mbps throttled بودند.</span><span class="en">The same incident had a second lesson: the restore took 18 hours because the network disks were throttled to roughly 60 Mbps.</span></p>
 
-  <div class="fa"><p>این عدد کل ماجرای cloud است: انعطاف‌پذیری می‌خری، ولی سرعت و کنترل را قربانی می‌کنی. <b>Cloud native</b> یعنی storage و compute را جدا کنی تا هر کدام جدا بزرگ شود، از سرویس‌های مدیریت‌شده استفاده کنی، و خرابی را به domain کوچک‌تر بشکنی. این طراحی، تیم کوچک را قادر می‌کند چیزی را اداره کند که خودش نمی‌سازد؛ ولی مجانی نیست: egress، lock-in، noisy neighbor، و کنترل کمتر روی دیسک و شبکه.</p></div>
-  <div class="en"><p>That number is the cloud trade-off in one line: you buy elasticity, and you pay with throughput and control. <b>Cloud native</b> means separating storage from compute so each can grow on its own, using managed services, and breaking failure into smaller domains. That lets a small team run something it could not build. It is not free: egress, lock-in, noisy neighbors, and less control over disks and network.</p></div>
+  <div class="fa"><p>این عدد کل ماجرای cloud است: انعطاف‌پذیری می‌خری، ولی سرعت و کنترل را قربانی می‌کنی. <b>Cloud native</b> یعنی storage و compute را جدا کنی تا هر کدام جدا بزرگ شود، از سرویس‌های مدیریت‌شده استفاده کنی، و خرابی را به domain کوچک‌تر بشکنی. این طراحی، تیم کوچک را قادر می‌کند چیزی را اداره کند که خودش نمی‌سازد؛ ولی مجانی نیست: egress، lock-in، noisy neighbor، و کنترل کمتر روی دیسک و شبکه.</p><p>مدل اقتصادی هم فرق دارد: اشتراک در سرویس به‌جای خرید سخت‌افزار و لایسنس. لایه‌بندی: IaaS (VM) پایین‌ترین لایه است؛ بالاتر object storage مثل S3/Blob/R2 و سرویس‌هایی مثل Snowflake روی S3. هر لایه بالاتر، کار کمتر ولی وابستگی بیشتر. cloud native معمولاً multitenant است: utilization بهتر، ولی noisy neighbor و isolation سخت‌تر. کتاب چهار مزیت هم می‌شمارد: performance بهتر روی همان سخت‌افزار، بازیابی سریع‌تر، scale سریع و پشتیبانی از دیتاست بزرگ‌تر.</p></div>
+  <div class="en"><p>That number is the cloud trade-off in one line: you buy elasticity, and you pay with throughput and control. <b>Cloud native</b> means separating storage from compute so each can grow on its own, using managed services, and breaking failure into smaller domains. That lets a small team run something it could not build. It is not free: egress, lock-in, noisy neighbors, and less control over disks and network.</p><p>The economic model differs too: a subscription instead of buying hardware and licensing software. On layering, IaaS (VMs) is the bottom; above it sit object storage such as S3/Blob/R2 and services such as Snowflake on S3. Each higher layer does more for you but adds dependency. Cloud-native systems are often multitenant: better utilization, but noisy neighbors and harder isolation. The book lists four advantages: better performance on the same hardware, faster recovery, faster scaling, and support for larger datasets.</p></div>
 
   <div class="diagram">
     <div class="cap"><b><span class="fa">Cloud native: ذخیره و محاسبهٔ جدا</span><span class="en">Cloud native: storage and compute separated</span></b><a class="open" href="diagrams/cloud-native.html?theme=light" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
@@ -491,6 +493,20 @@
     <article class="card"><h4>Failure isolation</h4><p>One rack or region must not take the service down. Example: two active regions.</p></article>
     <article class="card"><h4>Geography</h4><p>The user is in Tehran and the law keeps data there. Example: residency.</p></article>
   </div>
+  <div class="grid-3 fa">
+    <article class="card"><h4>توزیع ذاتی</h4><p>دو کاربر با دو دستگاه؛ ارتباط از شبکه. مثال: چت.</p></article>
+    <article class="card"><h4>درخواست بین سرویس‌ها</h4><p>داده در یک سرویس و پردازش در دیگری؛ انتقال شبکه. مثال: object storage و تابع.</p></article>
+    <article class="card"><h4>latency</h4><p>کاربر در تهران، سرور در فرانکفورت؛ نزدیکی جغرافیایی. مثال: CDN/region.</p></article>
+    <article class="card"><h4>elasticity</h4><p>بار در ساعات اداری بالا و شب کم؛ scale up/down. مثال: کمپین فروش.</p></article>
+    <article class="card"><h4>سخت‌افزار تخصصی</h4><p>object store با دیسک زیاد، تحلیل با CPU/GPU. مثال: نودهای ناهمگون.</p></article>
+  </div>
+  <div class="grid-3 en">
+    <article class="card"><h4>Inherent distribution</h4><p>Two users on two devices; the network is unavoidable. Example: chat.</p></article>
+    <article class="card"><h4>Requests between services</h4><p>Data in one service, processing in another; the network moves it. Example: object storage and a function.</p></article>
+    <article class="card"><h4>Latency</h4><p>User in Tehran, server in Frankfurt; geographic proximity. Example: CDN/region.</p></article>
+    <article class="card"><h4>Elasticity</h4><p>Busy at noon, idle at night; scale up and down. Example: a sale campaign.</p></article>
+    <article class="card"><h4>Specialized hardware</h4><p>An object store with many disks, analysis with CPU/GPU. Example: heterogeneous nodes.</p></article>
+  </div>
 
   <div class="fa"><p>مثال: برای ۳۶ گیگابایت، یک Postgres با یک replica خواندنی ساده‌تر است و معمولاً تا سال‌ها جواب می‌دهد. یک cluster شاردشده با همان داده، فقط برای اینکه «مقیاس‌پذیر» به نظر برسد، سه سیستم جدید به تیم اضافه می‌کند: routing، rebalancing و debugging.</p></div>
   <div class="en"><p>Example: for 36 GB, one Postgres with a read replica is simpler and usually works for years. A sharded cluster over the same data, added to look "scalable", brings three new systems to operate: routing, rebalancing, and debugging.</p></div>
@@ -543,12 +559,12 @@
   <div class="fa"><ul>
     <li><b>قانون:</b> GDPR از ۲۰۱۸، CCPA و EU AI Act؛ حق حذف داده و محدودیت استفاده.</li>
     <li><b>اثر اجتماعی:</b> شبکه‌های اجتماعی مصرف خبر و انتخابات را عوض می‌کنند؛ مدل‌ها دربارهٔ وام، بیمه، استخدام و اتهام تصمیم می‌گیرند.</li>
-    <li><b>حق فراموش شدن:</b> با لاگ تغییرناپذیر تضاد دارد؛ tombstone، crypto-shredding یا جدا کردن دادهٔ شخصی.</li>
+    <li><b>حق فراموش شدن:</b> با لاگ تغییرناپذیر و داده‌های مشتق/آموزش مدل تضاد دارد؛ tombstone، crypto-shredding یا جدا کردن دادهٔ شخصی.</li>
   </ul></div>
   <div class="en"><ul>
     <li><b>Law:</b> GDPR since 2018, CCPA, and the EU AI Act; the right to erasure and limits on use.</li>
     <li><b>Social impact:</b> social media shapes news and elections; models decide loans, insurance, hiring, and suspicion.</li>
-    <li><b>Right to be forgotten:</b> it clashes with an immutable log; tombstones, crypto-shredding, or keeping personal data out of the log.</li>
+    <li><b>Right to be forgotten:</b> it clashes with an immutable log and with derived/training data; tombstones, crypto-shredding, or keeping personal data out of the log.</li>
   </ul></div>
   <p class="pull"><span class="fa">حریم خصوصی، رضایت و حق اعتراض، ضمیمهٔ طراحی نیستند؛ بخشی از طراحی‌اند.</span><span class="en">Privacy, consent, and a right to challenge are part of the design, not an appendix.</span></p>
 </section>
