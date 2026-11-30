@@ -97,6 +97,7 @@
   .beat-options b{color:var(--hue-deep)}
   .beat-options p{display:block;width:100%;text-align:start;margin:.2em 0;max-width:none}
   .bridge{font-size:15px;line-height:1.9;color:var(--muted);border-inline-start:2px solid var(--line);padding-inline-start:12px;margin:6px 0 14px;max-width:64ch}
+  .diagram iframe{border:1px solid var(--line);border-radius:16px;background:var(--ground-2)}
 </style>
 </head>
 <body>
@@ -193,10 +194,11 @@
     <article class="card"><span class="tagline">Lens 3</span><h4>Failure</h4><p>Who pays for failure: you, the cloud, or the customer?</p></article>
     <article class="card"><span class="tagline">Lens 4</span><h4>Scale</h4><p>Is one machine enough, or must it be spread out? Why?</p></article>
   </div>
+  <p class="bridge"><span class="fa">نمودارها انگلیسی‌اند؛ خط «چه ببین» زیر هر نمودار، همان لحظه را به فارسی توضیح می‌دهد.</span><span class="en">The diagrams are in English; the “what to see” line under each one explains the moment in the page language.</span></p>
   <div class="diagram">
-    <div class="cap"><b><span class="fa">نقشهٔ فصل: چهار لنز و هزینهٔ هر انتخاب</span><span class="en">Chapter map: four lenses and the cost of each choice</span></b><a class="open" href="diagrams/ch1-map.html" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
-    <p class="diagram-read"><span class="fa">این نقشه چهار لنز را کنار هم می‌گذارد: بار، حقیقت، خرابی، مقیاس. از راست به چپ، هر شاخه یک تصمیم است.</span><span class="en">This map puts the four lenses side by side: workload, truth, failure, scale. Read right to left; each branch is a decision.</span></p>
-    <iframe src="diagrams/ch1-map.html" title="Chapter 1 map" loading="lazy" style="height:720px"></iframe>
+    <div class="cap"><b><span class="fa">نقشهٔ فصل: چهار لنز و هزینهٔ هر انتخاب</span><span class="en">Chapter map: four lenses and the cost of each choice</span></b><a class="open" href="diagrams/ch1-map.html?theme=light" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
+    <p class="diagram-read"><span class="fa">این نقشه همان چهار سؤالی است که تا ۵:۰۰ از خودت پرسیدی: بار، حقیقت، خرابی، مقیاس. هر شاخه یک تصمیم است؛ از راست به چپ بخوان.</span><span class="en">This is the same four questions you asked until 5:00: workload, truth, failure, scale. Each branch is a decision; read right to left.</span></p>
+    <iframe src="diagrams/ch1-map.html?theme=light&amp;embed=1" title="Chapter 1 map" loading="lazy" style="height:720px"></iframe>
   </div>
 
   <h3><span class="fa">پایه: سه چیزی که باید بدانی</span><span class="en">Basics: three things to know</span></h3>
@@ -261,9 +263,9 @@
   </div>
 
   <div class="diagram">
-    <div class="cap"><b><span class="fa">OLTP و OLAP: دو زندگی یک داده</span><span class="en">OLTP and OLAP: two lives of the same data</span></b><a class="open" href="diagrams/oltp-olap-compare.html" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
-    <p class="diagram-read"><span class="fa">ستون چپ OLTP است (چکاوت): چند ردیف با کلید. ستون راست OLAP است (گزارش): اسکن میلیون‌ها ردیف. چهار جعبهٔ پایین، چهار دلیل جداسازی‌اند.</span><span class="en">The left column is OLTP (checkout): a few rows by key. The right column is OLAP (report): a scan of millions. The four boxes at the bottom are four reasons to separate them.</span></p>
-    <iframe src="diagrams/oltp-olap-compare.html" title="OLTP vs OLAP" loading="lazy" style="height:760px"></iframe>
+    <div class="cap"><b><span class="fa">OLTP و OLAP: دو زندگی یک داده</span><span class="en">OLTP and OLAP: two lives of the same data</span></b><a class="open" href="diagrams/oltp-olap-compare.html?theme=light" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
+    <p class="diagram-read"><span class="fa">ستون سبز همان چکاوت ۳:۱۲ است: چند ردیف با کلید. ستون آبی همان گزارش است: اسکن میلیون‌ها ردیف. چهار جعبهٔ پایین، چهار دلیلی‌اند که چرا ایندکس جواب نداد.</span><span class="en">The green column is checkout at 3:12: a few rows by key. The blue column is the report: a scan of millions. The four boxes at the bottom are why an index did not help.</span></p>
+    <iframe src="diagrams/oltp-olap-compare.html?theme=light&amp;embed=1" title="OLTP vs OLAP" loading="lazy" style="height:760px"></iframe>
   </div>
 
   <h3><span class="fa">چرا یک منبع کافی نیست</span><span class="en">Why one resource is not enough</span></h3>
@@ -319,9 +321,9 @@
   </div>
 
   <div class="diagram">
-    <div class="cap"><b><span class="fa">از OLTP تا تحلیل: ETL، دریاچه، OLAP بلادرنگ و Reverse ETL</span><span class="en">From OLTP to analytics: ETL, lake, real-time OLAP, reverse ETL</span></b><a class="open" href="diagrams/etl-analytics.html" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
-    <p class="diagram-read"><span class="fa">مسیر داده از OLTP به انبار/دریاچه/OLAP و برگشت با reverse ETL. هر فلش یک hop با تأخیر و قرارداد است.</span><span class="en">The data path from OLTP to warehouse/lake/OLAP and back via reverse ETL. Every arrow is a hop with a delay and a contract.</span></p>
-    <iframe src="diagrams/etl-analytics.html" title="ETL and analytics dataflow" loading="lazy" style="height:720px"></iframe>
+    <div class="cap"><b><span class="fa">از OLTP تا تحلیل: ETL، دریاچه، OLAP بلادرنگ و Reverse ETL</span><span class="en">From OLTP to analytics: ETL, lake, real-time OLAP, reverse ETL</span></b><a class="open" href="diagrams/etl-analytics.html?theme=light" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
+    <p class="diagram-read"><span class="fa">گزارشی که ساعت ۳ شروع شد، از همین مسیر می‌آید: استخراج از OLTP، تبدیل، بارگذاری در انبار/دریاچه، و مصرف. هر فلش یک hop با تأخیر است.</span><span class="en">The report that started at 3:00 travels this path: extract from OLTP, transform, load into a warehouse/lake, then consume. Every arrow is a hop with a delay.</span></p>
+    <iframe src="diagrams/etl-analytics.html?theme=light&amp;embed=1" title="ETL and analytics dataflow" loading="lazy" style="height:720px"></iframe>
   </div>
 
   <div class="callout">
@@ -369,9 +371,9 @@
   </div>
 
   <div class="diagram">
-    <div class="cap"><b><span class="fa">منبع و مشتق: یک سفارش، سه کپی، یک حقیقت</span><span class="en">Source and derived: one order, three copies, one truth</span></b><a class="open" href="diagrams/record-derived.html" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
-    <p class="diagram-read"><span class="fa">Postgres منبع است؛ Redis، Elasticsearch و گزارش مشتق. اگر Postgres بماند، مشتق بازسازی می‌شود.</span><span class="en">Postgres is the source; Redis, Elasticsearch, and the report are derived. If Postgres survives, the derived copies rebuild.</span></p>
-    <iframe src="diagrams/record-derived.html" title="System of record vs derived data" loading="lazy" style="height:700px"></iframe>
+    <div class="cap"><b><span class="fa">منبع و مشتق: یک سفارش، سه کپی، یک حقیقت</span><span class="en">Source and derived: one order, three copies, one truth</span></b><a class="open" href="diagrams/record-derived.html?theme=light" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
+    <p class="diagram-read"><span class="fa">اگر همان شب Postgres می‌سوخت، این نمودار می‌گفت کدام کپی را می‌توان از نو ساخت: Redis، Elasticsearch و گزارش مشتق‌اند؛ Postgres منبع.</span><span class="en">If Postgres had burned down that night, this diagram would say which copy can be rebuilt: Redis, Elasticsearch, and the report are derived; Postgres is the source.</span></p>
+    <iframe src="diagrams/record-derived.html?theme=light&amp;embed=1" title="System of record vs derived data" loading="lazy" style="height:700px"></iframe>
   </div>
 
   <div class="decision">
@@ -380,9 +382,9 @@
   </div>
 
   <div class="diagram">
-    <div class="cap"><b><span class="fa">چرخهٔ عمر یک داده: ثبت، کپی مشتق، حذف</span><span class="en">Life of a datum: record, derived copies, deletion</span></b><a class="open" href="diagrams/data-lifecycle.html" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
-    <p class="diagram-read"><span class="fa">یک داده از ثبت تا کپی و حذف. حذف باید به همهٔ کپی‌ها برسد، وگرنه یک کپی حقیقت را نقض می‌کند.</span><span class="en">One datum from record to copies to deletion. Deletion has to reach every copy, or a copy contradicts the truth.</span></p>
-    <iframe src="diagrams/data-lifecycle.html" title="Life of a datum" loading="lazy" style="height:700px"></iframe>
+    <div class="cap"><b><span class="fa">چرخهٔ عمر یک داده: ثبت، کپی مشتق، حذف</span><span class="en">Life of a datum: record, derived copies, deletion</span></b><a class="open" href="diagrams/data-lifecycle.html?theme=light" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
+    <p class="diagram-read"><span class="fa">سفارش ۴۲ از ثبت تا کپی و حذف. خط حذف باید به همهٔ کپی‌ها برسد، وگرنه یک کپی حقیقت را نقض می‌کند.</span><span class="en">Order 42 from record to copies to deletion. The deletion line has to reach every copy, or a copy contradicts the truth.</span></p>
+    <iframe src="diagrams/data-lifecycle.html?theme=light&amp;embed=1" title="Life of a datum" loading="lazy" style="height:700px"></iframe>
   </div>
 
   <div class="fa"><p>حذف، همین آزمون را سخت‌تر می‌کند: اگر کاربر می‌گوید «داده‌ام را پاک کن»، کافی نیست ردیف Postgres را پاک کنی؛ کش، ایندکس، گزارش و backup هم باید قرارداد حذف داشته باشند. وگرنه یک کپی، حقیقت را نقض می‌کند.</p></div>
@@ -408,9 +410,9 @@
   <div class="en"><p>That number is the cloud trade-off in one line: you buy elasticity, and you pay with throughput and control. <b>Cloud native</b> means separating storage from compute so each can grow on its own, using managed services, and breaking failure into smaller domains. That lets a small team run something it could not build. It is not free: egress, lock-in, noisy neighbors, and less control over disks and network.</p></div>
 
   <div class="diagram">
-    <div class="cap"><b><span class="fa">Cloud native: ذخیره و محاسبهٔ جدا</span><span class="en">Cloud native: storage and compute separated</span></b><a class="open" href="diagrams/cloud-native.html" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
-    <p class="diagram-read"><span class="fa">storage و compute جدا؛ هر کدام جدا بزرگ می‌شود و خرابی به domain کوچک‌تر می‌شکند.</span><span class="en">Storage and compute are separate; each grows on its own, and failure breaks into smaller domains.</span></p>
-    <iframe src="diagrams/cloud-native.html" title="Cloud native data system" loading="lazy" style="height:720px"></iframe>
+    <div class="cap"><b><span class="fa">Cloud native: ذخیره و محاسبهٔ جدا</span><span class="en">Cloud native: storage and compute separated</span></b><a class="open" href="diagrams/cloud-native.html?theme=light" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
+    <p class="diagram-read"><span class="fa">دیسک ۶۰Mbps همان لایهٔ storage است. این نمودار نشان می‌دهد چرا storage و compute جدا شده‌اند و خرابی چطور کوچک می‌شود.</span><span class="en">The 60 Mbps disk is the storage layer. This diagram shows why storage and compute are separated, and how failure gets smaller.</span></p>
+    <iframe src="diagrams/cloud-native.html?theme=light&amp;embed=1" title="Cloud native data system" loading="lazy" style="height:720px"></iframe>
   </div>
 
   <h3><span class="fa">ابر یا خودمیزبان؟</span><span class="en">Cloud or self-hosted?</span></h3>
@@ -438,9 +440,9 @@
   </div>
 
   <div class="diagram">
-    <div class="cap"><b><span class="fa">بساز یا بخر: طیف برون‌سپاری</span><span class="en">Build or buy: the outsourcing spectrum</span></b><a class="open" href="diagrams/build-buy-spectrum.html" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
-    <p class="diagram-read"><span class="fa">طیف بساز/بخر: از self-host تا managed. هر قدم کنترل را کم و عملیات را کم می‌کند.</span><span class="en">The build/buy spectrum: from self-hosted to managed. Each step trades control for less operations.</span></p>
-    <iframe src="diagrams/build-buy-spectrum.html" title="Build or buy spectrum" loading="lazy" style="height:700px"></iframe>
+    <div class="cap"><b><span class="fa">بساز یا بخر: طیف برون‌سپاری</span><span class="en">Build or buy: the outsourcing spectrum</span></b><a class="open" href="diagrams/build-buy-spectrum.html?theme=light" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
+    <p class="diagram-read"><span class="fa">تصمیم ۴:۱۰ دربارهٔ دیسک، بخشی از همین طیف است: از self-host تا managed. هر قدم کنترل را کم و عملیات را کم می‌کند.</span><span class="en">The 4:10 disk decision sits on this spectrum: from self-hosted to managed. Each step trades control for less operations.</span></p>
+    <iframe src="diagrams/build-buy-spectrum.html?theme=light&amp;embed=1" title="Build or buy spectrum" loading="lazy" style="height:700px"></iframe>
   </div>
 
   <div class="decision">
@@ -474,9 +476,9 @@
   <div class="en"><p>36 GB fits on a modern server; the book points to single-node databases such as DuckDB, SQLite, and KùzuDB. So why distribute? Distribution buys three things: throughput beyond one box, failure isolation, and geography. It costs three things: partial failure, retries and idempotency, and harder observability.</p></div>
 
   <div class="diagram">
-    <div class="cap"><b><span class="fa">اول یک ماشین: کِی توزیع کنیم؟</span><span class="en">Single node first: when to distribute</span></b><a class="open" href="diagrams/distribution-decision.html" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
-    <p class="diagram-read"><span class="fa">درخت تصمیم: تا وقتی یک ماشین جواب می‌دهد، یک ماشین. توزیع فقط برای throughput، failure isolation یا geography.</span><span class="en">The decision tree: while one machine works, one machine. Distribute only for throughput, failure isolation, or geography.</span></p>
-    <iframe src="diagrams/distribution-decision.html" title="Distribution decision" loading="lazy" style="height:700px"></iframe>
+    <div class="cap"><b><span class="fa">اول یک ماشین: کِی توزیع کنیم؟</span><span class="en">Single node first: when to distribute</span></b><a class="open" href="diagrams/distribution-decision.html?theme=light" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
+    <p class="diagram-read"><span class="fa">۳۶ گیگابایت همان عددی است که در ۴:۳۰ حساب کردی. این درخت می‌گوید تا وقتی یک ماشین جواب می‌دهد، توزیع نکن.</span><span class="en">36 GB is the number you calculated at 4:30. This tree says: while one machine works, do not distribute.</span></p>
+    <iframe src="diagrams/distribution-decision.html?theme=light&amp;embed=1" title="Distribution decision" loading="lazy" style="height:700px"></iframe>
   </div>
 
   <div class="grid-3 fa">
