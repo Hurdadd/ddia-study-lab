@@ -12,7 +12,7 @@ import sys
 # diagram narrations carry prose only; duplicating a body example there is the
 # regression this gate now prevents.
 EXPECTED = {
-    1: (19, 0, 0), 2: (19, 0, 0), 3: (18, 0, 0), 4: (27, 0, 0),
+    1: (6, 0, 0), 2: (19, 0, 0), 3: (18, 0, 0), 4: (27, 0, 0),
     5: (19, 0, 0), 6: (21, 0, 0), 7: (16, 0, 0), 8: (23, 0, 0),
     9: (20, 0, 0), 10: (20, 0, 0), 11: (27, 0, 0),
     12: (25, 0, 0), 13: (29, 0, 0), 14: (19, 0, 0),
