@@ -98,6 +98,34 @@
   .beat-options p{display:block;width:100%;text-align:start;margin:.2em 0;max-width:none}
   .bridge{font-size:15px;line-height:1.9;color:var(--muted);border-inline-start:2px solid var(--line);padding-inline-start:12px;margin:6px 0 14px;max-width:64ch}
   .diagram iframe{border:1px solid var(--line);border-radius:16px;background:var(--ground-2)}
+  .cloudmap{background:var(--ground-2);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:18px 0}
+  .cloudmap figcaption{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.8}
+  .lane{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;direction:ltr}
+  .node{flex:1 1 150px;min-width:140px;background:var(--ground);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+  .node b{font-size:12.5px;color:var(--ink)}
+  .node span{font-size:11.5px;color:var(--muted);line-height:1.5}
+  .node.warn{border-color:var(--hue-deep);background:#fff1e8}
+  .arr{align-self:center;color:var(--hue-deep);font-weight:900}
+  .layers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+  .layers div{background:var(--ground);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+  .layers b{font-size:12px}
+  .layers span{font-size:11px;color:var(--muted);line-height:1.45}
+  .cluster-compare{background:var(--ground-2);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:18px 0}
+  .cluster-compare figcaption{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.8}
+  .cluster-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .cluster-grid .panel{background:var(--ground);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .cluster-grid h4{margin:0 0 10px;font-size:15px}
+  .diagram-row{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;direction:ltr}
+  .node{background:var(--ground-2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;display:flex;flex-direction:column;gap:2px}
+  .node span{font-size:11px;color:var(--muted)}
+  .node.primary{border-color:#2e7d54;background:#eef7f1}
+  .node.replica{border-color:#3b5fc0;background:#eef2ff}
+  .node.router{background:var(--ground-3);font-weight:800;margin-bottom:8px}
+  .shards{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;direction:ltr}
+  .shard{background:var(--ground-2);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12px;display:flex;flex-direction:column;gap:2px}
+  .shard span{font-size:10.5px;color:var(--muted)}
+  @media(max-width:760px){.cluster-grid{grid-template-columns:1fr}}
+  @media(max-width:700px){.layers{grid-template-columns:1fr 1fr}.node{flex:1 1 100%}}
   .exercise{background:var(--ground-2);border:1px solid var(--line);border-top:3px solid var(--hue);border-radius:16px;padding:16px 18px;margin:0 0 14px}
   .exercise .tag{display:inline-block;font-size:11.5px;font-weight:800;color:var(--hue-deep);background:var(--ground-3);padding:3px 9px;border-radius:999px;margin-bottom:6px}
   .exercise h3{margin:2px 0 8px;font-size:1.08rem}
@@ -431,10 +459,80 @@
   <span id="s3"></span>
   <span class="kicker"><span class="fa">لنز ۳ · خرابی</span><span class="en">Lens 3 · failure</span></span>
   <h2 class="reveal"><span class="secnum"><span class="fa">۴</span><span class="en">4</span></span> <span class="fa">چه کسی هزینهٔ خرابی را می‌دهد؟</span><span class="en">Who pays for failure?</span></h2>
-  <p class="lede-sm"><span class="fa">همان حادثه یک درس دوم هم داشت: بازیابی ۱۸ ساعت طول کشید، چون دیسک‌های شبکه‌ای حدود ۶۰Mbps throttled بودند.</span><span class="en">The same incident had a second lesson: the restore took 18 hours because the network disks were throttled to roughly 60 Mbps.</span></p>
+  <p class="lede-sm"><span class="fa">این بخش دربارهٔ هزینهٔ خرابی است، ولی با یک سوءتفاهم شروع می‌کنیم: «دیسک شبکه‌ای» هارد نیست. بازیابی ۱۸ ساعتهٔ GitLab از همین تفاوت آمد.</span><span class="en">This section is about the cost of failure, but it starts with a misunderstanding: a “network disk” is not a hard drive. GitLab's 18-hour restore came from that difference.</span></p>
 
-  <div class="fa"><p>این عدد کل ماجرای cloud است: انعطاف‌پذیری می‌خری، ولی سرعت و کنترل را قربانی می‌کنی. <b>Cloud native</b> یعنی storage و compute را جدا کنی تا هر کدام جدا بزرگ شود، از سرویس‌های مدیریت‌شده استفاده کنی، و خرابی را به domain کوچک‌تر بشکنی. این طراحی، تیم کوچک را قادر می‌کند چیزی را اداره کند که خودش نمی‌سازد؛ ولی مجانی نیست: egress، lock-in، noisy neighbor، و کنترل کمتر روی دیسک و شبکه.</p><p>مدل اقتصادی هم فرق دارد: اشتراک در سرویس به‌جای خرید سخت‌افزار و لایسنس. لایه‌بندی: IaaS (VM) پایین‌ترین لایه است؛ بالاتر object storage مثل S3/Blob/R2 و سرویس‌هایی مثل Snowflake روی S3. هر لایه بالاتر، کار کمتر ولی وابستگی بیشتر. cloud native معمولاً multitenant است: utilization بهتر، ولی noisy neighbor و isolation سخت‌تر. کتاب چهار مزیت هم می‌شمارد: performance بهتر روی همان سخت‌افزار، بازیابی سریع‌تر، scale سریع و پشتیبانی از دیتاست بزرگ‌تر.</p></div>
-  <div class="en"><p>That number is the cloud trade-off in one line: you buy elasticity, and you pay with throughput and control. <b>Cloud native</b> means separating storage from compute so each can grow on its own, using managed services, and breaking failure into smaller domains. That lets a small team run something it could not build. It is not free: egress, lock-in, noisy neighbors, and less control over disks and network.</p><p>The economic model differs too: a subscription instead of buying hardware and licensing software. On layering, IaaS (VMs) is the bottom; above it sit object storage such as S3/Blob/R2 and services such as Snowflake on S3. Each higher layer does more for you but adds dependency. Cloud-native systems are often multitenant: better utilization, but noisy neighbors and harder isolation. The book lists four advantages: better performance on the same hardware, faster recovery, faster scaling, and support for larger datasets.</p></div>
+  <figure class="cloudmap">
+    <figcaption><b><span class="fa">همان بازیابی GitLab، در لایه‌های ابر</span><span class="en">The GitLab restore, across cloud layers</span></b> — <span class="fa">از snapshot ساعت ۱۷:۲۰ تا ۱۸ ساعت بعد.</span><span class="en">from the 17:20 snapshot to 18 hours later.</span></figcaption>
+    <div class="lane" dir="ltr">
+      <div class="node"><b>17:20 snapshot</b><span><span class="fa">تنها کپی سالم</span><span class="en">only healthy copy</span></span></div>
+      <span class="arr">→</span>
+      <div class="node"><b>restore job</b><span><span class="fa">کپی داده</span><span class="en">copy the data</span></span></div>
+      <span class="arr">→</span>
+      <div class="node warn"><b>network disk</b><span>~60 Mbps ≈ 7.5 MB/s</span></div>
+      <span class="arr">→</span>
+      <div class="node"><b>18 hours</b><span><span class="fa">بازیابی GitLab</span><span class="en">GitLab restore</span></span></div>
+    </div>
+    <div class="layers">
+      <div><b>IaaS</b><span><span class="fa">VM خام؛ خودت مدیر</span><span class="en">raw VM; you manage it</span></span></div>
+      <div><b>virtual disk</b><span><span class="fa">EBS؛ هر I/O از شبکه</span><span class="en">EBS; every I/O is a network call</span></span></div>
+      <div><b>object storage</b><span><span class="fa">S3/Blob/R2؛ فایل روی HTTP</span><span class="en">S3/Blob/R2; files over HTTP</span></span></div>
+      <div><b>higher service</b><span><span class="fa">Snowflake/BigQuery؛ بیشتر مدیریت‌شده</span><span class="en">Snowflake/BigQuery; more managed</span></span></div>
+    </div>
+  </figure>
+
+  <h3><span class="fa">۶۰Mbps یعنی چه؟ (و دیسک شبکه‌ای با هارد چه فرقی دارد)</span><span class="en">What does 60 Mbps mean? (and how a network disk differs from a hard drive)</span></h3>
+  <div class="fa">
+    <p><b>۶۰Mbps</b> یعنی ۶۰ مگابیت بر ثانیه، حدود <b>۷.۵ مگابایت بر ثانیه</b>. این عدد سرعت هارد نیست؛ سقف پهنای باند یک سرویس است.</p>
+    <p><b>دیسک محلی</b> (NVMe یا SSD) مستقیم روی همان ماشین است. <b>دیسک شبکه‌ای</b> (EBS در AWS، Azure Disk، Persistent Disk در GCP) یک سرویس جداگانه است که رفتار یک دیسک را شبیه‌سازی می‌کند: می‌توانی آن را از یک ماشین جدا کنی و به ماشین دیگری ببندی، ولی هر خواندن/نوشتنش از شبکه می‌گذرد. برای همین کندتر است و به شبکه حساس است.</p>
+    <p><b>مثال:</b> ۳۰۰ گیگابایت داده با ۷.۵ مگابایت بر ثانیه در حالت ایدئال حدود ۱۱ ساعت است؛ با overhead و نوسان شبکه، ۱۸ ساعت. GitLab هم از همان snapshot ساعت ۱۷:۲۰ روی همین نوع دیسک بازیابی کرد.</p>
+  </div>
+  <div class="en">
+    <p><b>60 Mbps</b> means 60 megabits per second, about <b>7.5 megabytes per second</b>. That is not disk speed; it is the bandwidth cap of a service.</p>
+    <p>A <b>local disk</b> (NVMe or SSD) sits on the same machine. A <b>network disk</b> (AWS EBS, Azure Disk, GCP Persistent Disk) is a separate service that emulates a disk: you can detach it from one machine and attach it to another, but every read and write goes over the network. That makes it slower and sensitive to network glitches.</p>
+    <p><b>Example:</b> 300 GB at 7.5 MB/s is about 11 hours at best; with overhead and network variance, 18 hours. GitLab restored from the 17:20 snapshot onto exactly this kind of disk.</p>
+  </div>
+
+  <h3><span class="fa">ابر چه می‌فروشد و چه می‌گیرد؟</span><span class="en">What does the cloud sell, and what does it take?</span></h3>
+  <div class="fa">
+    <p><b>می‌فروشد:</b> انعطاف (هر لحظه بزرگ/کوچک کن)، سرویس مدیریت‌شده (کسی دیسک عوض نمی‌کند)، و جدایی storage از compute (هر کدام جدا رشد کند). <b>Cloud native</b> یعنی همین طراحی، نه فقط اجرای نرم‌افزار روی یک VM.</p>
+    <p><b>می‌گیرد:</b> <b>egress</b> (پول داده‌ای که از ابر بیرون می‌رود)، <b>lock-in</b> (APIها فرق دارند و مهاجرت گران است)، <b>noisy neighbor</b> (همسایهٔ پرمصرف روی سخت‌افزار مشترک)، و <b>control</b> (به دیسک فیزیکی، لاگ و تنظیمات شبکه دسترسی کامل نداری).</p>
+    <p>پس ۶۰Mbps یک عدد تصادفی نیست: همان «control و سرعت» است که در ازای انعطاف می‌دهی.</p>
+  </div>
+  <div class="en">
+    <p><b>It sells:</b> elasticity (grow or shrink at any moment), managed services (no one swaps a disk), and separation of storage from compute (each grows on its own). <b>Cloud native</b> means that design, not just running software on a VM.</p>
+    <p><b>It takes:</b> <b>egress</b> (you pay for data leaving), <b>lock-in</b> (APIs differ and migration is expensive), <b>noisy neighbor</b> (a busy tenant on shared hardware), and <b>control</b> (no full access to the physical disk, logs, or network settings).</p>
+    <p>So 60 Mbps is not a random number: it is the speed and control you trade for elasticity.</p>
+  </div>
+
+  <h3><span class="fa">لایه‌ها: از VM تا سرویس بالاتر</span><span class="en">Layers: from a VM to a higher-level service</span></h3>
+  <div class="fa"><p><b>IaaS</b> پایین‌ترین لایه است: یک VM که خودت مدیرش هستی. بالاتر <b>دیسک مجازی</b> (EBS) است: دیسک شبکه‌ای. بالاتر <b>object storage</b> (S3/Blob/R2): فایل را با HTTP می‌خوانی و provider آن را روی چند ماشین پخش می‌کند. بالاتر سرویس‌هایی مثل Snowflake که روی همان S3 ساخته شده‌اند. هر لایه بالاتر، کار کمتر ولی وابستگی بیشتر.</p></div>
+  <div class="en"><p><b>IaaS</b> is the bottom: a VM you manage. Above it is a <b>virtual disk</b> (EBS): a network disk. Above that is <b>object storage</b> (S3/Blob/R2): you read files over HTTP and the provider spreads them across machines. Above that are services such as Snowflake, built on S3. Each higher layer does more for you but adds dependency.</p></div>
+
+  <h3><span class="fa">multitenancy: سود و ریسک</span><span class="en">Multitenancy: the benefit and the risk</span></h3>
+  <div class="fa"><p>چند مشتری روی همان سخت‌افزار: utilization بهتر و هزینهٔ کمتر، ولی همسایهٔ پرمصرف می‌تواند عملکرد تو را خراب کند و isolation سخت‌تر می‌شود. برای همین ابر VM جدا، رمزنگاری و سهمیه (quota) می‌دهد.</p></div>
+  <div class="en"><p>Many customers on the same hardware: better utilization and lower cost, but a busy neighbor can hurt your performance and isolation gets harder. That is why clouds offer separate VMs, encryption, and quotas.</p></div>
+
+  <h3><span class="fa">واژه‌نامهٔ این بخش</span><span class="en">Glossary for this section</span></h3>
+  <div class="grid-2 fa">
+    <article class="card"><h4>network disk (EBS)</h4><p>دیسکی که سرویس جداگانه‌اش می‌دهد؛ جدا/وصل می‌شود، ولی هر I/O از شبکه می‌گذرد.</p></article>
+    <article class="card"><h4>egress</h4><p>هزینهٔ داده‌ای که از ابر بیرون می‌رود؛ معمولاً گران‌تر از ورود داده.</p></article>
+    <article class="card"><h4>lock-in</h4><p>وابستگی به APIها و سرویس‌های یک provider؛ مهاجرت را گران می‌کند.</p></article>
+    <article class="card"><h4>noisy neighbor</h4><p>مشتری پرمصرف روی سخت‌افزار مشترک، عملکرد تو را پایین می‌آورد.</p></article>
+    <article class="card"><h4>multitenancy</h4><p>چند مشتری روی یک منبع مشترک؛ سود در هزینه، ریسک در isolation.</p></article>
+    <article class="card"><h4>cloud native</h4><p>طراحی برای ابر: storage/compute جدا، سرویس مدیریت‌شده، خرابی کوچک‌تر.</p></article>
+    <article class="card"><h4>IaaS</h4><p>VM خام؛ provider سخت‌افزار را می‌دهد، مدیریت با توست.</p></article>
+    <article class="card"><h4>object storage</h4><p>S3/Blob/R2؛ فایل روی HTTP، مقیاس خودکار، بدون فایل‌سیستم سنتی.</p></article>
+  </div>
+  <div class="grid-2 en">
+    <article class="card"><h4>network disk (EBS)</h4><p>A disk provided as a separate service; detachable, but every I/O crosses the network.</p></article>
+    <article class="card"><h4>egress</h4><p>The cost of data leaving the cloud; usually more expensive than ingress.</p></article>
+    <article class="card"><h4>lock-in</h4><p>Dependence on one provider's APIs and services; migration gets expensive.</p></article>
+    <article class="card"><h4>noisy neighbor</h4><p>A busy tenant on shared hardware drags your performance down.</p></article>
+    <article class="card"><h4>multitenancy</h4><p>Many customers on one shared resource; cheaper, but harder isolation.</p></article>
+    <article class="card"><h4>cloud native</h4><p>Designed for the cloud: separate storage/compute, managed services, smaller failure domains.</p></article>
+    <article class="card"><h4>IaaS</h4><p>A raw VM: the provider supplies hardware, you run it.</p></article>
+    <article class="card"><h4>object storage</h4><p>S3/Blob/R2: files over HTTP, automatic scale, no traditional filesystem.</p></article>
+  </div>
 
   <div class="diagram">
     <div class="cap"><b><span class="fa">Cloud native: ذخیره و محاسبهٔ جدا</span><span class="en">Cloud native: storage and compute separated</span></b><a class="open" href="diagrams/cloud-native.html?theme=light" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
@@ -535,6 +633,68 @@
 
   <div class="fa"><p>مثال: برای ۳۶ گیگابایت، یک Postgres با یک replica خواندنی ساده‌تر است و معمولاً تا سال‌ها جواب می‌دهد. یک cluster شاردشده با همان داده، فقط برای اینکه «مقیاس‌پذیر» به نظر برسد، سه سیستم جدید به تیم اضافه می‌کند: routing، rebalancing و debugging.</p></div>
   <div class="en"><p>Example: for 36 GB, one Postgres with a read replica is simpler and usually works for years. A sharded cluster over the same data, added to look "scalable", brings three new systems to operate: routing, rebalancing, and debugging.</p></div>
+
+  <figure class="cluster-compare">
+    <figcaption><b><span class="fa">همان ۳۶ گیگابایت، دو چیدمان</span><span class="en">The same 36 GB, two layouts</span></b> — <span class="fa">یک Postgres با replica، در برابر سه شارد.</span><span class="en">one Postgres with a replica versus three shards.</span></figcaption>
+    <div class="cluster-grid">
+      <div class="panel">
+        <h4><span class="fa">Postgres + یک replica</span><span class="en">Postgres + one replica</span></h4>
+        <div class="diagram-row">
+          <div class="node">Client</div>
+          <div class="node primary">Primary<span>36 GB</span></div>
+          <div class="node replica">Replica<span>36 GB</span></div>
+        </div>
+        <ul class="fa">
+          <li>یک نسخهٔ کامل روی primary، یک کپی روی replica.</li>
+          <li>نوشتن فقط روی primary؛ خواندن از replica.</li>
+          <li>failover: replica را promote کن.</li>
+          <li>سقف: یک primary برای نوشتن.</li>
+        </ul>
+        <ul class="en">
+          <li>One full copy on the primary, one on the replica.</li>
+          <li>Writes go to the primary; reads come from the replica.</li>
+          <li>Failover: promote the replica.</li>
+          <li>Ceiling: one primary for writes.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4><span class="fa">کلاستر شاردشده (۳ شارد)</span><span class="en">Sharded cluster (3 shards)</span></h4>
+        <div class="node router">Router / Coordinator</div>
+        <div class="shards">
+          <div class="shard"><b>Shard 1</b><span><span class="fa">primary + replica</span><span class="en">primary + replica</span></span></div>
+          <div class="shard"><b>Shard 2</b><span><span class="fa">primary + replica</span><span class="en">primary + replica</span></span></div>
+          <div class="shard"><b>Shard 3</b><span><span class="fa">primary + replica</span><span class="en">primary + replica</span></span></div>
+        </div>
+        <ul class="fa">
+          <li>داده با یک کلید (مثلاً <span class="ltr">customer_id</span>) به سه شارد تقسیم می‌شود.</li>
+          <li>هر شارد primary و replica خودش را دارد.</li>
+          <li>خواندن و نوشتن پخش می‌شود.</li>
+          <li>هزینه: router، rebalancing، cross-shard query، تراکنش توزیع‌شده.</li>
+        </ul>
+        <ul class="en">
+          <li>Data is split by a key (say <span class="ltr">customer_id</span>) across three shards.</li>
+          <li>Each shard has its own primary and replica.</li>
+          <li>Reads and writes spread out.</li>
+          <li>Cost: router, rebalancing, cross-shard queries, distributed transactions.</li>
+        </ul>
+      </div>
+    </div>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th><span class="fa">معیار</span><span class="en">Criterion</span></th><th><span class="fa">Postgres + replica</span><span class="en">Postgres + replica</span></th><th><span class="fa">۳ شارد</span><span class="en">3 shards</span></th></tr></thead>
+      <tbody>
+        <tr><td><span class="fa">داده</span><span class="en">Data</span></td><td><span class="fa">یک دیتاست ۳۶GB</span><span class="en">one 36 GB dataset</span></td><td><span class="fa">سه تکهٔ ~۱۲GB</span><span class="en">three ~12 GB pieces</span></td></tr>
+        <tr><td><span class="fa">نوشتن</span><span class="en">Writes</span></td><td><span class="fa">یک primary</span><span class="en">one primary</span></td><td><span class="fa">سه primary</span><span class="en">three primaries</span></td></tr>
+        <tr><td><span class="fa">خواندن</span><span class="en">Reads</span></td><td><span class="fa">replica</span><span class="en">replica</span></td><td><span class="fa">replica به‌ازای هر شارد</span><span class="en">a replica per shard</span></td></tr>
+        <tr><td><span class="fa">پیچیدگی</span><span class="en">Complexity</span></td><td><span class="fa">کم</span><span class="en">low</span></td><td><span class="fa">router، rebalance، cross-shard</span><span class="en">router, rebalance, cross-shard</span></td></tr>
+        <tr><td><span class="fa">failover</span><span class="en">Failover</span></td><td><span class="fa">promote replica</span><span class="en">promote replica</span></td><td><span class="fa">به‌ازای هر شارد + rebalance</span><span class="en">per shard + rebalance</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="decision"><div class="fa"><p><b>تصمیم:</b> اگر ۳۶ گیگابایت و نوشتن حدود ۱٬۰۰۰ در ثانیه است، Postgres + replica کافی است. شارد وقتی معنا دارد که از سقف نوشتن یک primary گذشتی، یا residency/geo واقعاً توزیع را اجباری کرد — همان چیزی که در تمرین ۲ با ۲M سفارش در روز و اوج ۱۰ برابر می‌سنجی.</p></div><div class="en"><p><b>The decision:</b> for 36 GB and about 1,000 writes/s, Postgres + a replica is enough. Sharding makes sense when you exceed one primary's write ceiling, or residency/geo truly forces distribution — exactly what exercise 2 tests with 2M orders/day and a 10× peak.</p></div></div>
 
   <section class="concept-lab" id="try-rpc" data-lab="rpc" data-chapter="1">
     <h3><span class="en">A call that can disappear</span><span class="fa">فراخوانی که می‌تواند گم شود</span></h3>
