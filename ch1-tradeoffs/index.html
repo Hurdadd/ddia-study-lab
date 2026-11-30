@@ -79,6 +79,19 @@
   .doc-hero{position:relative}
   .doc-hero::before{content:"";position:absolute;inset-inline-end:-8%;top:-18%;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe08a 0%,rgba(255,224,138,0) 70%);opacity:.55;pointer-events:none;z-index:0}
   .doc-hero > *{position:relative;z-index:1}
+  .beats{margin:8px 0 0}
+  .beat,.doc .technical-example.beat{position:relative;margin:0 0 4px;padding:10px 20px 14px;background:transparent;border:0;border-inline-start:2px solid var(--line);border-radius:0;box-shadow:none}
+  .beat::before{content:"";position:absolute;inset-inline-start:-6px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--hue-deep)}
+  .beat time{font-family:var(--font-mono);font-size:12px;color:var(--hue-deep);letter-spacing:.04em}
+  .beat h3{margin:2px 0 6px;font-size:1.08rem}
+  .beat p{font-size:15.5px;line-height:1.9;color:var(--muted);margin:.25em 0;max-width:62ch}
+  .jump{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 6px}
+  .jump .fa,.jump .en{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .jump-label{font-size:12px;font-weight:800;color:var(--muted);margin-inline-end:4px}
+  .jump-chip{display:inline-flex;flex-direction:column;gap:1px;min-width:64px;padding:7px 11px;border:1px solid var(--line);border-radius:12px;background:var(--ground-2);text-decoration:none;line-height:1.35}
+  .jump-chip b{font-family:var(--font-mono);font-size:12px;color:var(--hue-deep);font-weight:700}
+  .jump-chip span{font-size:12.5px;color:var(--muted)}
+  .jump-chip:hover{border-color:var(--hue-deep);background:var(--ground-3)}
 </style>
 </head>
 <body>
@@ -88,7 +101,6 @@
   <a class="wordmark" href="../index.html">DDIA<em>·</em><span class="fa">مطالعه</span><span class="en">STUDY</span></a>
   <nav class="topnav">
     <a href="../index.html"><span class="fa">نقشه راه</span><span class="en">Roadmap</span></a>
-    <a href="full.html"><span class="fa">نسخهٔ کامل</span><span class="en">Full reference</span></a>
     <a href="../ch2-nonfunctional/index.html"><span class="fa">فصل بعد</span><span class="en">Next chapter</span></a>
     <a href="../glossary/index.html"><span class="fa">واژه‌نامه</span><span class="en">Glossary</span></a>
   </nav>
@@ -111,16 +123,10 @@
     <span class="chip"><b><span class="fa">بعد</span><span class="en">after</span></b> <span class="fa">اولین تصمیم</span><span class="en">first decision</span></span>
   </div>
   <div class="meta-row reveal">
-    <span><b><span class="fa">نسخهٔ روایی</span><span class="en">Narrative edition</span></b></span><span class="dot">·</span>
     <span><span class="fa">۱۰ بخش · ۸ نمودار · ۳ لَب · حدود ۳۰ دقیقه</span><span class="en">10 parts · 8 diagrams · 3 labs · about 30 min</span></span><span class="dot">·</span>
     <span><span class="fa">یک حادثهٔ واقعی، چهار تصمیم</span><span class="en">One real incident, four decisions</span></span>
   </div>
 </section>
-
-<div class="draft-banner">
-  <div class="fa"><b>نسخهٔ روایی.</b> نسخهٔ کامل و مرجع (۲۴ پرسش، واژه‌نامه و مثال‌های بیشتر) <a href="full.html">اینجاست</a>. این نسخه همهٔ نمودارها و لَب‌ها را دارد و عمق را به فصل‌های بعد وصل می‌کند.</div>
-  <div class="en"><b>Narrative edition.</b> The full reference (24 questions, glossary, more examples) is <a href="full.html">here</a>. This edition keeps every diagram and lab and connects the depth to later chapters.</div>
-</div>
 
 <div class="doc-wrap">
 <nav class="toc">
@@ -133,10 +139,11 @@
   <a href="#machine"><span class="fa">۵. یک ماشین یا چند؟</span><span class="en">5. One or many?</span></a>
   <a href="#society"><span class="fa">۶. سؤال پشت سؤال</span><span class="en">6. Behind the question</span></a>
   <a href="#close"><span class="fa">۷. برگشت به ۳:۱۲</span><span class="en">7. Back to 3:12</span></a>
-  <a href="#beyond"><span class="fa">۸. فراتر از فصل ۱</span><span class="en">8. Beyond chapter 1</span></a>
-  <a href="#deep"><span class="fa">۹. عمق بیشتر</span><span class="en">9. Deep dives</span></a>
-  <a href="#interview"><span class="fa">۱۰. مصاحبه</span><span class="en">10. Interview</span></a>
-  <a href="#exercises"><span class="fa">۱۱. تمرین‌ها</span><span class="en">11. Exercises</span></a>
+  <a href="#examples"><span class="fa">۸. همان شب، شش تصمیم</span><span class="en">8. The same night, six decisions</span></a>
+  <a href="#beyond"><span class="fa">۹. فراتر از فصل ۱</span><span class="en">9. Beyond chapter 1</span></a>
+  <a href="#deep"><span class="fa">۱۰. عمق بیشتر</span><span class="en">10. Deep dives</span></a>
+  <a href="#interview"><span class="fa">۱۱. مصاحبه</span><span class="en">11. Interview</span></a>
+  <a href="#exercises"><span class="fa">۱۲. تمرین‌ها</span><span class="en">12. Exercises</span></a>
 </nav>
 
 <main class="doc">
@@ -497,68 +504,125 @@
 </section>
 
 <section id="examples">
-  <span class="kicker"><span class="fa">مثال</span><span class="en">Worked examples</span></span>
-  <h2 class="reveal"><span class="secnum"><span class="fa">۸</span><span class="en">8</span></span> <span class="fa">شش مثال فنی</span><span class="en">Six worked examples</span></h2>
-  <div id="chapter-examples" class="decision">
-    <div class="fa"><p><b>فهرست مثال‌ها:</b> <a href="#example-ch1-1">ایندکس و گزارش</a> · <a href="#example-ch1-2">replica و تازگی</a> · <a href="#example-ch1-3">GitLab و کپی</a> · <a href="#example-ch1-4">۶۰Mbps و بازیابی</a> · <a href="#example-ch1-5">۳۶ گیگابایت</a> · <a href="#example-ch1-6">حذف در چهار کپی</a></p></div>
-    <div class="en"><p><b>Index:</b> <a href="index.html#example-ch1-1">index and report</a> · <a href="index.html#example-ch1-2">replica and freshness</a> · <a href="index.html#example-ch1-3">GitLab and the copy</a> · <a href="index.html#example-ch1-4">60 Mbps and restore</a> · <a href="index.html#example-ch1-5">36 GB</a> · <a href="index.html#example-ch1-6">deletion across four copies</a></p></div>
-  </div>
-  <div class="fa">
-    <div class="technical-example concept-example callout" data-example-version="technical-v2" id="example-ch1-1">
-      <p class="example-title"><b>مثال ۱: ایندکس روی گزارش</b></p>
-      <p data-example-part="setup"><b>وضعیت اولیه:</b> جدول سفارش ۱۸۰ میلیون ردیف دارد و گزارش <code dir="ltr">GROUP BY city</code> سه ثانیه طول می‌کشد.</p>
-      <p data-example-part="steps"><b>قدم‌ها:</b> ایندکس روی <code dir="ltr">city</code> می‌سازی؛ گزارش باید هر ۱۸۰ میلیون ردیف را جمع بزند، پس ایندکس فقط مسیر رسیدن به ردیف‌ها را عوض می‌کند، نه حجم خواندن.</p>
-      <p data-example-part="result"><b>نتیجه:</b> ایندکس معمولی اینجا کمکی نمی‌کند؛ ذخیره‌سازی ستونی یا یک کپی تحلیلی جواب است.</p>
+  <span class="kicker"><span class="fa">روایت</span><span class="en">The night, continued</span></span>
+  <h2 class="reveal"><span class="secnum"><span class="fa">۸</span><span class="en">8</span></span> <span class="fa">همان شب، شش تصمیم</span><span class="en">The same night, six decisions</span></h2>
+  <p class="lede-sm"><span class="fa">از ۳:۱۲ تا ۵:۰۰، شش تصمیم گرفتی. هیچ‌کدام «درس» نبود؛ هر کدام واکنش به چیزی بود که جلوی چشمت دیدی. همان شش تا را دوباره ببین.</span><span class="en">From 3:12 to 5:00 you made six decisions. None was a "lesson"; each was a reaction to what was in front of you. Walk the same six again.</span></p>
+
+  <div id="chapter-examples" class="jump">
+    <div class="fa">
+      <span class="jump-label">پرش به تصمیم</span>
+      <a class="jump-chip" href="#example-ch1-1"><b>۳:۱۲</b><span>پیجر</span></a>
+      <a class="jump-chip" href="#example-ch1-2"><b>۳:۲۵</b><span>replica</span></a>
+      <a class="jump-chip" href="#example-ch1-3"><b>۳:۴۰</b><span>کدام کپی</span></a>
+      <a class="jump-chip" href="#example-ch1-4"><b>۴:۱۰</b><span>دیسک</span></a>
+      <a class="jump-chip" href="#example-ch1-5"><b>۴:۳۰</b><span>۳۶ گیگ</span></a>
+      <a class="jump-chip" href="#example-ch1-6"><b>۵:۰۰</b><span>حذف</span></a>
     </div>
-    <div class="technical-example concept-example callout" data-example-version="technical-v2" id="example-ch1-2">
-      <p class="example-title"><b>مثال ۲: گزارش دیروز روی replica</b></p>
-      <p data-example-part="setup"><b>وضعیت اولیه:</b> replica چهل ثانیه عقب است و گزارش «دیروز» باید تا ۹ صبح آماده شود.</p>
-      <p data-example-part="steps"><b>قدم‌ها:</b> گزارش را روی replica اجرا می‌کنی؛ دادهٔ دیروز کامل است، ولی داشبورد «همین حالا» که از همان replica می‌خواند، چهل ثانیه کهنه می‌شود.</p>
-      <p data-example-part="result"><b>نتیجه:</b> replica برای گزارش تاریخی درست است؛ برای خواندن بعد از نوشتن، token پیشرفت یا خواندن از primary لازم داری.</p>
-    </div>
-    <div class="technical-example concept-example callout" data-example-version="technical-v2" id="example-ch1-3">
-      <p class="example-title"><b>مثال ۳: GitLab و کپی نجات‌بخش</b></p>
-      <p data-example-part="setup"><b>وضعیت اولیه:</b> یک primary، یک standby، و یک snapshot از staging که ساعت ۱۷:۲۰ گرفته شده.</p>
-      <p data-example-part="steps"><b>قدم‌ها:</b> standby پاک می‌شود، بعد primary هم اشتباهی پاک می‌شود؛ بکاپ <code dir="ltr">pg_dump</code> خالی است و Azure snapshot فعال نیست.</p>
-      <p data-example-part="result"><b>نتیجه:</b> تنها کپی قابل‌استفاده همان snapshot تست است؛ شش ساعت داده از دست می‌رود و بازیابی ۱۸ ساعت طول می‌کشد.</p>
-    </div>
-    <div class="technical-example concept-example callout" data-example-version="technical-v2" id="example-ch1-4">
-      <p class="example-title"><b>مثال ۴: ۶۰Mbps و بازیابی</b></p>
-      <p data-example-part="setup"><b>وضعیت اولیه:</b> باید حدود ۱۰ ترابایت را از یک کپی staging روی دیسک شبکه‌ای با پهنای ۶۰Mbps برگردانی.</p>
-      <p data-example-part="steps"><b>قدم‌ها:</b> ۱۰ ترابایت با ۶۰Mbps در خوش‌بینانه‌ترین حالت حدود ۱۵ روز است؛ در عمل با سرباره و throttle بیشتر.</p>
-      <p data-example-part="result"><b>نتیجه:</b> بازیابی ۱۸ ساعته GitLab یک عدد تصادفی نبود؛ نتیجهٔ همان انتخاب دیسک و شبکه بود.</p>
-    </div>
-    <div class="technical-example concept-example callout" data-example-version="technical-v2" id="example-ch1-5">
-      <p class="example-title"><b>مثال ۵: ۳۶ گیگابایت روی یک ماشین</b></p>
-      <p data-example-part="setup"><b>وضعیت اولیه:</b> ۱۸۰ میلیون سفارش، هر کدام ۲۰۰ بایت، حدود ۳۶ گیگابایت.</p>
-      <p data-example-part="steps"><b>قدم‌ها:</b> همان داده را روی یک سرور با ۵۱۲ گیگ رم و NVMe می‌گذاری؛ کوئری نقطه‌ای و گزارش متوسط جواب می‌دهد.</p>
-      <p data-example-part="result"><b>نتیجه:</b> sharding قبل از این اندازه، پیچیدگی بدون نیاز است؛ اول یک ماشین و replica، بعد توزیع.</p>
-    </div>
-    <div class="technical-example concept-example callout" data-example-version="technical-v2" id="example-ch1-6">
-      <p class="example-title"><b>مثال ۶: حذف در چهار کپی</b></p>
-      <p data-example-part="setup"><b>وضعیت اولیه:</b> یک سفارش در Postgres، Redis، Elasticsearch و یک backup روزانه کپی شده است.</p>
-      <p data-example-part="steps"><b>قدم‌ها:</b> ردیف Postgres را پاک می‌کنی، کلید Redis را حذف می‌کنی، سند Elasticsearch را حذف می‌کنی؛ backup دیروز هنوز رکورد را دارد.</p>
-      <p data-example-part="result"><b>نتیجه:</b> بدون قرارداد حذف برای backup و ایندکس، «پاک شد» فقط در یکی از چهار کپی درست است.</p>
-    </div>
-    <div class="teacher">
-      <div class="tag"><span class="fa">روایت تصویر</span><span class="en">Diagram narration</span></div>
-      <p>در نمودار OLTP/OLAP، اول ستون خواندن را ببین: چند ردیف با کلید در برابر اسکن میلیون‌ها ردیف. بعد به چهار دلیل پایین نگاه کن: silos، schema، cost و access. هر چهار، همان یک جمله‌اند: یک منبع، دو شکل مصرف.</p>
+    <div class="en">
+      <span class="jump-label">Jump to a decision</span>
+      <a class="jump-chip" href="index.html#example-ch1-1"><b>3:12</b><span>pager</span></a>
+      <a class="jump-chip" href="index.html#example-ch1-2"><b>3:25</b><span>replica</span></a>
+      <a class="jump-chip" href="index.html#example-ch1-3"><b>3:40</b><span>which copy</span></a>
+      <a class="jump-chip" href="index.html#example-ch1-4"><b>4:10</b><span>disk</span></a>
+      <a class="jump-chip" href="index.html#example-ch1-5"><b>4:30</b><span>36 GB</span></a>
+      <a class="jump-chip" href="index.html#example-ch1-6"><b>5:00</b><span>deletion</span></a>
     </div>
   </div>
-  <div class="en">
-    <div class="callout" data-en-example="example-ch1-1"><p class="example-title"><b>Example 1: an index on the report</b></p><p><b>Setup:</b> 180 million order rows; <code dir="ltr">GROUP BY city</code> takes three seconds.</p><p><b>Steps:</b> add an index on <code dir="ltr">city</code>; the report still has to aggregate every row, so the index changes the path to rows, not the amount read.</p><p><b>Result:</b> a plain index does not help; columnar storage or an analytical copy does.</p></div>
-    <div class="callout" data-en-example="example-ch1-2"><p class="example-title"><b>Example 2: yesterday's report on a replica</b></p><p><b>Setup:</b> the replica is 40 seconds behind; the report must be ready by 9 a.m.</p><p><b>Steps:</b> run the report on the replica; yesterday's data is complete, but a "right now" dashboard reading the same replica is 40 seconds stale.</p><p><b>Result:</b> a replica fits historical reports; read-your-writes needs a progress token or a read from the primary.</p></div>
-    <div class="callout" data-en-example="example-ch1-3"><p class="example-title"><b>Example 3: GitLab and the copy that saved it</b></p><p><b>Setup:</b> one primary, one standby, and a staging snapshot taken at 17:20.</p><p><b>Steps:</b> the standby is wiped, then the primary by mistake; the <code dir="ltr">pg_dump</code> backups are empty and Azure snapshots are off.</p><p><b>Result:</b> the only usable copy is the test snapshot; six hours of data are lost and the restore takes 18 hours.</p></div>
-    <div class="callout" data-en-example="example-ch1-4"><p class="example-title"><b>Example 4: 60 Mbps and a restore</b></p><p><b>Setup:</b> restore about 10 TB from a staging copy over a 60 Mbps network disk.</p><p><b>Steps:</b> at 60 Mbps, 10 TB takes about 15 days at best; throttling and retries make it worse.</p><p><b>Result:</b> GitLab's 18-hour restore was a consequence of the disk and network choice, not a random number.</p></div>
-    <div class="callout" data-en-example="example-ch1-5"><p class="example-title"><b>Example 5: 36 GB on one machine</b></p><p><b>Setup:</b> 180 million orders at 200 bytes each is about 36 GB.</p><p><b>Steps:</b> put it on one server with 512 GB of RAM and NVMe; point reads and moderate reports are fine.</p><p><b>Result:</b> sharding before that size is complexity without need; one machine and a replica first.</p></div>
-    <div class="callout" data-en-example="example-ch1-6"><p class="example-title"><b>Example 6: deletion across four copies</b></p><p><b>Setup:</b> one order is copied into Postgres, Redis, Elasticsearch, and a daily backup.</p><p><b>Steps:</b> delete the Postgres row, the Redis key, and the Elasticsearch document; yesterday's backup still has the record.</p><p><b>Result:</b> without a deletion contract for the backup and index, "deleted" is true in only one of four copies.</p></div>
-    <div class="teacher"><div class="tag"><span class="fa">Diagram narration</span><span class="en">Diagram narration</span></div><p>In the OLTP/OLAP diagram, read the left column first: a few rows by key versus a scan of millions. Then read the four boxes at the bottom: silos, schema, cost, access. All four say one thing: one resource, two consumption shapes.</p></div>
+
+  <div class="fa beats">
+    <article class="technical-example concept-example beat" data-example-version="technical-v2" id="example-ch1-1">
+      <time>۳:۱۲</time>
+      <h3>پیجر</h3>
+      <p data-example-part="setup">پیجر لرزید. p99 چکاوت ۱.۸ ثانیه است و گزارش پایان ماه هنوز در حال اجراست. هنوز خطای ۵۰۰ نداری، ولی سبدها دارند خالی می‌شوند.</p>
+      <p data-example-part="steps">اولین فکرت ایندکس است. روی <code dir="ltr">city</code> ایندکس می‌زنی و منتظر می‌مانی. فرقی نمی‌کند: گزارش باید هر ۱۸۰ میلیون ردیف را جمع بزند.</p>
+      <p data-example-part="result">اینجا فهمیدی مسئله «کندی یک کوئری» نیست؛ دو بار کاری‌اند که یک منبع را می‌خواهند.</p>
+    </article>
+    <article class="technical-example concept-example beat" data-example-version="technical-v2" id="example-ch1-2">
+      <time>۳:۲۵</time>
+      <h3>گزارش روی replica</h3>
+      <p data-example-part="setup">تصمیم می‌گیری گزارش را روی replica ببری. replica چهل ثانیه عقب است.</p>
+      <p data-example-part="steps">گزارش دیروز درست است، ولی داشبورد «همین حالا» که از همان replica می‌خواند، چهل ثانیه کهنه می‌شود. کاربر سفارشش را ثبت کرده و در داشبورد نمی‌بیند.</p>
+      <p data-example-part="result">پس replica تازگی را می‌فروشد؛ برای گزارش تاریخی خوب است، برای خواندن بعد از نوشتن نه.</p>
+    </article>
+    <article class="technical-example concept-example beat" data-example-version="technical-v2" id="example-ch1-3">
+      <time>۳:۴۰</time>
+      <h3>کدام کپی؟</h3>
+      <p data-example-part="setup">یاد GitLab می‌افتی: primary پاک شد، standby هم پاک شده بود، و بکاپ <code dir="ltr">pg_dump</code> خالی بود. تنها نسخهٔ نجات‌بخش یک snapshot تست بود.</p>
+      <p data-example-part="steps">حالا برای سیستم خودت می‌پرسی: اگر همین حالا Postgres بسوزد، از کجا بازسازی می‌شود؟ Redis؟ نه. ایندکس؟ نه.</p>
+      <p data-example-part="result">پس replica کپی است، نه backup؛ و مشتق را فقط تا وقتی می‌توانی بازسازی کنی که منبع و ورودی‌هایش را داشته باشی.</p>
+    </article>
+    <article class="technical-example concept-example beat" data-example-version="technical-v2" id="example-ch1-4">
+      <time>۴:۱۰</time>
+      <h3>دیسک</h3>
+      <p data-example-part="setup">بازیابی GitLab هجده ساعت طول کشید، چون دیسک شبکه حدود ۶۰Mbps بود.</p>
+      <p data-example-part="steps">حساب می‌زنی: ۱۰ ترابایت با ۶۰Mbps حدود ۱۵ روز است؛ در عمل با throttle و retry بدتر.</p>
+      <p data-example-part="result">این عدد تصمیم ابر/colo را از «سلیقه» به «هزینه» تبدیل می‌کند: انعطاف می‌خری، سرعت و کنترل می‌فروشی.</p>
+    </article>
+    <article class="technical-example concept-example beat" data-example-version="technical-v2" id="example-ch1-5">
+      <time>۴:۳۰</time>
+      <h3>۳۶ گیگابایت</h3>
+      <p data-example-part="setup">۱۸۰ میلیون سفارش × ۲۰۰ بایت ≈ ۳۶ گیگابایت.</p>
+      <p data-example-part="steps">قبل از اینکه سراغ sharding بروی، حساب می‌کنی: یک سرور با ۵۱۲ گیگ رم و NVMe این را می‌برد.</p>
+      <p data-example-part="result">پس توزیع را برای throughput، failure isolation یا geography می‌خواهی، نه برای اینکه مدرن به نظر برسی.</p>
+    </article>
+    <article class="technical-example concept-example beat" data-example-version="technical-v2" id="example-ch1-6">
+      <time>۵:۰۰</time>
+      <h3>حذف</h3>
+      <p data-example-part="setup">کاربر می‌گوید داده‌اش را پاک کن. ردیف Postgres را پاک می‌کنی، کلید Redis را، سند Elasticsearch را.</p>
+      <p data-example-part="steps">بکاپ دیروز هنوز رکورد را دارد. ایندکس هم تا وقتی دوباره ساخته نشود.</p>
+      <p data-example-part="result">اینجا فهمیدی «پاک شد» یک قرارداد است، نه یک دستور: باید در همهٔ کپی‌ها و در backup هم اجرا شود.</p>
+    </article>
+  </div>
+
+  <div class="en beats">
+    <article class="beat" id="example-ch1-1-en">
+      <time>3:12</time><h3>The pager</h3>
+      <p>The pager goes off. Checkout p99 is 1.8 seconds and the month-end report is still running. No 500s yet, but carts are being abandoned.</p>
+      <p>Your first move is an index on <code dir="ltr">city</code>. It does not help: the report still has to aggregate 180 million rows.</p>
+      <p>This is where you stop seeing "a slow query" and start seeing two workloads fighting over one resource.</p>
+    </article>
+    <article class="beat" id="example-ch1-2-en">
+      <time>3:25</time><h3>The report on a replica</h3>
+      <p>You move the report to a replica. It is 40 seconds behind.</p>
+      <p>Yesterday's report is fine, but the "right now" dashboard reading the same replica is 40 seconds stale. A user has placed an order and cannot see it.</p>
+      <p>The replica sells freshness. It fits historical reports, not read-your-writes.</p>
+    </article>
+    <article class="beat" id="example-ch1-3-en">
+      <time>3:40</time><h3>Which copy?</h3>
+      <p>You remember GitLab: the primary was wiped, the standby was wiped, and the <code dir="ltr">pg_dump</code> backups were empty. The only usable copy was a test snapshot.</p>
+      <p>For your system you ask: if Postgres burns down now, where is it rebuilt from? Redis? No. The index? No.</p>
+      <p>A replica is a copy, not a backup; derived data is rebuildable only while you have its source and build inputs.</p>
+    </article>
+    <article class="beat" id="example-ch1-4-en">
+      <time>4:10</time><h3>The disk</h3>
+      <p>GitLab's restore took 18 hours because the network disk ran at about 60 Mbps.</p>
+      <p>You do the arithmetic: 10 TB at 60 Mbps is about 15 days at best; throttling and retries make it worse.</p>
+      <p>That number turns cloud-versus-colo from taste into cost: you buy elasticity and sell throughput and control.</p>
+    </article>
+    <article class="beat" id="example-ch1-5-en">
+      <time>4:30</time><h3>36 GB</h3>
+      <p>180 million orders at 200 bytes is about 36 GB.</p>
+      <p>Before reaching for sharding, you check: one server with 512 GB of RAM and NVMe carries it.</p>
+      <p>You distribute for throughput, failure isolation, or geography, not to look modern.</p>
+    </article>
+    <article class="beat" id="example-ch1-6-en">
+      <time>5:00</time><h3>Deletion</h3>
+      <p>A user asks you to delete their data. You remove the Postgres row, the Redis key, the Elasticsearch document.</p>
+      <p>Yesterday's backup still has the record. The index will too until it is rebuilt.</p>
+      <p>"Deleted" is a contract, not a command: it has to reach every copy, including the backup.</p>
+    </article>
+  </div>
+
+  <div class="teacher">
+    <div class="tag"><span class="fa">روایت تصویر</span><span class="en">Diagram narration</span></div>
+    <div class="fa"><p>در نمودار OLTP/OLAP، اول ستون خواندن را ببین: چند ردیف با کلید در برابر اسکن میلیون‌ها ردیف. بعد چهار جعبهٔ پایین را بخوان: silos، schema، cost، access. هر چهار، همان یک جمله‌اند: یک منبع، دو شکل مصرف.</p></div>
+    <div class="en"><p>In the OLTP/OLAP diagram, read the left column first: a few rows by key versus a scan of millions. Then the four boxes at the bottom: silos, schema, cost, access. All four say one thing: one resource, two consumption shapes.</p></div>
   </div>
 </section>
 
 <section id="beyond">
   <span class="kicker"><span class="fa">فراتر</span><span class="en">Beyond</span></span>
-  <h2 class="reveal"><span class="secnum"><span class="fa">۸</span><span class="en">8</span></span> <span class="fa">فراتر از فصل ۱: همان شب، یک سال بعد</span><span class="en">Beyond chapter 1: the same night, one year later</span></h2>
+  <h2 class="reveal"><span class="secnum"><span class="fa">۹</span><span class="en">9</span></span> <span class="fa">فراتر از فصل ۱: همان شب، یک سال بعد</span><span class="en">Beyond chapter 1: the same night, one year later</span></h2>
   <p class="lede-sm"><span class="fa">فصل ۱ تصمیم‌ها را نام‌گذاری می‌کند؛ فصل‌های بعد می‌گویند وقتی همان تصمیم‌ها بزرگ شوند چه می‌شکند. این‌ها همان چهار لنز، یک سال بعدند.</span><span class="en">Chapter 1 names the decisions; later chapters show what breaks when they grow. These are the same four lenses, one year later.</span></p>
   <div class="beyond fa">
     <article class="card"><span class="num">فصل ۶</span><h4>replication و lag</h4><p>replica عقب افتاد؛ کاربر نوشتهٔ خودش را نمی‌بیند. read-your-writes، monotonic reads و failover را تمرین می‌کنی.</p><a href="../ch6-replication/index.html">فصل ۶ ↗</a></article>
@@ -582,7 +646,7 @@
 
 <section id="deep">
   <span class="kicker"><span class="fa">عمق</span><span class="en">Depth</span></span>
-  <h2 class="reveal"><span class="secnum"><span class="fa">۹</span><span class="en">9</span></span> <span class="fa">عمق بیشتر: هشت پرسش</span><span class="en">Deep dives: eight questions</span></h2>
+  <h2 class="reveal"><span class="secnum"><span class="fa">۱۰</span><span class="en">10</span></span> <span class="fa">عمق بیشتر: بیست پرسش</span><span class="en">Deep dives: eight questions</span></h2>
   <details><summary><span class="fa">۱. OLTP و OLAP را با پنج تفاوت توضیح بده.</span><span class="en">1. Explain OLTP and OLAP with five differences.</span></summary>
     <div class="fa"><p>خواندن: چند ردیف با کلید در برابر اسکن میلیون‌ها ردیف. نوشتن: تک‌رکورد در برابر دسته‌ای یا جریانی. کاربر: مشتری در برابر تحلیلگر. کوئری: ثابت در کد در برابر ad-hoc. معنا: وضعیت فعلی در برابر تاریخچه. مقیاس هم معمولاً GB–TB در برابر TB–PB است.</p></div>
     <div class="en"><p>Reads: a few rows by key versus scanning millions. Writes: one record versus bulk or streamed. Users: customers versus analysts. Queries: fixed in code versus ad-hoc. Meaning: current state versus history. Scale is usually GB–TB versus TB–PB.</p></div>
@@ -632,6 +696,39 @@
     <div class="en"><p>Dataflow is the path data takes from one system to another: from a database to a warehouse, from an event log to an index, from a model to a product. Every hop adds a contract, a delay, and a failure point; designing dataflow means seeing those hops.</p></div>
   </details>
 
+  <details><summary><span class="fa">۱۳. Cloud native یعنی چه؟ جدایی storage و compute چه می‌دهد؟</span><span class="en">13. What is cloud native, and what does storage/compute separation buy?</span></summary>
+    <div class="fa"><p>یعنی طراحی حول قابلیت‌های ابر: جدا کردن storage از compute تا هر کدام جدا بزرگ شود، استفاده از سرویس مدیریت‌شده، و شکستن خرابی به domain کوچک‌تر. سودش انعطاف و عملیات کمتر است؛ هزینه‌اش egress، lock-in و کنترل کمتر.</p></div>
+    <div class="en"><p>Designing around cloud capabilities: separating storage from compute so each can grow, using managed services, and breaking failure into smaller domains. The benefit is elasticity and less operations; the cost is egress, lock-in, and less control.</p></div>
+  </details>
+  <details><summary><span class="fa">۱۴. دیسک محلی و EBS چه فرقی دارند؟</span><span class="en">14. Ephemeral local disk versus EBS?</span></summary>
+    <div class="fa"><p>دیسک محلی به همان ماشین بسته است: با stop/terminate از دست می‌رود. EBS یک volume شبکه‌ای است که جدا از instance می‌ماند و می‌شود snapshot گرفت؛ کندتر است، ولی durableتر. هیچ‌کدام جای backup را نمی‌گیرند.</p></div>
+    <div class="en"><p>Local disk is tied to the machine and is lost on stop/terminate. EBS is a network volume that outlives the instance and can be snapshotted; slower, but more durable. Neither replaces a backup.</p></div>
+  </details>
+  <details><summary><span class="fa">۱۵. Multitenancy چه سود و ریسکی دارد؟</span><span class="en">15. Multitenancy: benefit and risk?</span></summary>
+    <div class="fa"><p>سودش هزینهٔ کمتر و بهره‌وری بالاتر است؛ ریسکش noisy neighbor و نشت داده بین tenantها. جداسازی logical ارزان‌تر است، جداسازی physical امن‌تر؛ انتخاب به SLO و مقررات بستگی دارد.</p></div>
+    <div class="en"><p>The benefit is lower cost and higher utilization; the risk is a noisy neighbor and cross-tenant leakage. Logical isolation is cheaper, physical isolation is safer; the choice depends on SLOs and regulation.</p></div>
+  </details>
+  <details><summary><span class="fa">۱۶. کِی باید سراغ سیستم توزیع‌شده برویم؟</span><span class="en">16. When should we go distributed?</span></summary>
+    <div class="fa"><p>وقتی یک ماشین از throughput، failure isolation یا geography جواب نمی‌دهد. نه وقتی فقط می‌خواهی معماری مدرن به نظر برسد؛ توزیع، partial failure و پیچیدگی عملیاتی می‌آورد.</p></div>
+    <div class="en"><p>When one machine cannot meet throughput, failure isolation, or geography. Not when you want the architecture to look modern; distribution brings partial failure and operational complexity.</p></div>
+  </details>
+  <details><summary><span class="fa">۱۷. هزینه‌های پنهان سیستم توزیع‌شده چیست؟</span><span class="en">17. What are the hidden costs of distribution?</span></summary>
+    <div class="fa"><p>partial failure، retry و idempotency، consistency، observability سخت‌تر، و هزینهٔ هماهنگی. هر hop یک قرارداد و یک نقطهٔ خرابی اضافه می‌کند.</p></div>
+    <div class="en"><p>Partial failure, retries and idempotency, consistency, harder observability, and coordination cost. Every hop adds a contract and a failure point.</p></div>
+  </details>
+  <details><summary><span class="fa">۱۸. چرا retry کورکورانه خطرناک است؟</span><span class="en">18. Why is blind retry dangerous?</span></summary>
+    <div class="fa"><p>چون ممکن است اثر اول اعمال شده باشد و retry آن را دوباره اعمال کند: دو بار پرداخت، دو بار سفارش. retry باید idempotent باشد، backoff داشته باشد، و بداند outcome نامعلوم است.</p></div>
+    <div class="en"><p>Because the first effect may have landed, and the retry applies it twice: double payment, double order. A retry must be idempotent, back off, and treat the outcome as unknown.</p></div>
+  </details>
+  <details><summary><span class="fa">۱۹. چرا microservices برای تیم کوچک overkill است؟</span><span class="en">19. Why are microservices overkill for a small team?</span></summary>
+    <div class="fa"><p>چون مرز شبکه، فراخوانی remote، دیباگ توزیع‌شده و deploy مستقل می‌آورد؛ تیمی که هنوز یک محصول را اداره می‌کند، این هزینه را قبل از نیاز می‌پردازد. اول monolith، بعد جدا کردن بر اساس ownership.</p></div>
+    <div class="en"><p>Because a network boundary brings remote calls, distributed debugging, and independent deploys; a team still running one product pays that cost before it is needed. Monolith first, split by ownership later.</p></div>
+  </details>
+  <details><summary><span class="fa">۲۰. «حق فراموش شدن» با لاگ append-only چه تضادی دارد؟</span><span class="en">20. How does the right to be forgotten clash with an append-only log?</span></summary>
+    <div class="fa"><p>لاگ تغییرناپذیر است، ولی حذف باید در همهٔ کپی‌ها اعمال شود. راه‌ها: tombstone، crypto-shredding (کلید را دور بریز)، compaction، یا جدا کردن دادهٔ شخصی از لاگ. هر کدام تریدآف خودش را دارد.</p></div>
+    <div class="en"><p>The log is immutable, but deletion must reach every copy. Options: tombstones, crypto-shredding (destroy the key), compaction, or keeping personal data out of the log. Each has its own trade-off.</p></div>
+  </details>
+
   <h3><span class="fa">اشتباهات رایج</span><span class="en">Common mistakes</span></h3>
   <div class="grid-3 fa">
     <article class="card"><h4>تحلیل روی primary</h4><p>گزارش سنگین را روی همان دیتابیس چکاوت می‌بری و p99 را قربانی می‌کنی.</p></article>
@@ -658,7 +755,7 @@
 
 <section id="interview">
   <span class="kicker"><span class="fa">مصاحبه</span><span class="en">Interview</span></span>
-  <h2 class="reveal"><span class="secnum"><span class="fa">۱۰</span><span class="en">10</span></span> <span class="fa">هشت جواب کوتاه</span><span class="en">Eight short answers</span></h2>
+  <h2 class="reveal"><span class="secnum"><span class="fa">۱۱</span><span class="en">11</span></span> <span class="fa">دوازده جواب کوتاه</span><span class="en">Eight short answers</span></h2>
   <div class="qa fa">
     <article class="card"><h4>OLTP و OLAP در یک نفس؟</h4><p>OLTP چند ردیف را با کلید می‌خواند و می‌نویسد و وضعیت فعلی را نگه می‌دارد؛ OLAP میلیون‌ها ردیف را اسکن و جمع می‌زند و تاریخچه را می‌خواهد.</p></article>
     <article class="card"><h4>چرا تحلیل روی primary نه؟</h4><p>اسکن، دیسک و buffer cache را اشباع می‌کند، snapshot طولانی و قفل می‌سازد، و p99 چکاوت را خراب می‌کند.</p></article>
@@ -692,7 +789,7 @@
 <section id="exercises">
   <span id="s7"></span>
   <span class="kicker"><span class="fa">تمرین</span><span class="en">Practice</span></span>
-  <h2 class="reveal"><span class="secnum"><span class="fa">۱۱</span><span class="en">11</span></span> <span class="fa">پنج تمرین</span><span class="en">Five exercises</span></h2>
+  <h2 class="reveal"><span class="secnum"><span class="fa">۱۲</span><span class="en">12</span></span> <span class="fa">پنج تمرین</span><span class="en">Five exercises</span></h2>
   <div class="fa"><span id="exercise-1" data-reviewed-exercise="1"></span><span id="exercise-2" data-reviewed-exercise="2"></span><span id="exercise-3" data-reviewed-exercise="3"></span><ol>
     <li><b>گزارش را به replica ببر.</b> سه چیزی که ممکن است بشکند را نام ببر و برای هر کدام یک guard بنویس (lag monitor، read-your-writes، timeout).</li>
     <li><b>مسیر بازسازی ایندکس جست‌وجو را طراحی کن.</b> منبع، ورودی‌های ساخت، و نقطهٔ شروع بعد از عقب‌افتادن.</li>
