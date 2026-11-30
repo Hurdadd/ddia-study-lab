@@ -95,6 +95,7 @@
   .diagram-read{font-size:14px;line-height:1.9;color:var(--muted);margin:10px 0 0;padding-inline-start:12px;border-inline-start:2px solid var(--hue);max-width:64ch}
   .beat-options{background:var(--ground-2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:10px 0 0;font-size:14px;line-height:1.85;color:var(--ink)}
   .beat-options b{color:var(--hue-deep)}
+  .beat-options p{display:block;width:100%;text-align:start;margin:.2em 0;max-width:none}
   .bridge{font-size:15px;line-height:1.9;color:var(--muted);border-inline-start:2px solid var(--line);padding-inline-start:12px;margin:6px 0 14px;max-width:64ch}
 </style>
 </head>
@@ -588,42 +589,42 @@
       <p data-example-part="setup">پیجر لرزید. p99 چکاوت ۱.۸ ثانیه است و گزارش پایان ماه هنوز در حال اجراست. هنوز خطای ۵۰۰ نداری، ولی سبدها دارند خالی می‌شوند.</p>
       <p data-example-part="steps">اولین فکرت ایندکس است. روی <code dir="ltr">city</code> ایندکس می‌زنی و منتظر می‌مانی. فرقی نمی‌کند: گزارش باید هر ۱۸۰ میلیون ردیف را جمع بزند.</p>
       <p data-example-part="result">اینجا فهمیدی مسئله «کندی یک کوئری» نیست؛ دو بار کاری‌اند که یک منبع را می‌خواهند.</p>
-    <p class="beat-options">گزینه‌ها: ایندکس / کشتن گزارش / جداسازی.<br><b>بهترین:</b> جداسازی؛ برای نجات همین شب، اول گزارش را به replica ببر.</p></article>
+    <div class="beat-options"><p>گزینه‌ها: ایندکس / کشتن گزارش / جداسازی.</p><p><b>بهترین:</b> جداسازی؛ برای نجات همین شب، اول گزارش را به replica ببر.</p></div></article>
     <article class="technical-example concept-example beat" data-example-version="technical-v2" id="example-ch1-2">
       <time>۳:۲۵</time>
       <h3>گزارش روی replica</h3>
       <p data-example-part="setup">تصمیم می‌گیری گزارش را روی replica ببری. replica چهل ثانیه عقب است.</p>
       <p data-example-part="steps">گزارش دیروز درست است، ولی داشبورد «همین حالا» که از همان replica می‌خواند، چهل ثانیه کهنه می‌شود. کاربر سفارشش را ثبت کرده و در داشبورد نمی‌بیند.</p>
       <p data-example-part="result">پس replica تازگی را می‌فروشد؛ برای گزارش تاریخی خوب است، برای خواندن بعد از نوشتن نه.</p>
-    <p class="beat-options">گزینه‌ها: replica / warehouse / columnar.<br><b>بهترین:</b> replica برای گزارش تاریخی؛ اگر تازگی ساعتی قبول است، warehouse.</p></article>
+    <div class="beat-options"><p>گزینه‌ها: replica / warehouse / columnar.</p><p><b>بهترین:</b> replica برای گزارش تاریخی؛ اگر تازگی ساعتی قبول است، warehouse.</p></div></article>
     <article class="technical-example concept-example beat" data-example-version="technical-v2" id="example-ch1-3">
       <time>۳:۴۰</time>
       <h3>کدام کپی؟</h3>
       <p data-example-part="setup">یاد GitLab می‌افتی: primary پاک شد، standby هم پاک شده بود، و بکاپ <code dir="ltr">pg_dump</code> خالی بود. تنها نسخهٔ نجات‌بخش یک snapshot تست بود.</p>
       <p data-example-part="steps">حالا برای سیستم خودت می‌پرسی: اگر همین حالا Postgres بسوزد، از کجا بازسازی می‌شود؟ Redis؟ نه. ایندکس؟ نه.</p>
       <p data-example-part="result">پس replica کپی است، نه backup؛ و مشتق را فقط تا وقتی می‌توانی بازسازی کنی که منبع و ورودی‌هایش را داشته باشی.</p>
-    <p class="beat-options">گزینه‌ها: replica / backup / بازسازی مشتق.<br><b>بهترین:</b> backup تست‌شده + بازسازی مشتق.</p></article>
+    <div class="beat-options"><p>گزینه‌ها: replica / backup / بازسازی مشتق.</p><p><b>بهترین:</b> backup تست‌شده + بازسازی مشتق.</p></div></article>
     <article class="technical-example concept-example beat" data-example-version="technical-v2" id="example-ch1-4">
       <time>۴:۱۰</time>
       <h3>دیسک</h3>
       <p data-example-part="setup">بازیابی GitLab هجده ساعت طول کشید، چون دیسک شبکه حدود ۶۰Mbps بود.</p>
       <p data-example-part="steps">حساب می‌زنی: ۱۰ ترابایت با ۶۰Mbps حدود ۱۵ روز است؛ در عمل با throttle و retry بدتر.</p>
       <p data-example-part="result">این عدد تصمیم ابر/colo را از «سلیقه» به «هزینه» تبدیل می‌کند: انعطاف می‌خری، سرعت و کنترل می‌فروشی.</p>
-    <p class="beat-options">گزینه‌ها: cloud / colo / hybrid.<br><b>بهترین:</b> hybrid؛ هسته در colo، بازیابی و جهش در cloud با دیسک سریع‌تر.</p></article>
+    <div class="beat-options"><p>گزینه‌ها: cloud / colo / hybrid.</p><p><b>بهترین:</b> hybrid؛ هسته در colo، بازیابی و جهش در cloud با دیسک سریع‌تر.</p></div></article>
     <article class="technical-example concept-example beat" data-example-version="technical-v2" id="example-ch1-5">
       <time>۴:۳۰</time>
       <h3>۳۶ گیگابایت</h3>
       <p data-example-part="setup">۱۸۰ میلیون سفارش × ۲۰۰ بایت ≈ ۳۶ گیگابایت.</p>
       <p data-example-part="steps">قبل از اینکه سراغ sharding بروی، حساب می‌کنی: یک سرور با ۵۱۲ گیگ رم و NVMe این را می‌برد.</p>
       <p data-example-part="result">پس توزیع را برای throughput، failure isolation یا geography می‌خواهی، نه برای اینکه مدرن به نظر برسی.</p>
-    <p class="beat-options">گزینه‌ها: یک ماشین / shard / multi-region.<br><b>بهترین:</b> یک ماشین + replica؛ shard فقط بعد از اندازه‌گیری.</p></article>
+    <div class="beat-options"><p>گزینه‌ها: یک ماشین / shard / multi-region.</p><p><b>بهترین:</b> یک ماشین + replica؛ shard فقط بعد از اندازه‌گیری.</p></div></article>
     <article class="technical-example concept-example beat" data-example-version="technical-v2" id="example-ch1-6">
       <time>۵:۰۰</time>
       <h3>حذف</h3>
       <p data-example-part="setup">کاربر می‌گوید داده‌اش را پاک کن. ردیف Postgres را پاک می‌کنی، کلید Redis را، سند Elasticsearch را.</p>
       <p data-example-part="steps">بکاپ دیروز هنوز رکورد را دارد. ایندکس هم تا وقتی دوباره ساخته نشود.</p>
       <p data-example-part="result">اینجا فهمیدی «پاک شد» یک قرارداد است، نه یک دستور: باید در همهٔ کپی‌ها و در backup هم اجرا شود.</p>
-    <p class="beat-options">گزینه‌ها: حذف ردیف / حذف همهٔ کپی‌ها / crypto-shred.<br><b>بهترین:</b> قرارداد حذف در همهٔ کپی‌ها و backup؛ اگر لاگ تغییرناپذیر است، crypto-shred.</p></article>
+    <div class="beat-options"><p>گزینه‌ها: حذف ردیف / حذف همهٔ کپی‌ها / crypto-shred.</p><p><b>بهترین:</b> قرارداد حذف در همهٔ کپی‌ها و backup؛ اگر لاگ تغییرناپذیر است، crypto-shred.</p></div></article>
   </div>
 
   <div class="en beats">
@@ -632,37 +633,37 @@
       <p>The pager goes off. Checkout p99 is 1.8 seconds and the month-end report is still running. No 500s yet, but carts are being abandoned.</p>
       <p>Your first move is an index on <code dir="ltr">city</code>. It does not help: the report still has to aggregate 180 million rows.</p>
       <p>This is where you stop seeing "a slow query" and start seeing two workloads fighting over one resource.</p>
-    <p class="beat-options">Options: index / kill the report / separate.<br><b>Best:</b> separate; to save the night, move the report to a replica first.</p></article>
+    <div class="beat-options"><p>Options: index / kill the report / separate.</p><p><b>Best:</b> separate; to save the night, move the report to a replica first.</p></div></article>
     <article class="beat" id="example-ch1-2-en">
       <time>3:25</time><h3>The report on a replica</h3>
       <p>You move the report to a replica. It is 40 seconds behind.</p>
       <p>Yesterday's report is fine, but the "right now" dashboard reading the same replica is 40 seconds stale. A user has placed an order and cannot see it.</p>
       <p>The replica sells freshness. It fits historical reports, not read-your-writes.</p>
-    <p class="beat-options">Options: replica / warehouse / columnar.<br><b>Best:</b> replica for a historical report; a warehouse if hourly freshness is fine.</p></article>
+    <div class="beat-options"><p>Options: replica / warehouse / columnar.</p><p><b>Best:</b> replica for a historical report; a warehouse if hourly freshness is fine.</p></div></article>
     <article class="beat" id="example-ch1-3-en">
       <time>3:40</time><h3>Which copy?</h3>
       <p>You remember GitLab: the primary was wiped, the standby was wiped, and the <code dir="ltr">pg_dump</code> backups were empty. The only usable copy was a test snapshot.</p>
       <p>For your system you ask: if Postgres burns down now, where is it rebuilt from? Redis? No. The index? No.</p>
       <p>A replica is a copy, not a backup; derived data is rebuildable only while you have its source and build inputs.</p>
-    <p class="beat-options">Options: replica / backup / rebuild derived.<br><b>Best:</b> a tested backup + rebuild derived data.</p></article>
+    <div class="beat-options"><p>Options: replica / backup / rebuild derived.</p><p><b>Best:</b> a tested backup + rebuild derived data.</p></div></article>
     <article class="beat" id="example-ch1-4-en">
       <time>4:10</time><h3>The disk</h3>
       <p>GitLab's restore took 18 hours because the network disk ran at about 60 Mbps.</p>
       <p>You do the arithmetic: 10 TB at 60 Mbps is about 15 days at best; throttling and retries make it worse.</p>
       <p>That number turns cloud-versus-colo from taste into cost: you buy elasticity and sell throughput and control.</p>
-    <p class="beat-options">Options: cloud / colo / hybrid.<br><b>Best:</b> hybrid; the core in colo, recovery and bursts in the cloud on faster disks.</p></article>
+    <div class="beat-options"><p>Options: cloud / colo / hybrid.</p><p><b>Best:</b> hybrid; the core in colo, recovery and bursts in the cloud on faster disks.</p></div></article>
     <article class="beat" id="example-ch1-5-en">
       <time>4:30</time><h3>36 GB</h3>
       <p>180 million orders at 200 bytes is about 36 GB.</p>
       <p>Before reaching for sharding, you check: one server with 512 GB of RAM and NVMe carries it.</p>
       <p>You distribute for throughput, failure isolation, or geography, not to look modern.</p>
-    <p class="beat-options">Options: one machine / shard / multi-region.<br><b>Best:</b> one machine + a replica; shard only after measuring.</p></article>
+    <div class="beat-options"><p>Options: one machine / shard / multi-region.</p><p><b>Best:</b> one machine + a replica; shard only after measuring.</p></div></article>
     <article class="beat" id="example-ch1-6-en">
       <time>5:00</time><h3>Deletion</h3>
       <p>A user asks you to delete their data. You remove the Postgres row, the Redis key, the Elasticsearch document.</p>
       <p>Yesterday's backup still has the record. The index will too until it is rebuilt.</p>
       <p>"Deleted" is a contract, not a command: it has to reach every copy, including the backup.</p>
-    <p class="beat-options">Options: delete the row / delete every copy / crypto-shred.<br><b>Best:</b> a deletion contract across copies and backup; crypto-shred if the log is immutable.</p></article>
+    <div class="beat-options"><p>Options: delete the row / delete every copy / crypto-shred.</p><p><b>Best:</b> a deletion contract across copies and backup; crypto-shred if the log is immutable.</p></div></article>
   </div>
 
   <div class="teacher">
