@@ -480,6 +480,18 @@
     </div>
   </figure>
 
+  <h3><span class="fa">کار دیسک چیست؟</span><span class="en">What is a disk's job?</span></h3>
+  <div class="fa">
+    <p>دیسک سه کار دارد: <b>دوام</b> (داده بعد از قطع برق و restart می‌ماند)، <b>خواندن/نوشتن بلوک‌ها</b> (دیتابیس صفحه‌ها و WAL را روی آن می‌نویسد)، و <b>نگه داشتن حجمی که در RAM جا نمی‌شود</b>.</p>
+    <p>هر دیسک سه عدد دارد: <b>latency</b> (تأخیر هر I/O)، <b>IOPS</b> (تعداد I/O در ثانیه)، و <b>throughput</b> (حجم در ثانیه). برای restore، throughput مهم است؛ برای چکاوت، IOPS و latency.</p>
+    <p>در GitLab، کار دیسک نگه داشتن فایل‌های دیتابیس بود؛ restore یعنی کپی همان فایل‌ها از snapshot روی دیسک. ۶۰Mbps سقف throughput همان مسیر بود، نه سرعت هارد.</p>
+  </div>
+  <div class="en">
+    <p>A disk has three jobs: <b>durability</b> (data survives power loss and restart), <b>reading and writing blocks</b> (the database writes pages and WAL there), and <b>holding the volume that does not fit in RAM</b>.</p>
+    <p>Every disk has three numbers: <b>latency</b> (delay per I/O), <b>IOPS</b> (I/Os per second), and <b>throughput</b> (bytes per second). A restore is throughput-bound; checkout is IOPS- and latency-bound.</p>
+    <p>In GitLab, the disk's job was holding the database files; the restore copied those files from the snapshot onto the disk. 60 Mbps was the throughput cap on that path, not the speed of a hard drive.</p>
+  </div>
+
   <h3><span class="fa">۶۰Mbps یعنی چه؟ (و دیسک شبکه‌ای با هارد چه فرقی دارد)</span><span class="en">What does 60 Mbps mean? (and how a network disk differs from a hard drive)</span></h3>
   <div class="fa">
     <p><b>۶۰Mbps</b> یعنی ۶۰ مگابیت بر ثانیه، حدود <b>۷.۵ مگابایت بر ثانیه</b>. این عدد سرعت هارد نیست؛ سقف پهنای باند یک سرویس است.</p>
