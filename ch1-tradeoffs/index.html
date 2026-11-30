@@ -98,6 +98,11 @@
   .beat-options p{display:block;width:100%;text-align:start;margin:.2em 0;max-width:none}
   .bridge{font-size:15px;line-height:1.9;color:var(--muted);border-inline-start:2px solid var(--line);padding-inline-start:12px;margin:6px 0 14px;max-width:64ch}
   .diagram iframe{border:1px solid var(--line);border-radius:16px;background:var(--ground-2)}
+  .exercise{background:var(--ground-2);border:1px solid var(--line);border-top:3px solid var(--hue);border-radius:16px;padding:16px 18px;margin:0 0 14px}
+  .exercise .tag{display:inline-block;font-size:11.5px;font-weight:800;color:var(--hue-deep);background:var(--ground-3);padding:3px 9px;border-radius:999px;margin-bottom:6px}
+  .exercise h3{margin:2px 0 8px;font-size:1.08rem}
+  .exercise p{font-size:14.5px;line-height:1.85;color:var(--muted);margin:.3em 0;max-width:66ch}
+  .exercise a{font-weight:800;font-size:14px}
 </style>
 </head>
 <body>
@@ -867,7 +872,7 @@
     <article class="card"><h4>کِی توزیع؟</h4><p>وقتی یک ماشین از throughput، failure isolation یا geography جواب نمی‌دهد؛ نه وقتی فقط می‌خواهی مدرن به نظر برسی.</p></article>
     <article class="card"><h4>ابر یا خودمیزبان؟</h4><p>بار spiky و تیم کوچک → ابر؛ بار ثابت و بزرگ → colo؛ دادهٔ regulated → region. هیبرید اغلب جواب واقعی است.</p></article>
     <article class="card"><h4>مشتق یعنی چه؟</h4><p>داده‌ای که از منبع ساخته می‌شود و با منبع و ورودی‌هایش قابل بازسازی است؛ کش، ایندکس، گزارش و مدل.</p></article>
-    <article class="card"><h4>در ۱۰ برابر شدن چه می‌شکند؟</h4><p>اول صف و lag، بعد ظرفیت نوشتن، بعد هزینهٔ اسکن. جواب را با عدد بگو، نه با صفت.</p></article>
+    <article class="card"><h4>اوج ۱۰ برابر چه چیزی را اول می‌شکند؟</h4><p>با ۲ میلیون سفارش در روز و اوج ۱۰ برابر، اول صف و lag، بعد ظرفیت نوشتن، بعد هزینهٔ اسکن. عدد بده.</p></article>
     <article class="card"><h4>data-intensive یا compute-intensive؟</h4><p>اگر گلوگاه ذخیره/تغییر/هم‌زمانی داده است، data-intensive؛ اگر خود محاسبه، compute-intensive.</p></article>
     <article class="card"><h4>مسیر نوشتن و خواندن؟</h4><p>نوشتن حقیقت را می‌سازد، تغییر کپی‌ها را به‌روز می‌کند، خواندن از حقیقت یا کپی جواب می‌دهد؛ اگر تغییر قطع شود، کپی کهنه دروغ می‌گوید.</p></article>
     <article class="card"><h4>microservices یا monolith؟</h4><p>اول monolith؛ وقتی مرز ownership و تیم و scale واقعی شد جدا کن. مرز شبکه، partial failure می‌آورد.</p></article>
@@ -881,7 +886,7 @@
     <article class="card"><h4>When do you distribute?</h4><p>When one machine cannot meet throughput, failure isolation, or geography. Not when you want to look modern.</p></article>
     <article class="card"><h4>Cloud or self-hosted?</h4><p>Spiky load and a small team → cloud; steady and large → colo; regulated data → region. Hybrid is often the real answer.</p></article>
     <article class="card"><h4>What does derived mean?</h4><p>Data built from a source and rebuildable from it and its inputs: caches, indexes, reports, models.</p></article>
-    <article class="card"><h4>What breaks at 10×?</h4><p>First queues and lag, then write capacity, then scan cost. Answer with a number, not an adjective.</p></article>
+    <article class="card"><h4>What breaks first at a 10× peak?</h4><p>With 2M orders a day and a 10× peak: first queues and lag, then write capacity, then scan cost. Answer with a number.</p></article>
     <article class="card"><h4>Data-intensive or compute-intensive?</h4><p>If the bottleneck is storing, changing, or concurrent data, it is data-intensive; if the calculation is the bottleneck, compute-intensive.</p></article>
     <article class="card"><h4>Write path and read path?</h4><p>The write path creates the truth, the change path updates copies, the read path answers from truth or a copy. If the change path stops, a stale copy lies.</p></article>
     <article class="card"><h4>Microservices or monolith?</h4><p>Start with a monolith; split when ownership, teams, and real scale demand it. A network boundary brings partial failure.</p></article>
@@ -891,41 +896,75 @@
 
 <section id="exercises">
   <span id="s7"></span>
-  <span class="kicker"><span class="fa">تمرین</span><span class="en">Practice</span></span>
-  <h2 class="reveal"><span class="secnum"><span class="fa">۱۲</span><span class="en">12</span></span> <span class="fa">پنج تمرین</span><span class="en">Five exercises</span></h2>
-  <div class="fa"><span id="exercise-1" data-reviewed-exercise="1"></span><span id="exercise-2" data-reviewed-exercise="2"></span><span id="exercise-3" data-reviewed-exercise="3"></span><ol>
-    <li><b>گزارش را به replica ببر.</b> سه چیزی که ممکن است بشکند را نام ببر و برای هر کدام یک guard بنویس (lag monitor، read-your-writes، timeout).</li>
-    <li><b>مسیر بازسازی ایندکس جست‌وجو را طراحی کن.</b> منبع، ورودی‌های ساخت، و نقطهٔ شروع بعد از عقب‌افتادن.</li>
-    <li><b>برای ۳۶ گیگابایت تصمیم بگیر:</b> یک ماشین یا سه ماشین؟ با یک عدد و یک شرط بازنگری.</li>
-    <li><b>حذف را در چهار کپی طراحی کن:</b> Postgres، Redis، Elasticsearch، backup. کدام اول، کدام آخر، و چه چیزی می‌تواند جا بماند؟</li>
-    <li><b>۱۰ برابر شدن:</b> چه چیزی اول می‌شکند، و کدام فصل جوابش را می‌دهد؟</li>
-  </ol></div>
-  <div class="en"><ol>
-    <li><b>Move the report to a replica.</b> Name three things that can break and write one guard for each (lag monitor, read-your-writes, timeout).</li>
-    <li><b>Design the search-index rebuild path.</b> Source, build inputs, and where you start after it falls behind.</li>
-    <li><b>Decide for 36 GB:</b> one machine or three? Use one number and one revisit trigger.</li>
-    <li><b>Design deletion across four copies:</b> Postgres, Redis, Elasticsearch, backup. Which first, which last, and what can be left behind?</li>
-    <li><b>10× growth:</b> what breaks first, and which chapter answers it?</li>
-  </ol></div>
+  <span class="kicker"><span class="fa">کارگاه</span><span class="en">Workshop</span></span>
+  <h2 class="reveal"><span class="secnum"><span class="fa">۱۲</span><span class="en">12</span></span> <span class="fa">سه تمرین، با صورت‌مسئلهٔ روشن</span><span class="en">Three exercises, clearly framed</span></h2>
+  <p class="lede-sm"><span class="fa">هر تمرین یک موقعیت واقعی، یک خواستهٔ مشخص و یک معیار قبولی دارد. جواب‌ها در صفحهٔ راه‌حل‌ها هستند؛ اول خودت حل کن.</span><span class="en">Each exercise has a real situation, a specific ask, and a pass criterion. Worked answers live on the solutions page; try first.</span></p>
+  <div class="decision"><div class="fa"><p><b>قاعدهٔ حل:</b> با سه عدد شروع کن (اندازه، نرخ، SLO)؛ بعد گزینه‌ها را در یک جدول بگذار؛ آخر یک تصمیم + یک شرط بازنگری بنویس.</p></div><div class="en"><p><b>How to solve:</b> start with three numbers (size, rate, SLO); put the options in a table; end with one decision and one revisit trigger.</p></div></div>
 
-  <div class="decision">
-    <div class="fa"><p><b>راه‌حل‌های این فصل:</b> <a href="solutions.html#sol-1">تمرین ۱</a> · <a href="solutions.html#sol-2">تمرین ۲</a> · <a href="solutions.html#sol-3">تمرین ۳</a></p></div>
-    <div class="en"><p><b>Worked solutions:</b> <a href="solutions.html#sol-1">exercise 1</a> · <a href="solutions.html#sol-2">exercise 2</a> · <a href="solutions.html#sol-3">exercise 3</a></p></div>
+  <div class="fa">
+    <article class="exercise" id="exercise-1" data-reviewed-exercise="1">
+      <span class="tag">تمرین ۱ · ۳۰ دقیقه · Senior</span>
+      <h3>سفارش ۴۲ و چهار نمای مشتق</h3>
+      <p><b>موقعیت:</b> فروشگاه سفارش می‌گیرد و چهار نمای مشتق دارد: کش وضعیت، ایندکس جست‌وجو، گزارش فروش، مدل پیشنهاد. سفارش ۴۲ در Postgres ثبت می‌شود.</p>
+      <p><b>خواسته:</b> ۱) برای هر واقعیت بگو مرجع کجاست و کدام نما مشتق است. ۲) اگر commit موفق شود ولی انتشار رویداد بترکد چه می‌شود؟ ۳) قرارداد تازگی، مسیر بازسازی و حداقل هزینهٔ هر نما را بنویس.</p>
+      <p><b>تحویل:</b> یک جدول پنج‌ستونی + یک سناریوی خرابی.</p>
+      <p><b>معیار قبولی:</b> هر نما منبع و ورودی بازسازی دارد؛ حالت publish failure توضیح داده شده؛ تازگی و هزینه صریح‌اند.</p>
+      <a href="solutions.html#sol-1">راه‌حل کامل ↗</a>
+    </article>
+    <article class="exercise" id="exercise-2" data-reviewed-exercise="2">
+      <span class="tag">تمرین ۲ · ۴۵ دقیقه · Senior</span>
+      <h3>دو میلیون سفارش در روز</h3>
+      <p><b>موقعیت:</b> روزی ۲ میلیون سفارش، اوج ۱۰ برابر، گزارش فروش، و قانونی که داده باید داخل کشور بماند. هر رکورد حدود ۲۰۰ بایت.</p>
+      <p><b>خواسته:</b> اندازهٔ رکورد، read/write ratio، SLO و رشد را بنویس؛ سه طرح single-node، primary+replica و sharded را با عدد ظرفیت مقایسه کن؛ backup، failover و جای داده را حساب کن.</p>
+      <p><b>تحویل:</b> جدول مقایسه + یک تصمیم + شرط بازنگری.</p>
+      <p><b>معیار قبولی:</b> هر طرح عدد دارد، گلوگاهش نام‌برده شده، و تصمیم با trigger همراه است.</p>
+      <a href="solutions.html#sol-2">راه‌حل کامل ↗</a>
+    </article>
+    <article class="exercise" id="exercise-3" data-reviewed-exercise="3">
+      <span class="tag">تمرین ۳ · ۴۵ دقیقه · Staff</span>
+      <h3>حذف یک کاربر</h3>
+      <p><b>موقعیت:</b> کاربر می‌گوید داده‌ام را پاک کن. رد داده در Postgres، کش، ایندکس، لاگ append-only، backup و دادهٔ آموزش مدل است.</p>
+      <p><b>خواسته:</b> رد درخواست را از مرجع تا همهٔ کپی‌ها دنبال کن؛ PII separation، retention، segment rewrite و key deletion را مقایسه کن؛ بگو بعد از restore چه چیزی نباید زنده شود؛ کدام تصمیم تفسیر حقوقی می‌خواهد.</p>
+      <p><b>تحویل:</b> runbook حذف + ماتریس کپی‌ها.</p>
+      <p><b>معیار قبولی:</b> همهٔ کپی‌ها و restore پوشش دارند؛ مرز تصمیم فنی و حقوقی روشن است.</p>
+      <a href="solutions.html#sol-3">راه‌حل کامل ↗</a>
+    </article>
   </div>
 
-  <h3><span class="fa">آزمایشگاه‌های تکمیلی</span><span class="en">Extended labs</span></h3>
-  <details><summary><span class="fa">۱. کدام منبع، کدام مشتق؟ (۳۰–۶۰ دقیقه)</span><span class="en">1. Which source, which derived? (30–60 min)</span></summary>
-    <div class="fa"><p>این‌ها را داری: دیتابیس سفارش، کش وضعیت، ایندکس جست‌وجو، گزارش ماهانه، مدل پیشنهاد. برای هر کدام بگو منبع است یا مشتق و چرا. بعد بگو با یک سفارش تازه، کدام‌ها باید به‌روز شوند و خبر با چه مکانیزمی پخش می‌شود.</p></div>
-    <div class="en"><p>Your lineup: the orders database, the status cache, the search index, the monthly report, the recommendation model. For each, say source or derived, and why. Then: when a new order lands, which ones update, and how does the news travel?</p></div>
-  </details>
-  <details><summary><span class="fa">۲. دو میلیون سفارش در روز (۳۰–۶۰ دقیقه)</span><span class="en">2. Two million orders a day (30–60 min)</span></summary>
-    <div class="fa"><p>روزانه ۲ میلیون سفارش، گزارش تحلیلی برای فروش، و قانونی که دادهٔ کاربر را داخل کشور نگه می‌دارد. برای هر سه بگو کِی از تک‌ماشین به توزیع‌شده می‌رسی، چرا، و ارزان‌ترین معماری که کار را راه می‌اندازد چیست.</p></div>
-    <div class="en"><p>Two million orders a day, analytical reports for sales, and a law keeping user data in the country. For each, say when you move from single-node to distributed, why, and the cheapest architecture that does the job.</p></div>
-  </details>
-  <details><summary><span class="fa">۳. حذف روی event log (۱–۲ ساعت)</span><span class="en">3. Deletion on an event log (1–2 hours)</span></summary>
-    <div class="fa"><p>سیستم روی یک append-only event log ساخته شده و کاربر می‌گوید داده‌ام را پاک کن. چه راه‌های مهندسی داری؟ هر راه را با تریدآفش بگو: tombstone، crypto-shredding، compaction، یا کپی جدا.</p></div>
-    <div class="en"><p>The system is built on an append-only event log, and a user asks you to delete their data. What engineering moves do you have? Give each with its trade-off: tombstones, crypto-shredding, compaction, or a separate copy.</p></div>
-  </details>
+  <div class="en">
+    <article class="exercise">
+      <span class="tag">Exercise 1 · 30 min · Senior</span>
+      <h3>Order 42 and four derived views</h3>
+      <p><b>Situation:</b> a shop takes orders and has four derived views: a status cache, a search index, a sales report, and a recommendation model. Order 42 is written to Postgres.</p>
+      <p><b>Ask:</b> 1) for each fact, say where the authority is and which view is derived; 2) what happens when the commit succeeds but publishing the event fails? 3) write each view's freshness contract, rebuild path, and minimum cost.</p>
+      <p><b>Deliverable:</b> a five-column table plus one failure scenario.</p>
+      <p><b>Pass:</b> every view has a source and build inputs; the publish-failure case is explained; freshness and cost are explicit.</p>
+      <a href="solutions.html#sol-1">Worked solution ↗</a>
+    </article>
+    <article class="exercise">
+      <span class="tag">Exercise 2 · 45 min · Senior</span>
+      <h3>Two million orders a day</h3>
+      <p><b>Situation:</b> 2 million orders a day, 10× peaks, sales analytics, and a law keeping data in one country. A record is about 200 bytes.</p>
+      <p><b>Ask:</b> write down record size, read/write ratio, SLOs, and growth; compare single-node, primary+replica, and sharded designs with real capacity numbers; account for backup, failover, and data placement.</p>
+      <p><b>Deliverable:</b> a comparison table, one decision, and one revisit trigger.</p>
+      <p><b>Pass:</b> every design has numbers, its bottleneck is named, and the decision carries a trigger.</p>
+      <a href="solutions.html#sol-2">Worked solution ↗</a>
+    </article>
+    <article class="exercise">
+      <span class="tag">Exercise 3 · 45 min · Staff</span>
+      <h3>Delete one user</h3>
+      <p><b>Situation:</b> a user asks you to delete their data. It lives in Postgres, a cache, an index, an append-only log, a backup, and model training data.</p>
+      <p><b>Ask:</b> trace the request from the record to every copy; compare PII separation, retention, segment rewriting, and key deletion; say what must never come back after a restore; name which call needs legal interpretation.</p>
+      <p><b>Deliverable:</b> a deletion runbook plus a copy matrix.</p>
+      <p><b>Pass:</b> every copy and restore is covered; the line between engineering and legal is explicit.</p>
+      <a href="solutions.html#sol-3">Worked solution ↗</a>
+    </article>
+  </div>
+
+  <div class="decision">
+    <div class="fa"><p><b>راه‌حل‌های این فصل:</b> <a href="solutions.html#sol-1">تمرین ۱</a> · <a href="solutions.html#sol-2">تمرین ۲</a> · <a href="solutions.html#sol-3">تمرین ۳</a> — اول خودت، بعد مقایسه.</p></div>
+    <div class="en"><p><b>Worked solutions:</b> <a href="solutions.html#sol-1">exercise 1</a> · <a href="solutions.html#sol-2">exercise 2</a> · <a href="solutions.html#sol-3">exercise 3</a> — try first, then compare.</p></div>
+  </div>
 </section>
 </main>
 </div>
