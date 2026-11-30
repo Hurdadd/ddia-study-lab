@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-hue="peach" data-default-lang="fa" data-title-fa="DDIA فصل ۱ (بازطراحی): انتخاب‌ها و هزینه‌های معماری سیستم‌های داده" data-title-en="DDIA Chapter 1 (redesign): Trade-offs in data systems architecture">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DDIA فصل ۱ (بازطراحی): انتخاب‌ها و هزینه‌های معماری سیستم‌های داده</title>
+<meta name="robots" content="noindex, follow">
+<meta name="description" content="بازطراحی روایی فصل ۱ DDIA: دو شکل بار کاری، کدام کپی می‌تواند اشتباه باشد، چه کسی هزینهٔ خرابی را می‌دهد، و کِی یک ماشین کافی است.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/ddia.css">
+<link rel="stylesheet" href="../assets/concept-labs.css">
+<style>
+  .draft-banner{max-width:760px;margin:0 auto 18px;padding:14px 18px;border:1px solid var(--line);border-inline-start:4px solid var(--hue-deep);border-radius:14px;background:var(--ground-2);color:var(--muted);font-size:14.5px;line-height:1.8;text-align:center}
+  .draft-banner b{color:var(--ink)}
+  .clock{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:13px;letter-spacing:.06em;color:var(--hue-deep);background:var(--ground-3);border-radius:999px;padding:5px 12px;margin-bottom:10px}
+  .kicker{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--hue-deep);margin-bottom:6px}
+  .lede-sm{font-size:1.03em;color:var(--muted);max-width:66ch}
+  .story{background:var(--ground-2);border:1px solid var(--line);border-inline-start:4px solid var(--hue-deep);border-radius:18px;padding:22px 24px;margin:18px 0}
+  .story p{max-width:64ch}
+  .grid-2,.grid-3,.grid-4{display:grid;gap:14px;margin:18px 0}
+  .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  @media(max-width:980px){.grid-4{grid-template-columns:1fr 1fr}.grid-3{grid-template-columns:1fr 1fr}}
+  @media(max-width:640px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}}
+  .card{background:var(--ground-2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .card h4{margin:0 0 6px;font-size:1rem;line-height:1.5}
+  .card p{margin:.2em 0;font-size:14.5px;line-height:1.75;color:var(--muted)}
+  .card .tagline{font-size:11.5px;font-weight:800;color:var(--hue-deep);letter-spacing:.04em}
+  .decision{background:var(--ground-3);border:1px solid var(--line);border-radius:16px;padding:15px 18px;margin:16px 0}
+  .decision p{margin:.25em 0;max-width:64ch}
+  .stat-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  .stat{background:var(--ground-2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13.5px;line-height:1.5}
+  .stat b{display:block;font-size:1.15em;color:var(--ink)}
+  .timeline{list-style:none;padding:0;margin:14px 0}
+  .timeline li{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .timeline time{font-family:var(--font-mono);font-size:12.5px;color:var(--hue-deep)}
+  .timeline p{margin:0;font-size:14.5px;line-height:1.75}
+  .pull{font-size:1.12em;font-weight:800;line-height:1.8;border-inline-start:4px solid var(--hue-deep);padding:4px 0 4px 16px;margin:18px 0;max-width:58ch}
+  .table-wrap{max-width:100%;overflow-x:auto;margin:18px 0}
+  .doc .fa,.doc .en{min-width:0}
+  .doc table{table-layout:fixed}
+  .doc th,.doc td{overflow-wrap:break-word}
+  .doc section > h2{width:100%;justify-content:flex-start}
+  .source{font-size:13px;color:var(--faint);margin-top:14px}
+  .source a{color:var(--muted)}
+  .qa{display:grid;gap:12px;margin:16px 0}
+  .qa .card h4{font-size:15px}
+  .beyond{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+  @media(max-width:760px){.beyond{grid-template-columns:1fr}}
+  .beyond .card{border-inline-start:4px solid var(--hue)}
+  .beyond .num{font-family:var(--font-mono);font-size:12px;color:var(--hue-deep)}
+
+  /* readability + visual hierarchy pass */
+  body{font-size:18px}
+  .doc p{max-width:63ch;line-height:1.95}
+  .kicker{background:var(--hue);color:#302828;padding:4px 12px;border-radius:999px;font-size:11px;letter-spacing:.08em}
+  .doc section > h2{font-size:2rem;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:18px}
+  .secnum{width:48px;height:48px;min-width:48px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:1.2rem;padding:0}
+  .lede-sm{font-size:1.08em;color:var(--ink);background:var(--ground-2);border-inline-start:3px solid var(--hue);border-radius:10px;padding:9px 14px;max-width:63ch}
+  .card{border-top:3px solid var(--hue);box-shadow:0 1px 2px rgba(48,40,40,.04);transition:transform .18s var(--ease),box-shadow .18s}
+  .card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(48,40,40,.08)}
+  .card h4{font-size:1.02rem}
+  .card p{font-size:14.5px;line-height:1.8}
+  .pull{background:var(--ground-2);border:1px solid var(--line);border-inline-start:5px solid var(--hue-deep);border-radius:14px;padding:14px 18px;font-size:1.18em}
+  .decision{border-inline-start:5px solid var(--hue-deep)}
+  .doc table th{background:var(--hue)}
+  .doc table tr:nth-child(even) td{background:rgba(48,40,40,.018)}
+  .toc a{border-radius:8px;padding:6px 8px}
+  .toc a:hover{background:var(--ground-2)}
+  .toc a.active{background:var(--hue);color:#302828}
+  .story-strip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+  .story-strip b{color:var(--ink);font-family:var(--font-mono);font-size:12.5px}
+  .story-strip .chip{background:var(--ground-2);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+  .story-strip .sep{color:var(--faint)}
+  #readbar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--hue-deep);z-index:120;transition:width .1s linear}
+  .doc-hero{position:relative}
+  .doc-hero::before{content:"";position:absolute;inset-inline-end:-8%;top:-18%;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe08a 0%,rgba(255,224,138,0) 70%);opacity:.55;pointer-events:none;z-index:0}
+  .doc-hero > *{position:relative;z-index:1}
+</style>
+</head>
+<body>
+<div id="readbar"></div>
+
+<header class="topbar">
+  <a class="wordmark" href="../index.html">DDIA<em>·</em><span class="fa">مطالعه</span><span class="en">STUDY</span></a>
+  <nav class="topnav">
+    <a href="../index.html"><span class="fa">نقشه راه</span><span class="en">Roadmap</span></a>
+    <a href="index.html"><span class="fa">نسخهٔ اصلی فصل ۱</span><span class="en">Original chapter 1</span></a>
+    <a href="../ch2-nonfunctional/index.html"><span class="fa">فصل بعد</span><span class="en">Next chapter</span></a>
+    <a href="../glossary/index.html"><span class="fa">واژه‌نامه</span><span class="en">Glossary</span></a>
+  </nav>
+  <button class="langbtn" data-lang-toggle><span class="fa">EN</span><span class="en">فارسی</span></button>
+  <button class="iconbtn" data-theme-toggle aria-label="theme">
+    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+
+<section class="doc-hero">
+  <p class="crumb"><a href="../index.html"><span class="fa">نقشه راه</span><span class="en">Roadmap</span></a> / <span class="fa">فصل ۱ · پیش‌نویس بازطراحی</span><span class="en">Chapter 1 · redesign draft</span></p>
+  <h1 class="reveal"><span class="fa">انتخاب‌ها و هزینه‌های معماری سیستم‌های داده</span><span class="en">Trade-offs in data systems architecture</span></h1>
+  <p class="lede reveal"><span class="fa">یک شب، یک گزارش، و چهار تصمیمی که معماری داده را می‌سازند.</span><span class="en">One night, one report, and four decisions that shape a data architecture.</span></p>
+  <div class="story-strip reveal">
+    <span class="chip"><b>−۳h</b> <span class="fa">گزارش شروع شد</span><span class="en">report starts</span></span>
+    <span class="sep">→</span>
+    <span class="chip"><b>۳:۱۲</b> <span class="fa">p99 = ۱.۸ ثانیه</span><span class="en">p99 = 1.8 s</span></span>
+    <span class="sep">→</span>
+    <span class="chip"><b><span class="fa">بعد</span><span class="en">after</span></b> <span class="fa">اولین تصمیم</span><span class="en">first decision</span></span>
+  </div>
+  <div class="meta-row reveal">
+    <span><b><span class="fa">پیش‌نویس</span><span class="en">Draft</span></b></span><span class="dot">·</span>
+    <span><span class="fa">۱۰ بخش · ۸ نمودار · ۳ لَب · حدود ۳۰ دقیقه</span><span class="en">10 parts · 8 diagrams · 3 labs · about 30 min</span></span><span class="dot">·</span>
+    <span><span class="fa">یک حادثهٔ واقعی، چهار تصمیم</span><span class="en">One real incident, four decisions</span></span>
+  </div>
+</section>
+
+<div class="draft-banner">
+  <div class="fa"><b>پیش‌نویس بازطراحی.</b> نسخهٔ کامل و فعلی فصل <a href="index.html">اینجاست</a>. این نسخه نمودارها و لَب‌ها را نگه داشته و عمق را به فصل‌های بعد وصل می‌کند.</div>
+  <div class="en"><b>Redesign draft.</b> The current full chapter is <a href="index.html">here</a>. This version keeps the diagrams and labs and connects the depth to later chapters.</div>
+</div>
+
+<div class="doc-wrap">
+<nav class="toc">
+  <h3><span class="fa">فهرست</span><span class="en">Contents</span></h3>
+  <a href="#scene"><span class="fa">۰. ۳:۱۲ بامداد</span><span class="en">0. 3:12 a.m.</span></a>
+  <a href="#map"><span class="fa">۱. چهار لنز</span><span class="en">1. Four lenses</span></a>
+  <a href="#workloads"><span class="fa">۲. دو بار، دو شکل</span><span class="en">2. Two workloads</span></a>
+  <a href="#copies"><span class="fa">۳. کدام کپی؟</span><span class="en">3. Which copy?</span></a>
+  <a href="#failure"><span class="fa">۴. هزینهٔ خرابی</span><span class="en">4. Cost of failure</span></a>
+  <a href="#machine"><span class="fa">۵. یک ماشین یا چند؟</span><span class="en">5. One or many?</span></a>
+  <a href="#society"><span class="fa">۶. سؤال پشت سؤال</span><span class="en">6. Behind the question</span></a>
+  <a href="#close"><span class="fa">۷. برگشت به ۳:۱۲</span><span class="en">7. Back to 3:12</span></a>
+  <a href="#beyond"><span class="fa">۸. فراتر از فصل ۱</span><span class="en">8. Beyond chapter 1</span></a>
+  <a href="#deep"><span class="fa">۹. عمق بیشتر</span><span class="en">9. Deep dives</span></a>
+  <a href="#interview"><span class="fa">۱۰. مصاحبه</span><span class="en">10. Interview</span></a>
+  <a href="#exercises"><span class="fa">۱۱. تمرین‌ها</span><span class="en">11. Exercises</span></a>
+</nav>
+
+<main class="doc">
+
+<section id="scene">
+  <span class="kicker"><span class="fa">صحنه</span><span class="en">The scene</span></span>
+  <h2 class="reveal"><span class="secnum"><span class="fa">۰</span><span class="en">0</span></span> <span class="fa">۳:۱۲ بامداد</span><span class="en">3:12 a.m.</span></h2>
+  <span class="clock"><span class="fa">p99 = ۱.۸s</span><span class="en">p99 = 1.8s</span></span>
+  <div class="fa story">
+    <p>پیجر روی میز می‌لرزد. ساعت ۳:۱۲ بامداد است و p99 چکاوت از ۴۰۰ میلی‌ثانیه گذشته: ۱.۸ ثانیه. هنوز خطای ۵۰۰ نداری، ولی سبدها دارند خالی می‌شوند و هر ثانیه یعنی پول.</p>
+    <p>سه ساعت قبل، تیم مالی گزارش پایان ماه را اجرا کرده: یک <code dir="ltr">GROUP BY city</code> روی ۱۸۰ میلیون سفارش. کوئری هنوز تمام نشده، و همان دیسکی را می‌خواند که چکاوت روی آن می‌نویسد.</p>
+    <p>اولین فکرت ایندکس است. ایندکس روی <code dir="ltr">city</code> هم بزنی، فرقی نمی‌کند: گزارش باید همهٔ ردیف‌ها را بخواند؛ ایندکس برای پیدا کردن چند ردیف است، نه جمع زدن همه. ایندکس پوشا هم که کل جدول را کپی می‌کند، فقط یک کپی دیگر است.</p>
+    <p>اینجا اولین تصمیم معماری‌ات را گرفته‌ای، بدون اینکه اسمش را بدانی: <b>چکاوت و گزارش دو بارِ کاری با دو شکل‌اند.</b> یکی چند ردیف را می‌خواند و می‌نویسد؛ دیگری میلیون‌ها ردیف را اسکن می‌کند. روی یک منبع، دومی اولی را خفه می‌کند.</p>
+    <p class="source">این صحنهٔ آموزشی است و عددهایش برای نشان دادن شکل مسئله انتخاب شده‌اند. حادثهٔ GitLab در بخش ۳ واقعی و مستند است.</p>
+  </div>
+  <div class="en story">
+    <p>The pager goes off at 3:12 a.m. Checkout p99 has crossed 400 ms: it is 1.8 seconds. There are no 500s yet, but carts are being abandoned, and every second costs money.</p>
+    <p>Three hours earlier, finance started the month-end report: a <code dir="ltr">GROUP BY city</code> over 180 million orders. It is still running, reading the same disk checkout writes to.</p>
+    <p>Your first instinct is an index. An index on <code dir="ltr">city</code> will not help. The report has to read every row; an index finds a few rows; it does not add up all of them. A covering index that copies the table is just another copy.</p>
+    <p>You have made your first architecture decision without naming it: <b>checkout and reporting are two workloads with two shapes.</b> One reads and writes a few rows; the other scans millions. On one resource, the second starves the first.</p>
+    <p class="source">This is a teaching scene; the numbers illustrate the shape of the problem. The GitLab incident in section 3 is real and sourced.</p>
+  </div>
+  <p class="pull"><span class="fa">سؤال فصل: کدام نسخه از داده اجازه دارد اشتباه باشد، و بابتش چه چیزی می‌دهی؟</span><span class="en">The chapter question: which copy of the data is allowed to be wrong, and what are you paying for that permission?</span></p>
+</section>
+
+<section id="map">
+  <span class="kicker"><span class="fa">نقشه</span><span class="en">The map</span></span>
+  <h2 class="reveal"><span class="secnum"><span class="fa">۱</span><span class="en">1</span></span> <span class="fa">چهار لنز برای یک شب</span><span class="en">Four lenses for one night</span></h2>
+  <p class="lede-sm"><span class="fa">هر تصمیم معماری داده، جواب یکی از این چهار سؤال است. بقیهٔ فصل همین چهار تا را باز می‌کند.</span><span class="en">Every data-architecture decision answers one of these four questions. The rest of the chapter opens them up.</span></p>
+  <div class="grid-4 fa">
+    <article class="card"><span class="tagline">لنز ۱</span><h4>بار کاری</h4><p>این کار عملیاتی است یا تحلیلی؟ چند ردیف را می‌خواند یا میلیون‌ها ردیف را؟</p></article>
+    <article class="card"><span class="tagline">لنز ۲</span><h4>حقیقت</h4><p>این داده منبع است یا مشتق؟ اگر بسوزد، از کجا بازسازی می‌شود؟</p></article>
+    <article class="card"><span class="tagline">لنز ۳</span><h4>خرابی</h4><p>چه کسی هزینهٔ خرابی را می‌دهد: تو، ابر، یا مشتری؟</p></article>
+    <article class="card"><span class="tagline">لنز ۴</span><h4>مقیاس</h4><p>یک ماشین کافی است یا باید پخش شود؟ چرا؟</p></article>
+  </div>
+  <div class="grid-4 en">
+    <article class="card"><span class="tagline">Lens 1</span><h4>Workload</h4><p>Is this operational or analytical? A few rows, or millions?</p></article>
+    <article class="card"><span class="tagline">Lens 2</span><h4>Truth</h4><p>Is this data a source or derived? If it burns down, where is it rebuilt from?</p></article>
+    <article class="card"><span class="tagline">Lens 3</span><h4>Failure</h4><p>Who pays for failure: you, the cloud, or the customer?</p></article>
+    <article class="card"><span class="tagline">Lens 4</span><h4>Scale</h4><p>Is one machine enough, or must it be spread out? Why?</p></article>
+  </div>
+  <div class="diagram">
+    <div class="cap"><b><span class="fa">نقشهٔ فصل: چهار لنز و هزینهٔ هر انتخاب</span><span class="en">Chapter map: four lenses and the cost of each choice</span></b><a class="open" href="diagrams/ch1-map.html" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
+    <iframe src="diagrams/ch1-map.html" title="Chapter 1 map" loading="lazy" style="height:720px"></iframe>
+  </div>
+
+  <h3><span class="fa">پایه: سه چیزی که باید بدانی</span><span class="en">Basics: three things to know</span></h3>
+  <div class="grid-3 fa">
+    <article class="card"><h4>data-intensive یا compute-intensive؟</h4><p>اگر درد اصلی ذخیره، پیدا کردن و به‌روز نگه داشتن داده است، data-intensive؛ اگر خود محاسبه سنگین است، compute-intensive. یک محصول می‌تواند هر دو باشد.</p></article>
+    <article class="card"><h4>بلوک‌های ساختمانی</h4><p>دیتابیس حقیقت را نگه می‌دارد، کش خواندن را تند می‌کند، ایندکس جست‌وجو می‌دهد، stream و batch داده را تبدیل می‌کنند. هیچ‌کدام همه‌کاره نیست.</p></article>
+    <article class="card"><h4>اصطلاحات پایه</h4><p>frontend سمت کاربر، backend سمت سرور، data infrastructure دیتابیس/کش/صف. کد برنامه معمولاً stateless است؛ state در کلاینت یا زیرساخت می‌ماند.</p></article>
+  </div>
+  <div class="grid-3 en">
+    <article class="card"><h4>Data-intensive or compute-intensive?</h4><p>If the hard part is storing, finding, and keeping data current, it is data-intensive; if the calculation itself is hard, compute-intensive. A product can be both.</p></article>
+    <article class="card"><h4>Building blocks</h4><p>A database stores the facts, a cache speeds reads, an index supports search, stream and batch processors transform data. None does everything well.</p></article>
+    <article class="card"><h4>Core terms</h4><p>Frontend is the client, backend is the server, data infrastructure is the databases, caches, and queues. App code is usually stateless; state lives on the client or in infrastructure.</p></article>
+  </div>
+
+  <h3><span class="fa">چه کسی با داده کار می‌کند</span><span class="en">Who works with the data</span></h3>
+  <div class="grid-3 fa">
+    <article class="card"><h4>Backend engineer</h4><p>سرویس خواندن/نوشتن کاربر را می‌سازد؛ مالک قرارداد API و latency است.</p></article>
+    <article class="card"><h4>Business analyst / BI</h4><p>گزارش مدیریتی می‌سازد و تعریف «عدد درست» را با تیم فنی هم‌تراز می‌کند.</p></article>
+    <article class="card"><h4>Data scientist</h4><p>مدل و feature می‌سازد: پیشنهاددهنده، امتیاز ریسک، فیلتر اسپم.</p></article>
+    <article class="card"><h4>Data engineer</h4><p>pipeline و زیرساخت داده را می‌سازد و نگه می‌دارد؛ پل عملیات و تحلیل.</p></article>
+    <article class="card"><h4>Analytics engineer</h4><p>داده را برای تحلیل‌گر مدل و تمیز می‌کند؛ مالک معنا و تست کیفیت.</p></article>
+  </div>
+  <div class="grid-3 en">
+    <article class="card"><h4>Backend engineer</h4><p>Builds the read/write service; owns the API contract and latency.</p></article>
+    <article class="card"><h4>Business analyst / BI</h4><p>Builds management reports and aligns the definition of "the right number" with engineering.</p></article>
+    <article class="card"><h4>Data scientist</h4><p>Builds models and features: recommenders, risk scores, spam filters.</p></article>
+    <article class="card"><h4>Data engineer</h4><p>Builds and runs pipelines and data infrastructure; the bridge between operations and analysis.</p></article>
+    <article class="card"><h4>Analytics engineer</h4><p>Models and cleans data for analysts; owns meaning and quality tests.</p></article>
+  </div>
+
+  <h3><span class="fa">در یک نگاه</span><span class="en">At a glance</span></h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th><span class="fa">سؤال</span><span class="en">Question</span></th><th><span class="fa">تصمیم</span><span class="en">Decision</span></th><th><span class="fa">فصل بعد</span><span class="en">Next chapter</span></th></tr></thead>
+      <tbody>
+        <tr><td><span class="fa">بار کاری چیست؟</span><span class="en">What is the workload?</span></td><td><span class="fa">OLTP یا OLAP، و چرا جدا</span><span class="en">OLTP or OLAP, and why separate</span></td><td>6–7</td></tr>
+        <tr><td><span class="fa">کدام کپی حقیقت است؟</span><span class="en">Which copy is the truth?</span></td><td><span class="fa">منبع یا مشتق، و مسیر بازسازی</span><span class="en">Source or derived, and the rebuild path</span></td><td>13</td></tr>
+        <tr><td><span class="fa">چه کسی خرابی را می‌دهد؟</span><span class="en">Who pays for failure?</span></td><td><span class="fa">ابر، colo، یا هیبرید</span><span class="en">Cloud, colo, or hybrid</span></td><td>9</td></tr>
+        <tr><td><span class="fa">مقیاس لازم است؟</span><span class="en">Is scale needed?</span></td><td><span class="fa">یک ماشین یا چند ماشین</span><span class="en">One machine or many</span></td><td>7</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="workloads">
+  <span class="kicker"><span class="fa">لنز ۱ · بار کاری</span><span class="en">Lens 1 · workload</span></span>
+  <h2 class="reveal"><span class="secnum"><span class="fa">۲</span><span class="en">2</span></span> <span class="fa">دو بار، دو شکل</span><span class="en">Two workloads, two shapes</span></h2>
+  <p class="lede-sm"><span class="fa">چکاوت و گزارش هر دو به سفارش‌ها نیاز دارند؛ ولی به دو شکل ناسازگار. مسئله «کند بودن» نیست؛ مسئلهٔ اشباع یک منبع مشترک است.</span><span class="en">Checkout and reporting both need orders, in incompatible shapes. The problem is not "slow"; it is one shared resource being saturated.</span></p>
+
+  <div class="fa">
+    <p>چکاوت یک <b>نقطه‌خوان</b> است: <code dir="ltr">SELECT * FROM orders WHERE id = 42</code>. یک ردیف، با کلید، در چند میلی‌ثانیه. نوشتنش هم کوچک است: یک ردیف درج می‌شود، یک وضعیت عوض می‌شود. دیتابیس باید این کار را هزاران بار در ثانیه انجام دهد و هر بار جواب تازه بدهد.</p>
+    <p>گزارش یک <b>اسکن</b> است: <code dir="ltr">SELECT city, SUM(amount) FROM orders GROUP BY city</code>. میلیون‌ها ردیف، بدون کلید. ایندکس روی <code dir="ltr">city</code> اینجا کمکی نمی‌کند، چون باید همهٔ ردیف‌ها خوانده شوند؛ چیزی که کمک می‌کند ذخیره‌سازی ستونی و فشرده است.</p>
+    <p>مارتین فاولر این الگو را <a href="https://martinfowler.com/bliki/ReportingDatabase.html" target="_blank" rel="noopener">Reporting Database</a> نامید: نیاز عملیاتی و نیاز گزارشی، اسکیمای متفاوت و الگوی دسترسی متفاوت می‌خواهند؛ وقتی تفاوت جدی شد، گزارش را به دیتابیسی جدا می‌بری که کپیِ داده با اسکیمای دیگر است.</p>
+  </div>
+  <div class="en">
+    <p>Checkout is a <b>point read</b>: <code dir="ltr">SELECT * FROM orders WHERE id = 42</code>. One row, by key, in milliseconds. The write is small too: insert one row, update one status. The database does that thousands of times a second and returns fresh answers.</p>
+    <p>The report is a <b>scan</b>: <code dir="ltr">SELECT city, SUM(amount) FROM orders GROUP BY city</code>. Millions of rows, no key. An index on <code dir="ltr">city</code> does not help, because every row has to be read; columnar, compressed storage does.</p>
+    <p>Martin Fowler named this pattern <a href="https://martinfowler.com/bliki/ReportingDatabase.html" target="_blank" rel="noopener">Reporting Database</a>: operational needs and reporting needs want different schemas and different access patterns. When the difference gets serious, reporting moves to a separate database that holds a copy of the data in a different shape.</p>
+  </div>
+
+  <div class="diagram">
+    <div class="cap"><b><span class="fa">OLTP و OLAP: دو زندگی یک داده</span><span class="en">OLTP and OLAP: two lives of the same data</span></b><a class="open" href="diagrams/oltp-olap-compare.html" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
+    <iframe src="diagrams/oltp-olap-compare.html" title="OLTP vs OLAP" loading="lazy" style="height:760px"></iframe>
+  </div>
+
+  <h3><span class="fa">چرا یک منبع کافی نیست</span><span class="en">Why one resource is not enough</span></h3>
+  <p class="lede-sm"><span class="fa">سه چیز مشترک، هر سه با هم گلوگاه می‌شوند.</span><span class="en">Three shared things become the bottleneck together.</span></p>
+  <div class="grid-3 fa">
+    <article class="card"><h4>دیسک</h4><p>اسکن تحلیلی، IO را اشغال می‌کند؛ نوشتن چکاوت در صف می‌ماند.</p></article>
+    <article class="card"><h4>buffer cache</h4><p>اسکن، صفحه‌های داغ را از کش بیرون می‌اندازد؛ خواندن نقطه‌ای کند می‌شود.</p></article>
+    <article class="card"><h4>قفل و snapshot</h4><p>تراکنش طولانی گزارش، vacuum و قفل‌ها را عقب می‌اندازد.</p></article>
+  </div>
+  <div class="grid-3 en">
+    <article class="card"><h4>Disk</h4><p>The analytical scan occupies IO; checkout writes queue behind it.</p></article>
+    <article class="card"><h4>Buffer cache</h4><p>The scan evicts hot pages; point reads get slower.</p></article>
+    <article class="card"><h4>Locks and snapshots</h4><p>A long report transaction holds back vacuum and locks.</p></article>
+  </div>
+
+  <h3><span class="fa">پنج گزینه، پنج قربانی</span><span class="en">Five options, five trade-offs</span></h3>
+  <div class="grid-3 fa">
+    <article class="card"><span class="tagline">۱</span><h4>replica خواندنی</h4><p><b>مثال:</b> گزارش دیروز روی replica، حتی با ۴۰ ثانیه lag.</p><p><b>می‌خری:</b> ارزانی و جدایی از primary. <b>می‌فروشی:</b> تازگی و ظرفیت replica زیر اسکن سنگین.</p></article>
+    <article class="card"><span class="tagline">۲</span><h4>انبار داده</h4><p><b>مثال:</b> ETL ساعتی؛ گزارش ۹ صبح با دادهٔ ۸ صبح.</p><p><b>می‌خری:</b> جداسازی کامل. <b>می‌فروشی:</b> pipeline جدید و تازگی ساعتی.</p></article>
+    <article class="card"><span class="tagline">۳</span><h4>ستونی بلادرنگ</h4><p><b>مثال:</b> ClickHouse روی کپی؛ اسکن ۱۸۰ میلیون ردیف در چند ثانیه.</p><p><b>می‌خری:</b> اسکن سریع. <b>می‌فروشی:</b> دادهٔ تکراری و همگام‌سازی.</p></article>
+    <article class="card"><span class="tagline">۴</span><h4>HTAP</h4><p><b>مثال:</b> یک سیستم با دو موتور برای تیم کوچک.</p><p><b>می‌خری:</b> عملیات کمتر. <b>می‌فروشی:</b> پیچیدگی و رفتار غیرقابل پیش‌بینی زیر بار mixed.</p></article>
+    <article class="card"><span class="tagline">۵</span><h4>materialized view</h4><p><b>مثال:</b> گزارش روزانه با refresh شبانه.</p><p><b>می‌خری:</b> سادگی و سرعت. <b>می‌فروشی:</b> گزارش ad-hoc و هزینهٔ refresh.</p></article>
+  </div>
+  <div class="grid-3 en">
+    <article class="card"><span class="tagline">1</span><h4>Read replica</h4><p><b>Example:</b> yesterday's report on a replica, even with 40 seconds of lag.</p><p><b>You buy:</b> cheap isolation from the primary. <b>You give up:</b> freshness and replica capacity under a heavy scan.</p></article>
+    <article class="card"><span class="tagline">2</span><h4>Data warehouse</h4><p><b>Example:</b> hourly ETL; the 9 a.m. report has 8 a.m. data.</p><p><b>You buy:</b> full separation. <b>You give up:</b> a new pipeline and hourly freshness.</p></article>
+    <article class="card"><span class="tagline">3</span><h4>Real-time columnar</h4><p><b>Example:</b> ClickHouse on a copy; 180 million rows in seconds.</p><p><b>You buy:</b> fast scans. <b>You give up:</b> duplicated data and synchronization.</p></article>
+    <article class="card"><span class="tagline">4</span><h4>HTAP</h4><p><b>Example:</b> one system with two engines for a small team.</p><p><b>You buy:</b> less operation. <b>You give up:</b> complexity and unpredictable mixed-load behavior.</p></article>
+    <article class="card"><span class="tagline">5</span><h4>Materialized view</h4><p><b>Example:</b> a daily report refreshed overnight.</p><p><b>You buy:</b> simplicity and speed. <b>You give up:</b> ad-hoc questions and refresh cost.</p></article>
+  </div>
+
+  <div class="decision">
+    <div class="fa"><p><b>قاعده:</b> تازگی ثانیه‌ای → replica؛ ساعتی یا روزانه → warehouse؛ اسکن سنگین ad-hoc → columnar؛ تیم کوچک و بار متوسط → HTAP یا materialized view.</p><p>اگر هیچ‌کدام جواب نداد، شاید مسئله گزارش نیست؛ شاید اسکیمای عملیاتی را برای گزارشی پیچانده‌ای که کسی نمی‌خواند.</p></div>
+    <div class="en"><p><b>The rule:</b> second-level freshness → replica; hourly or daily → warehouse; heavy ad-hoc scans → columnar; small team and moderate load → HTAP or a materialized view.</p><p>If none fits, the report may not be the problem; the operational schema may have been bent for a report nobody reads.</p></div>
+  </div>
+
+  <section class="concept-lab" id="try-olap" data-lab="olap" data-chapter="1">
+    <h3><span class="en">A heavy report meets checkout</span><span class="fa">گزارش سنگین در برابر پرداخت</span></h3>
+    <p><span class="en">Try the concept here: choose an action, inspect the state, then advance one event at a time.</span><span class="fa">همین‌جا مفهوم را امتحان کن؛ یک کار انتخاب کن، وضعیت را ببین و رویدادها را قدم‌به‌قدم جلو ببر.</span></p>
+    <noscript><p><span class="en">Enable JavaScript to run this local experiment.</span><span class="fa">برای اجرای این آزمایش محلی جاوااسکریپت را فعال کن.</span></p></noscript>
+  </section>
+
+  <h3><span class="fa">عمق: از OLTP تا تحلیل</span><span class="en">Depth: from OLTP to analytics</span></h3>
+  <div class="fa">
+    <p>گزارش فقط یک <code dir="ltr">SELECT</code> نیست؛ یک زنجیره است: استخراج از چند منبع، تبدیل به یک مدل قابل‌تحلیل (fact و dimension)، بارگذاری در انبار، و بعد مصرف. به این زنجیره ETL می‌گویند؛ اگر تبدیل را بعد از بارگذاری انجام دهی، ELT است.</p>
+    <p>دریاچهٔ داده همان انبار نیست: فایل خام را نگه می‌دارد و مصرف‌کننده بعداً به آن شکل می‌دهد. دریاچه انعطاف می‌خرد، به قیمت نظم و کیفیت؛ انبار نظم می‌خرد، به قیمت سختی تغییر. Reverse ETL هم نتیجهٔ تحلیل را برمی‌گرداند به ابزار عملیاتی، مثلاً یک segment به CRM.</p>
+  </div>
+  <div class="en">
+    <p>A report is not a <code dir="ltr">SELECT</code>; it is a chain: extract from several sources, transform into an analysis model (facts and dimensions), load it into a warehouse, then consume it. That chain is ETL; if the transform happens after loading, it is ELT.</p>
+    <p>A data lake is not a warehouse: it keeps raw files and lets consumers shape them later. The lake buys flexibility at the price of order and quality; the warehouse buys order at the price of rigidity. Reverse ETL sends an analytical result back into an operational tool, such as a segment into a CRM.</p>
+  </div>
+
+  <div class="diagram">
+    <div class="cap"><b><span class="fa">از OLTP تا تحلیل: ETL، دریاچه، OLAP بلادرنگ و Reverse ETL</span><span class="en">From OLTP to analytics: ETL, lake, real-time OLAP, reverse ETL</span></b><a class="open" href="diagrams/etl-analytics.html" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
+    <iframe src="diagrams/etl-analytics.html" title="ETL and analytics dataflow" loading="lazy" style="height:720px"></iframe>
+  </div>
+
+  <div class="callout">
+    <div class="tag"><span class="fa">در مصاحبه</span><span class="en">In an interview</span></div>
+    <div class="fa"><p>«چرا تحلیل روی دیتابیس عملیاتی نه؟» جواب «چون کند است» کافی نیست. بگو کدام منبع را اشباع می‌کند (دیسک، buffer cache، قفل) و چه چیزی را قربانی می‌کنی (تازگی، پول، پیچیدگی).</p></div>
+    <div class="en"><p>"Why not analytics on the operational database?" "Because it is slow" is not an answer. Name the resource it saturates (disk, buffer cache, locks) and what you trade away (freshness, money, complexity).</p></div>
+  </div>
+</section>
+
+<section id="copies">
+  <span class="kicker"><span class="fa">لنز ۲ · حقیقت</span><span class="en">Lens 2 · truth</span></span>
+  <h2 class="reveal"><span class="secnum"><span class="fa">۳</span><span class="en">3</span></span> <span class="fa">کدام کپی اجازه دارد اشتباه باشد؟</span><span class="en">Which copy may be wrong?</span></h2>
+  <p class="lede-sm"><span class="fa">این بخش با یک حادثهٔ واقعی شروع می‌شود، چون تفاوت «کپی» و «پشتیبان» تا وقتی داده از دست نرفته، انتزاعی به نظر می‌رسد.</span><span class="en">This section starts with a real incident, because the difference between "copy" and "backup" feels abstract until data is gone.</span></p>
+
+  <ul class="timeline fa">
+    <li><time>۱۷:۲۰</time><p>یک snapshot از دیتابیس production گرفته می‌شود و به staging می‌رود، برای load test دقیق‌تر.</p></li>
+    <li><time>۲۳:۳۰</time><p>مهندس باید دایرکتوری دادهٔ <code dir="ltr">db2</code> را پاک کند و از primary بسازد؛ دستور روی <code dir="ltr">db1</code> اجرا می‌شود.</p></li>
+    <li><time>۰۰:۰۰</time><p>تغییرات بین ۱۷:۲۰ و ۰۰:۰۰ از دست می‌رود؛ replica هم پاک شده بود و بکاپ <code dir="ltr">pg_dump</code> خالی بود.</p></li>
+  </ul>
+  <ul class="timeline en">
+    <li><time>17:20</time><p>A snapshot of the production database is taken into staging, for a more accurate load test.</p></li>
+    <li><time>23:30</time><p>An engineer needs to wipe <code dir="ltr">db2</code> and rebuild it from the primary; the command runs on <code dir="ltr">db1</code>.</p></li>
+    <li><time>00:00</time><p>Changes between 17:20 and 00:00 are lost; the replica was wiped too, and the <code dir="ltr">pg_dump</code> backups were empty.</p></li>
+  </ul>
+
+  <div class="stat-row">
+    <div class="stat"><b>۵٬۰۰۰</b><span class="fa">پروژه</span><span class="en">projects</span></div>
+    <div class="stat"><b>۵٬۰۰۰</b><span class="fa">کامنت</span><span class="en">comments</span></div>
+    <div class="stat"><b>۷۰۰</b><span class="fa">حساب</span><span class="en">accounts</span></div>
+    <div class="stat"><b>۱۸h</b><span class="fa">بازیابی</span><span class="en">restore</span></div>
+  </div>
+
+  <p class="pull"><span class="fa">replica یک کپی است که همه چیز را تکرار می‌کند، حتی حذف اشتباهی را. backup یک نقطهٔ بازگشت است.</span><span class="en">A replica is a copy that repeats everything, including the wrong delete. A backup is a point you can return to.</span></p>
+
+  <div class="fa">
+    <p>در معماری، هر داده یا <b>منبع</b> است یا <b>مشتق</b>. منبع حقیقت را نگه می‌دارد: سفارش ۴۲ در Postgres. مشتق از منبع ساخته می‌شود: کش Redis، ایندکس Elasticsearch، گزارش شبانه، feature برای مدل.</p>
+    <p>مشتق را می‌توان از نو ساخت، اگر منبع و ورودی‌های ساختش را داری. منبع را نمی‌توان از مشتق ساخت. امتحان ساده: اگر این کپی امروز بسوزد، از کجا بازسازی می‌شود؟</p>
+  </div>
+  <div class="en">
+    <p>Every piece of data is either a <b>source</b> or <b>derived</b>. The source holds the truth: order 42 in Postgres. Derived data is built from it: a Redis cache, an Elasticsearch index, a nightly report, a feature for a model.</p>
+    <p>Derived data can be rebuilt if you still have the source and the inputs that built it. A source cannot be rebuilt from its derived copies. A simple test: if this copy burned down today, where would it be rebuilt from?</p>
+  </div>
+
+  <div class="diagram">
+    <div class="cap"><b><span class="fa">منبع و مشتق: یک سفارش، سه کپی، یک حقیقت</span><span class="en">Source and derived: one order, three copies, one truth</span></b><a class="open" href="diagrams/record-derived.html" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
+    <iframe src="diagrams/record-derived.html" title="System of record vs derived data" loading="lazy" style="height:700px"></iframe>
+  </div>
+
+  <div class="decision">
+    <div class="fa"><p><b>آزمون بازسازی:</b> ۱) منبعش کجاست؟ ۲) ورودی‌های ساختش چیست؟ ۳) اگر عقب افتاد، از کجا شروع می‌کنی؟ اگر جواب هر سه را داری، مشتق است؛ اگر نه، منبع است و باید backup داشته باشد.</p></div>
+    <div class="en"><p><b>The rebuild test:</b> 1) where is its source? 2) what are its build inputs? 3) if it falls behind, where do you start? If you have all three answers, it is derived. If not, it is a source and it needs a backup.</p></div>
+  </div>
+
+  <div class="diagram">
+    <div class="cap"><b><span class="fa">چرخهٔ عمر یک داده: ثبت، کپی مشتق، حذف</span><span class="en">Life of a datum: record, derived copies, deletion</span></b><a class="open" href="diagrams/data-lifecycle.html" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
+    <iframe src="diagrams/data-lifecycle.html" title="Life of a datum" loading="lazy" style="height:700px"></iframe>
+  </div>
+
+  <div class="fa"><p>حذف، همین آزمون را سخت‌تر می‌کند: اگر کاربر می‌گوید «داده‌ام را پاک کن»، کافی نیست ردیف Postgres را پاک کنی؛ کش، ایندکس، گزارش و backup هم باید قرارداد حذف داشته باشند. وگرنه یک کپی، حقیقت را نقض می‌کند.</p></div>
+  <div class="en"><p>Deletion makes the test harder: if a user says "delete my data", removing the Postgres row is not enough; the cache, index, report, and backup need a deletion contract too. Otherwise a copy contradicts the truth.</p></div>
+
+  <section class="concept-lab" id="try-outbox" data-lab="outbox" data-chapter="1">
+    <h3><span class="en">A write and its copies</span><span class="fa">یک نوشتن و کپی‌هایش</span></h3>
+    <p><span class="en">Try the concept here: choose an action, inspect the state, then advance one event at a time.</span><span class="fa">همین‌جا مفهوم را امتحان کن؛ یک کار انتخاب کن، وضعیت را ببین و رویدادها را قدم‌به‌قدم جلو ببر.</span></p>
+    <noscript><p><span class="en">Enable JavaScript to run this local experiment.</span><span class="fa">برای اجرای این آزمایش محلی جاوااسکریپت را فعال کن.</span></p></noscript>
+  </section>
+
+  <p class="source">منبع حادثه: <a href="https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/" target="_blank" rel="noopener">GitLab, Postmortem of database outage of January 31</a>.</p>
+</section>
+
+<section id="failure">
+  <span class="kicker"><span class="fa">لنز ۳ · خرابی</span><span class="en">Lens 3 · failure</span></span>
+  <h2 class="reveal"><span class="secnum"><span class="fa">۴</span><span class="en">4</span></span> <span class="fa">چه کسی هزینهٔ خرابی را می‌دهد؟</span><span class="en">Who pays for failure?</span></h2>
+  <p class="lede-sm"><span class="fa">همان حادثه یک درس دوم هم داشت: بازیابی ۱۸ ساعت طول کشید، چون دیسک‌های شبکه‌ای حدود ۶۰Mbps throttled بودند.</span><span class="en">The same incident had a second lesson: the restore took 18 hours because the network disks were throttled to roughly 60 Mbps.</span></p>
+
+  <div class="fa"><p>این عدد کل ماجرای cloud است: انعطاف‌پذیری می‌خری، ولی سرعت و کنترل را قربانی می‌کنی. <b>Cloud native</b> یعنی storage و compute را جدا کنی تا هر کدام جدا بزرگ شود، از سرویس‌های مدیریت‌شده استفاده کنی، و خرابی را به domain کوچک‌تر بشکنی. این طراحی، تیم کوچک را قادر می‌کند چیزی را اداره کند که خودش نمی‌سازد؛ ولی مجانی نیست: egress، lock-in، noisy neighbor، و کنترل کمتر روی دیسک و شبکه.</p></div>
+  <div class="en"><p>That number is the cloud trade-off in one line: you buy elasticity, and you pay with throughput and control. <b>Cloud native</b> means separating storage from compute so each can grow on its own, using managed services, and breaking failure into smaller domains. That lets a small team run something it could not build. It is not free: egress, lock-in, noisy neighbors, and less control over disks and network.</p></div>
+
+  <div class="diagram">
+    <div class="cap"><b><span class="fa">Cloud native: ذخیره و محاسبهٔ جدا</span><span class="en">Cloud native: storage and compute separated</span></b><a class="open" href="diagrams/cloud-native.html" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
+    <iframe src="diagrams/cloud-native.html" title="Cloud native data system" loading="lazy" style="height:720px"></iframe>
+  </div>
+
+  <h3><span class="fa">ابر یا خودمیزبان؟</span><span class="en">Cloud or self-hosted?</span></h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th><span class="fa">معیار</span><span class="en">Criterion</span></th><th><span class="fa">ابر</span><span class="en">Cloud</span></th><th><span class="fa">colo / خودمیزبان</span><span class="en">Colo / self-hosted</span></th></tr></thead>
+      <tbody>
+        <tr><td><span class="fa">هزینهٔ واحد</span><span class="en">Unit cost</span></td><td><span class="fa">بالاتر</span><span class="en">Higher</span></td><td><span class="fa">پایین‌تر در بار ثابت</span><span class="en">Lower at steady load</span></td></tr>
+        <tr><td><span class="fa">عملیات</span><span class="en">Operations</span></td><td><span class="fa">مدیریت‌شده</span><span class="en">Managed</span></td><td><span class="fa">خودت</span><span class="en">Yours</span></td></tr>
+        <tr><td><span class="fa">خرابی</span><span class="en">Failure</span></td><td><span class="fa">domain کوچک‌تر، ولی مشترک</span><span class="en">Smaller domain, shared</span></td><td><span class="fa">کنترل کامل، مسئولیت کامل</span><span class="en">Full control, full blame</span></td></tr>
+        <tr><td><span class="fa">کنترل دیسک/شبکه</span><span class="en">Disk/network control</span></td><td><span class="fa">کمتر</span><span class="en">Less</span></td><td><span class="fa">کامل</span><span class="en">Full</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid-3 fa">
+    <article class="card"><h4>بخر</h4><p>تیم کوچک، بار spiky، زمان راه‌اندازی مهم. مثال: انبار ۱۰ ترابایتی که دو هفته‌ای بالا می‌آید.</p></article>
+    <article class="card"><h4>بساز</h4><p>بار ثابت و بزرگ، نیاز خاص، تیم عملیات داری. مثال: کلاستر ثابتی که سه سال در colo ارزان‌تر است.</p></article>
+    <article class="card"><h4>هیبرید</h4><p>اغلب جواب واقعی: هستهٔ ثابت خودت، جهش‌ها در ابر. مثال: سرورهای اصلی در colo، batch در ابر.</p></article>
+  </div>
+  <div class="grid-3 en">
+    <article class="card"><h4>Buy</h4><p>Small team, spiky load, time to launch matters. Example: a 10 TB warehouse up in two weeks.</p></article>
+    <article class="card"><h4>Build</h4><p>Steady, large load, a specific need, an operations team. Example: a steady cluster that is cheaper in a colo over three years.</p></article>
+    <article class="card"><h4>Hybrid</h4><p>Usually the real answer: a steady core you own, bursts in the cloud. Example: primary servers in colo, batch in the cloud.</p></article>
+  </div>
+
+  <div class="diagram">
+    <div class="cap"><b><span class="fa">بساز یا بخر: طیف برون‌سپاری</span><span class="en">Build or buy: the outsourcing spectrum</span></b><a class="open" href="diagrams/build-buy-spectrum.html" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
+    <iframe src="diagrams/build-buy-spectrum.html" title="Build or buy spectrum" loading="lazy" style="height:700px"></iframe>
+  </div>
+
+  <div class="decision">
+    <div class="fa"><p><b>قاعده:</b> بار spiky و تیم کوچک → cloud؛ بار ثابت و بزرگ → colo یا self-host؛ دادهٔ regulated → region و residency. اگر جواب «هر دو» است، احتمالاً بار را هنوز اندازه نگرفته‌ای.</p></div>
+    <div class="en"><p><b>The rule:</b> spiky load and a small team → cloud; steady and large → colo or self-host; regulated data → region and residency. If the answer is "both", you probably have not measured the load.</p></div>
+  </div>
+</section>
+
+<section id="machine">
+  <span class="kicker"><span class="fa">لنز ۴ · مقیاس</span><span class="en">Lens 4 · scale</span></span>
+  <h2 class="reveal"><span class="secnum"><span class="fa">۵</span><span class="en">5</span></span> <span class="fa">یک ماشین یا چند ماشین؟</span><span class="en">One machine or many?</span></h2>
+  <div class="stat-row">
+    <div class="stat"><b>۱۸۰M × ۲۰۰B</b><span class="fa">≈ ۳۶ گیگابایت</span><span class="en">≈ 36 GB</span></div>
+    <div class="stat"><b>۱ سرور</b><span class="fa">۵۱۲GB RAM + NVMe</span><span class="en">512 GB RAM + NVMe</span></div>
+  </div>
+  <div class="fa"><p>۳۶ گیگابایت روی یک سرور امروزی جا می‌شود. پس چرا توزیع؟ توزیع سه چیز می‌خرد: throughput بیشتر از یک جعبه، جدا کردن خرابی، و نزدیکی جغرافیایی. و سه چیز می‌فروشد: partial failure، retry و idempotency، و مشاهده‌پذیری سخت‌تر.</p></div>
+  <div class="en"><p>36 GB fits on a modern server. So why distribute? Distribution buys three things: throughput beyond one box, failure isolation, and geography. It costs three things: partial failure, retries and idempotency, and harder observability.</p></div>
+
+  <div class="diagram">
+    <div class="cap"><b><span class="fa">اول یک ماشین: کِی توزیع کنیم؟</span><span class="en">Single node first: when to distribute</span></b><a class="open" href="diagrams/distribution-decision.html" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
+    <iframe src="diagrams/distribution-decision.html" title="Distribution decision" loading="lazy" style="height:700px"></iframe>
+  </div>
+
+  <div class="grid-3 fa">
+    <article class="card"><h4>throughput</h4><p>یک جعبه به سقف IO یا CPU رسیده. مثال: نوشتن ۲۰۰ هزار در ثانیه.</p></article>
+    <article class="card"><h4>جدا کردن خرابی</h4><p>یک رک یا منطقه نباید کل سرویس را ببرد. مثال: دو region فعال.</p></article>
+    <article class="card"><h4>جغرافیا</h4><p>کاربر در تهران است و قانون می‌گوید داده همین‌جا بماند. مثال: residency.</p></article>
+  </div>
+  <div class="grid-3 en">
+    <article class="card"><h4>Throughput</h4><p>One box has hit its IO or CPU ceiling. Example: 200k writes per second.</p></article>
+    <article class="card"><h4>Failure isolation</h4><p>One rack or region must not take the service down. Example: two active regions.</p></article>
+    <article class="card"><h4>Geography</h4><p>The user is in Tehran and the law keeps data there. Example: residency.</p></article>
+  </div>
+
+  <div class="fa"><p>مثال: برای ۳۶ گیگابایت، یک Postgres با یک replica خواندنی ساده‌تر است و معمولاً تا سال‌ها جواب می‌دهد. یک cluster شاردشده با همان داده، فقط برای اینکه «مقیاس‌پذیر» به نظر برسد، سه سیستم جدید به تیم اضافه می‌کند: routing، rebalancing و debugging.</p></div>
+  <div class="en"><p>Example: for 36 GB, one Postgres with a read replica is simpler and usually works for years. A sharded cluster over the same data, added to look "scalable", brings three new systems to operate: routing, rebalancing, and debugging.</p></div>
+
+  <section class="concept-lab" id="try-rpc" data-lab="rpc" data-chapter="1">
+    <h3><span class="en">A call that can disappear</span><span class="fa">فراخوانی که می‌تواند گم شود</span></h3>
+    <p><span class="en">Try the concept here: choose an action, inspect the state, then advance one event at a time.</span><span class="fa">همین‌جا مفهوم را امتحان کن؛ یک کار انتخاب کن، وضعیت را ببین و رویدادها را قدم‌به‌قدم جلو ببر.</span></p>
+    <noscript><p><span class="en">Enable JavaScript to run this local experiment.</span><span class="fa">برای اجرای این آزمایش محلی جاوااسکریپت را فعال کن.</span></p></noscript>
+  </section>
+
+  <div class="decision">
+    <div class="fa"><p><b>قاعده:</b> تا وقتی یک ماشین جواب می‌دهد، یک ماشین. وقتی یکی از آن سه دلیل واقعی شد، توزیع کن؛ نه قبلش.</p></div>
+    <div class="en"><p><b>The rule:</b> stay on one machine while one machine works. Distribute when one of the three reasons is real, not before.</p></div>
+  </div>
+
+  <h3><span class="fa">microservices، serverless و هزینهٔ شبکه</span><span class="en">Microservices, serverless, and the network bill</span></h3>
+  <div class="grid-3 fa">
+    <article class="card"><h4>microservices</h4><p>مرز شبکه، فراخوانی remote و partial failure می‌آورد. مثال: checkout به inventory زنگ می‌زند و timeout می‌گیرد؛ آیا سفارش ثبت شد یا نه؟</p></article>
+    <article class="card"><h4>serverless</h4><p>cold start، هزینهٔ هر فراخوانی و state محدود. مثال: گزارش سنگین روی function با سقف زمان؛ باید به job پایدار منتقل شود.</p></article>
+    <article class="card"><h4>قاعده</h4><p>اول monolith؛ وقتی مرز ownership، تیم و scale واقعی شد جدا کن. مثال: تیم مستقل با SLO جدا، نه به‌خاطر مد.</p></article>
+  </div>
+  <div class="grid-3 en">
+    <article class="card"><h4>Microservices</h4><p>A network boundary brings remote calls and partial failure. Example: checkout calls inventory and times out; did the order happen?</p></article>
+    <article class="card"><h4>Serverless</h4><p>Cold starts, per-call cost, limited state. Example: a heavy report on a function with a time cap; move it to a durable job.</p></article>
+    <article class="card"><h4>The rule</h4><p>Start with a monolith; split when ownership, teams, and real scale demand it. Example: an independent team with its own SLO, not a fashion choice.</p></article>
+  </div>
+</section>
+
+<section id="society">
+  <span class="kicker"><span class="fa">لنز ۵ · جامعه</span><span class="en">Lens 5 · society</span></span>
+  <h2 class="reveal"><span class="secnum"><span class="fa">۶</span><span class="en">6</span></span> <span class="fa">سؤال پشت سؤال</span><span class="en">The question behind the question</span></h2>
+  <div class="fa">
+    <p>گزارش خنثی نیست. همان گزارش پایان ماه تعیین می‌کند کدام شهر «پرسود» است، کدام فروشنده پاداش می‌گیرد، و کدام مشتری «پرریسک» برچسب می‌خورد.</p>
+    <p>اگر امتیاز ریسک را از همان داده‌ای بسازی که خودت تولید کرده‌ای، مدل تصمیم‌های قبلی را تکرار می‌کند و حلقه بسته می‌شود. معماری فقط latency نیست؛ این هم هست که چه کسی هزینهٔ جواب اشتباه را می‌دهد.</p>
+  </div>
+  <div class="en">
+    <p>The report is not neutral. That month-end report decides which city is "profitable", which salesperson gets a bonus, and which customer is labeled "risky".</p>
+    <p>If you build the risk score from the data your own decisions produced, the model repeats those decisions and the loop closes. Architecture is not only latency; it is also who pays for a wrong answer.</p>
+  </div>
+  <p class="pull"><span class="fa">حریم خصوصی، رضایت و حق اعتراض، ضمیمهٔ طراحی نیستند؛ بخشی از طراحی‌اند.</span><span class="en">Privacy, consent, and a right to challenge are part of the design, not an appendix.</span></p>
+</section>
+
+<section id="close">
+  <span class="kicker"><span class="fa">بستن</span><span class="en">Close</span></span>
+  <h2 class="reveal"><span class="secnum"><span class="fa">۷</span><span class="en">7</span></span> <span class="fa">برگشت به ۳:۱۲</span><span class="en">Back to 3:12</span></h2>
+  <div class="fa"><p>برگرد به همان شب. حالا می‌دانی گزارش و چکاوت دو شکل‌اند؛ replica یک کپی است نه backup؛ دیسک cloud یک trade-off است؛ و ۳۶ گیگابایت شاید روی یک ماشین جا شود.</p><p>هیچ‌کدام «بهترین» نیست. فقط می‌دانی چه چیزی را قربانی می‌کنی.</p></div>
+  <div class="en"><p>Go back to that night. You now know the report and checkout are two shapes; a replica is a copy, not a backup; the cloud disk is a trade-off; and 36 GB may fit on one machine.</p><p>None of these is best. You just know what you are paying.</p></div>
+</section>
+
+<section id="beyond">
+  <span class="kicker"><span class="fa">فراتر</span><span class="en">Beyond</span></span>
+  <h2 class="reveal"><span class="secnum"><span class="fa">۸</span><span class="en">8</span></span> <span class="fa">فراتر از فصل ۱: همان شب، یک سال بعد</span><span class="en">Beyond chapter 1: the same night, one year later</span></h2>
+  <p class="lede-sm"><span class="fa">فصل ۱ تصمیم‌ها را نام‌گذاری می‌کند؛ فصل‌های بعد می‌گویند وقتی همان تصمیم‌ها بزرگ شوند چه می‌شکند. این‌ها همان چهار لنز، یک سال بعدند.</span><span class="en">Chapter 1 names the decisions; later chapters show what breaks when they grow. These are the same four lenses, one year later.</span></p>
+  <div class="beyond fa">
+    <article class="card"><span class="num">فصل ۶</span><h4>replication و lag</h4><p>replica عقب افتاد؛ کاربر نوشتهٔ خودش را نمی‌بیند. read-your-writes، monotonic reads و failover را تمرین می‌کنی.</p><a href="../ch6-replication/index.html">فصل ۶ ↗</a></article>
+    <article class="card"><span class="num">فصل ۷</span><h4>sharding و hotspot</h4><p>۳۶ گیگابایت شد ۳۶ ترابایت. کلید بد، یک shard را داغ می‌کند؛ rebalancing و routing می‌آید.</p><a href="../ch7-sharding/index.html">فصل ۷ ↗</a></article>
+    <article class="card"><span class="num">فصل ۸</span><h4>تراکنش و isolation</h4><p>دو چکاوت هم‌زمان، یک صندلی را می‌خرند. lost update، write skew و 2PC را می‌بینی.</p><a href="../ch8-transactions/index.html">فصل ۸ ↗</a></article>
+    <article class="card"><span class="num">فصل ۹</span><h4>خرابی جزئی</h4><p>پاسخ نیامد؛ انجام شد یا نه؟ timeout، clock skew و fencing token جواب می‌دهند.</p><a href="../ch9-distributed-trouble/index.html">فصل ۹ ↗</a></article>
+    <article class="card"><span class="num">فصل ۱۰</span><h4>اجماع و linearizability</h4><p>بعد از مرگ leader، چه کسی leader است؟ consensus، epoch و quorum.</p><a href="../ch10-consensus/index.html">فصل ۱۰ ↗</a></article>
+    <article class="card"><span class="num">فصل ۱۱–۱۲</span><h4>batch و stream</h4><p>گزارش شبانه شد pipeline؛ دیر رسیدن، تکرار و exactly-once وارد می‌شود.</p><a href="../ch11-batch-processing/index.html">فصل ۱۱ ↗</a> · <a href="../ch12-stream-processing/index.html">فصل ۱۲ ↗</a></article>
+    <article class="card"><span class="num">فصل ۱۳</span><h4>درستی سرتاسری</h4><p>چهار کپی مشتق دارند از هم دور می‌شوند. audit، reconciliation و end-to-end correctness.</p><a href="../ch13-streaming-philosophy/index.html">فصل ۱۳ ↗</a></article>
+  </div>
+  <div class="beyond en">
+    <article class="card"><span class="num">Chapter 6</span><h4>Replication and lag</h4><p>The replica fell behind; the user cannot read their own write. Read-your-writes, monotonic reads, failover.</p><a href="../ch6-replication/index.html">Chapter 6 ↗</a></article>
+    <article class="card"><span class="num">Chapter 7</span><h4>Sharding and hotspots</h4><p>36 GB became 36 TB. A bad key makes one shard hot; routing and rebalancing arrive.</p><a href="../ch7-sharding/index.html">Chapter 7 ↗</a></article>
+    <article class="card"><span class="num">Chapter 8</span><h4>Transactions and isolation</h4><p>Two checkouts buy the same seat. Lost updates, write skew, and 2PC.</p><a href="../ch8-transactions/index.html">Chapter 8 ↗</a></article>
+    <article class="card"><span class="num">Chapter 9</span><h4>Partial failure</h4><p>The response never came; did it happen? Timeouts, clock skew, and fencing tokens.</p><a href="../ch9-distributed-trouble/index.html">Chapter 9 ↗</a></article>
+    <article class="card"><span class="num">Chapter 10</span><h4>Consensus and linearizability</h4><p>After the leader dies, who is leader? Consensus, epochs, and quorums.</p><a href="../ch10-consensus/index.html">Chapter 10 ↗</a></article>
+    <article class="card"><span class="num">Chapters 11–12</span><h4>Batch and stream</h4><p>The nightly report became a pipeline; late data, duplicates, and exactly-once arrive.</p><a href="../ch11-batch-processing/index.html">Chapter 11 ↗</a> · <a href="../ch12-stream-processing/index.html">Chapter 12 ↗</a></article>
+    <article class="card"><span class="num">Chapter 13</span><h4>End-to-end correctness</h4><p>Four derived copies drift apart. Audits, reconciliation, and end-to-end correctness.</p><a href="../ch13-streaming-philosophy/index.html">Chapter 13 ↗</a></article>
+  </div>
+</section>
+
+<section id="deep">
+  <span class="kicker"><span class="fa">عمق</span><span class="en">Depth</span></span>
+  <h2 class="reveal"><span class="secnum"><span class="fa">۹</span><span class="en">9</span></span> <span class="fa">عمق بیشتر: هشت پرسش</span><span class="en">Deep dives: eight questions</span></h2>
+  <details><summary><span class="fa">۱. OLTP و OLAP را با پنج تفاوت توضیح بده.</span><span class="en">1. Explain OLTP and OLAP with five differences.</span></summary>
+    <div class="fa"><p>خواندن: چند ردیف با کلید در برابر اسکن میلیون‌ها ردیف. نوشتن: تک‌رکورد در برابر دسته‌ای یا جریانی. کاربر: مشتری در برابر تحلیلگر. کوئری: ثابت در کد در برابر ad-hoc. معنا: وضعیت فعلی در برابر تاریخچه. مقیاس هم معمولاً GB–TB در برابر TB–PB است.</p></div>
+    <div class="en"><p>Reads: a few rows by key versus scanning millions. Writes: one record versus bulk or streamed. Users: customers versus analysts. Queries: fixed in code versus ad-hoc. Meaning: current state versus history. Scale is usually GB–TB versus TB–PB.</p></div>
+  </details>
+  <details><summary><span class="fa">۲. انبار داده و دریاچهٔ داده چه فرقی دارند؟</span><span class="en">2. Warehouse versus data lake?</span></summary>
+    <div class="fa"><p>انبار، جدول‌های تمیز و آمادهٔ گزارش دارد. دریاچه، فایل خام با قالب‌های متنوع نگه می‌دارد و مصرف‌کننده بعداً شکلش می‌دهد. هر دو به معنا، مالکیت و کیفیت نیاز دارند؛ دریاچه این کار را حذف نمی‌کند، فقط جابه‌جا می‌کند.</p></div>
+    <div class="en"><p>A warehouse holds clean, analysis-ready tables. A lake keeps raw files in varied formats and lets consumers shape them later. Both need meaning, ownership, and quality checks; the lake moves that work, it does not remove it.</p></div>
+  </details>
+  <details><summary><span class="fa">۳. ETL و ELT چه تفاوتی دارند؟</span><span class="en">3. ETL versus ELT?</span></summary>
+    <div class="fa"><p>در ETL، قبل از بارگذاری تبدیل می‌کنی؛ در ELT، اول بار می‌زنی و بعد در مقصد تبدیل می‌کنی. تفاوت در جای تبدیل است، نه در اسم ابزار؛ و انتخابش به قدرت محاسباتی مقصد و نیاز به replay بستگی دارد.</p></div>
+    <div class="en"><p>In ETL you transform before loading; in ELT you load first and transform in the destination. The difference is where the transform runs, not the tool name; the choice depends on destination compute and replay needs.</p></div>
+  </details>
+  <details><summary><span class="fa">۴. چرا تحلیل را روی دیتابیس عملیاتی اجرا نکنیم؟</span><span class="en">4. Why not run analytics on the operational database?</span></summary>
+    <div class="fa"><p>چون گزارش چند منبع را می‌خواهد، اسکیمای عملیاتی برای تحلیل مناسب نیست، اسکن با ترافیک زنده رقابت می‌کند، و دسترسی باید جدا شود. هیچ‌کدام «ممنوعیت مطلق» نیست؛ بهای هر کدام را باید بدهی.</p></div>
+    <div class="en"><p>The report needs several sources, the operational schema does not fit analysis, the scan competes with live traffic, and access should be separated. None of these is an absolute ban; each has a price.</p></div>
+  </details>
+  <details><summary><span class="fa">۵. منبع و مشتق را تعریف کن.</span><span class="en">5. Define source and derived.</span></summary>
+    <div class="fa"><p>منبع، نسخهٔ معتبر یک واقعیت را نگه می‌دارد. مشتق از آن ساخته می‌شود: کش، ایندکس، view مادی‌شده، مدل. مشتق را می‌توان بازسازی کرد اگر منبع و ورودی‌ها باشند؛ منبع را از مشتق نمی‌توان ساخت.</p></div>
+    <div class="en"><p>A source holds the authoritative version of a fact. Derived data is built from it: a cache, an index, a materialized view, a model. Derived data can be rebuilt if the source and inputs exist; a source cannot be built from its copies.</p></div>
+  </details>
+  <details><summary><span class="fa">۶. چرا کش و ایندکس «مشتق» هستند؟</span><span class="en">6. Why are caches and indexes derived?</span></summary>
+    <div class="fa"><p>چون داده را برای یک نوع خواندن آماده می‌کنند. اگر فقط اطلاعات مشتق را داشته باشند و منبع بماند، بعد از خرابی بازسازی می‌شوند. همین که می‌توانی بگویی «از کجا ساخته می‌شود»، مشتق بودن را ثابت می‌کند.</p></div>
+    <div class="en"><p>They prepare data for a particular read. If they hold only derived information and the source survives, they can be rebuilt after a failure. Being able to say where they are built from is what makes them derived.</p></div>
+  </details>
+  <details><summary><span class="fa">۷. HTAP چیست و چرا جای انبار را نگرفت؟</span><span class="en">7. What is HTAP, and why did it not replace the warehouse?</span></summary>
+    <div class="fa"><p>HTAP بار عملیاتی و تحلیلی را در یک سیستم می‌آورد، معمولاً با موتورهای جدا پشت یک رابط. هنوز باید داده را از چند منبع جمع کنی، تاریخچه نگه داری و برای تحلیل شکل بدهی؛ HTAP این کارها را حذف نمی‌کند.</p></div>
+    <div class="en"><p>HTAP brings operational and analytical workloads into one system, often with separate engines behind one interface. You still have to collect data from several sources, keep history, and shape it for analysis; HTAP does not remove those jobs.</p></div>
+  </details>
+  <details><summary><span class="fa">۸. Reverse ETL چیست؟</span><span class="en">8. What is reverse ETL?</span></summary>
+    <div class="fa"><p>نتیجهٔ تحلیل را برمی‌گرداند به ابزار عملیاتی: یک segment به CRM، یا یک مدل به سرویس محصول. تحلیل تبدیل می‌شود به چیزی که محصول می‌تواند رویش عمل کند؛ و همان‌جا مسئلهٔ کهنگی و حذف برمی‌گردد.</p></div>
+    <div class="en"><p>It sends an analytical result back into an operational tool: a segment into a CRM, or a model into a product service. Analysis becomes something the product can act on; freshness and deletion come right back with it.</p></div>
+  </details>
+  <details><summary><span class="fa">۹. data-intensive و compute-intensive چه فرقی دارند؟</span><span class="en">9. Data-intensive versus compute-intensive?</span></summary>
+    <div class="fa"><p>در data-intensive، درد اصلی حجم، تغییر و هم‌زمانی داده است: ذخیره، پیدا کردن، به‌روز نگه داشتن. در compute-intensive، خود محاسبه: رندر، تبدیل ویدیو، شبیه‌سازی. هر دو می‌توانند در یک محصول باشند، ولی گلوگاهشان متفاوت است.</p></div>
+    <div class="en"><p>In data-intensive systems the hard part is volume, change, and concurrency: storing, finding, keeping data current. In compute-intensive systems it is the calculation itself: rendering, video transcoding, simulation. A product can be both, but the bottleneck is different.</p></div>
+  </details>
+  <details><summary><span class="fa">۱۰. مسیر نوشتن، تغییر و خواندن چیست؟</span><span class="en">10. What are the write, change, and read paths?</span></summary>
+    <div class="fa"><p>نوشتن، حقیقت را می‌سازد؛ تغییر، کپی‌های مشتق را به‌روز می‌کند؛ خواندن، از حقیقت یا مشتق جواب می‌دهد. اگر مسیر تغییر قطع شود، کپی کهنه می‌ماند و خواندن از آن، دروغ می‌گوید. برای هر کپی باید بدانی در کدام مسیر است.</p></div>
+    <div class="en"><p>The write path creates the truth; the change path updates derived copies; the read path answers from the truth or a copy. If the change path stops, the copy goes stale and reads from it lie. For every copy, know which path it is on.</p></div>
+  </details>
+  <details><summary><span class="fa">۱۱. microservices و serverless چه هزینه‌ای دارند؟</span><span class="en">11. What do microservices and serverless cost?</span></summary>
+    <div class="fa"><p>microservices مرز شبکه و partial failure می‌آورند؛ serverless cold start، سقف زمان و state محدود. هر دو می‌توانند درست باشند، ولی هزینه‌شان در latency، پیچیدگی و observability ظاهر می‌شود، نه در خط کد.</p></div>
+    <div class="en"><p>Microservices add a network boundary and partial failure; serverless adds cold starts, time caps, and limited state. Either can be right, but the cost shows up in latency, complexity, and observability, not in lines of code.</p></div>
+  </details>
+  <details><summary><span class="fa">۱۲. dataflow یعنی چه و چرا مهم است؟</span><span class="en">12. What is dataflow, and why does it matter?</span></summary>
+    <div class="fa"><p>dataflow یعنی مسیری که داده از یک سیستم به سیستم دیگر می‌رود: از DB به انبار، از event log به ایندکس، از مدل به محصول. هر hop یک قرارداد، یک تأخیر و یک نقطهٔ خرابی اضافه می‌کند؛ طراحی dataflow یعنی دیدن همین hopها.</p></div>
+    <div class="en"><p>Dataflow is the path data takes from one system to another: from a database to a warehouse, from an event log to an index, from a model to a product. Every hop adds a contract, a delay, and a failure point; designing dataflow means seeing those hops.</p></div>
+  </details>
+
+  <h3><span class="fa">اشتباهات رایج</span><span class="en">Common mistakes</span></h3>
+  <div class="grid-3 fa">
+    <article class="card"><h4>تحلیل روی primary</h4><p>گزارش سنگین را روی همان دیتابیس چکاوت می‌بری و p99 را قربانی می‌کنی.</p></article>
+    <article class="card"><h4>replica به‌جای backup</h4><p>حذف اشتباه را هم تکرار می‌کند؛ نقطهٔ بازگشت نیست.</p></article>
+    <article class="card"><h4>توزیع زودهنگام</h4><p>قبل از اندازه‌گیری، sharding می‌زنی و پیچیدگی را قبل از نیاز می‌خری.</p></article>
+    <article class="card"><h4>کش بدون invalidation</h4><p>سرعت می‌خری، ولی قرارداد کهنگی نداری؛ جواب تند، جواب کهنه است.</p></article>
+    <article class="card"><h4>واحد و timezone</h4><p>ریال و تومان، یا دو timezone، گزارش را «منظمِ اشتباه» می‌کند.</p></article>
+    <article class="card"><h4>مشتق به‌جای منبع</h4><p>از ایندکس یا گزارش، حقیقت می‌سازی؛ بعد از حذف یا failure، نمی‌دانی کدام درست است.</p></article>
+  </div>
+  <div class="grid-3 en">
+    <article class="card"><h4>Analytics on the primary</h4><p>A heavy report on the checkout database; p99 pays for it.</p></article>
+    <article class="card"><h4>Replica as backup</h4><p>It repeats the wrong delete; it is not a point to return to.</p></article>
+    <article class="card"><h4>Premature distribution</h4><p>Sharding before measuring buys complexity before need.</p></article>
+    <article class="card"><h4>Cache without invalidation</h4><p>You buy speed without a staleness contract; a fast answer is a stale answer.</p></article>
+    <article class="card"><h4>Units and timezones</h4><p>Rials and tomans, or two timezones, make the report neatly wrong.</p></article>
+    <article class="card"><h4>Derived as source</h4><p>You build truth from an index or a report; after deletion or failure, you cannot tell which is right.</p></article>
+  </div>
+
+  <div class="decision">
+    <div class="fa"><p><b>چک‌لیست ۵ دقیقه‌ای:</b> ۱) بار عملیاتی و تحلیلی را جدا نام بردی؟ ۲) برای هر کپی، منبع و مسیر بازسازی را می‌دانی؟ ۳) replica را با backup اشتباه نگرفتی؟ ۴) عدد توزیع را داری یا فقط حدس می‌زنی؟ ۵) حذف و کهنگی را در همهٔ کپی‌ها طراحی کردی؟</p></div>
+    <div class="en"><p><b>Five-minute checklist:</b> 1) did you name the operational and analytical workloads separately? 2) for every copy, do you know its source and rebuild path? 3) did you avoid confusing a replica with a backup? 4) do you have a number for distribution, or only a guess? 5) did you design deletion and staleness across every copy?</p></div>
+  </div>
+</section>
+
+<section id="interview">
+  <span class="kicker"><span class="fa">مصاحبه</span><span class="en">Interview</span></span>
+  <h2 class="reveal"><span class="secnum"><span class="fa">۱۰</span><span class="en">10</span></span> <span class="fa">هشت جواب کوتاه</span><span class="en">Eight short answers</span></h2>
+  <div class="qa fa">
+    <article class="card"><h4>OLTP و OLAP در یک نفس؟</h4><p>OLTP چند ردیف را با کلید می‌خواند و می‌نویسد و وضعیت فعلی را نگه می‌دارد؛ OLAP میلیون‌ها ردیف را اسکن و جمع می‌زند و تاریخچه را می‌خواهد.</p></article>
+    <article class="card"><h4>چرا تحلیل روی primary نه؟</h4><p>اسکن، دیسک و buffer cache را اشباع می‌کند، snapshot طولانی و قفل می‌سازد، و p99 چکاوت را خراب می‌کند.</p></article>
+    <article class="card"><h4>replica یا warehouse؟</h4><p>replica برای تازگی ثانیه‌ای و بار متوسط؛ warehouse برای تازگی ساعتی/روزانه و جداسازی کامل.</p></article>
+    <article class="card"><h4>replica جای backup را می‌گیرد؟</h4><p>نه. replica همان حذف و همان نوشتن اشتباه را تکرار می‌کند؛ backup نقطهٔ بازگشت است.</p></article>
+    <article class="card"><h4>کِی توزیع؟</h4><p>وقتی یک ماشین از throughput، failure isolation یا geography جواب نمی‌دهد؛ نه وقتی فقط می‌خواهی مدرن به نظر برسی.</p></article>
+    <article class="card"><h4>ابر یا خودمیزبان؟</h4><p>بار spiky و تیم کوچک → ابر؛ بار ثابت و بزرگ → colo؛ دادهٔ regulated → region. هیبرید اغلب جواب واقعی است.</p></article>
+    <article class="card"><h4>مشتق یعنی چه؟</h4><p>داده‌ای که از منبع ساخته می‌شود و با منبع و ورودی‌هایش قابل بازسازی است؛ کش، ایندکس، گزارش و مدل.</p></article>
+    <article class="card"><h4>در ۱۰ برابر شدن چه می‌شکند؟</h4><p>اول صف و lag، بعد ظرفیت نوشتن، بعد هزینهٔ اسکن. جواب را با عدد بگو، نه با صفت.</p></article>
+    <article class="card"><h4>data-intensive یا compute-intensive؟</h4><p>اگر گلوگاه ذخیره/تغییر/هم‌زمانی داده است، data-intensive؛ اگر خود محاسبه، compute-intensive.</p></article>
+    <article class="card"><h4>مسیر نوشتن و خواندن؟</h4><p>نوشتن حقیقت را می‌سازد، تغییر کپی‌ها را به‌روز می‌کند، خواندن از حقیقت یا کپی جواب می‌دهد؛ اگر تغییر قطع شود، کپی کهنه دروغ می‌گوید.</p></article>
+    <article class="card"><h4>microservices یا monolith؟</h4><p>اول monolith؛ وقتی مرز ownership و تیم و scale واقعی شد جدا کن. مرز شبکه، partial failure می‌آورد.</p></article>
+    <article class="card"><h4>رایج‌ترین اشتباه؟</h4><p>گرفتن replica به‌جای backup، یا ساختن حقیقت از یک کپی مشتق.</p></article>
+  </div>
+  <div class="qa en">
+    <article class="card"><h4>OLTP vs OLAP in one breath?</h4><p>OLTP reads and writes a few rows by key and keeps current state; OLAP scans and aggregates millions and wants history.</p></article>
+    <article class="card"><h4>Why not analytics on the primary?</h4><p>The scan saturates disk and buffer cache, holds long snapshots and locks, and ruins checkout p99.</p></article>
+    <article class="card"><h4>Replica or warehouse?</h4><p>A replica for second-level freshness and moderate load; a warehouse for hourly or daily freshness and full separation.</p></article>
+    <article class="card"><h4>Does a replica replace a backup?</h4><p>No. The replica repeats the same delete and the same bad write; a backup is a point you can return to.</p></article>
+    <article class="card"><h4>When do you distribute?</h4><p>When one machine cannot meet throughput, failure isolation, or geography. Not when you want to look modern.</p></article>
+    <article class="card"><h4>Cloud or self-hosted?</h4><p>Spiky load and a small team → cloud; steady and large → colo; regulated data → region. Hybrid is often the real answer.</p></article>
+    <article class="card"><h4>What does derived mean?</h4><p>Data built from a source and rebuildable from it and its inputs: caches, indexes, reports, models.</p></article>
+    <article class="card"><h4>What breaks at 10×?</h4><p>First queues and lag, then write capacity, then scan cost. Answer with a number, not an adjective.</p></article>
+    <article class="card"><h4>Data-intensive or compute-intensive?</h4><p>If the bottleneck is storing, changing, or concurrent data, it is data-intensive; if the calculation is the bottleneck, compute-intensive.</p></article>
+    <article class="card"><h4>Write path and read path?</h4><p>The write path creates the truth, the change path updates copies, the read path answers from truth or a copy. If the change path stops, a stale copy lies.</p></article>
+    <article class="card"><h4>Microservices or monolith?</h4><p>Start with a monolith; split when ownership, teams, and real scale demand it. A network boundary brings partial failure.</p></article>
+    <article class="card"><h4>The most common mistake?</h4><p>Treating a replica as a backup, or building truth from a derived copy.</p></article>
+  </div>
+</section>
+
+<section id="exercises">
+  <span class="kicker"><span class="fa">تمرین</span><span class="en">Practice</span></span>
+  <h2 class="reveal"><span class="secnum"><span class="fa">۱۱</span><span class="en">11</span></span> <span class="fa">پنج تمرین</span><span class="en">Five exercises</span></h2>
+  <div class="fa"><ol>
+    <li><b>گزارش را به replica ببر.</b> سه چیزی که ممکن است بشکند را نام ببر و برای هر کدام یک guard بنویس (lag monitor، read-your-writes، timeout).</li>
+    <li><b>مسیر بازسازی ایندکس جست‌وجو را طراحی کن.</b> منبع، ورودی‌های ساخت، و نقطهٔ شروع بعد از عقب‌افتادن.</li>
+    <li><b>برای ۳۶ گیگابایت تصمیم بگیر:</b> یک ماشین یا سه ماشین؟ با یک عدد و یک شرط بازنگری.</li>
+    <li><b>حذف را در چهار کپی طراحی کن:</b> Postgres، Redis، Elasticsearch، backup. کدام اول، کدام آخر، و چه چیزی می‌تواند جا بماند؟</li>
+    <li><b>۱۰ برابر شدن:</b> چه چیزی اول می‌شکند، و کدام فصل جوابش را می‌دهد؟</li>
+  </ol></div>
+  <div class="en"><ol>
+    <li><b>Move the report to a replica.</b> Name three things that can break and write one guard for each (lag monitor, read-your-writes, timeout).</li>
+    <li><b>Design the search-index rebuild path.</b> Source, build inputs, and where you start after it falls behind.</li>
+    <li><b>Decide for 36 GB:</b> one machine or three? Use one number and one revisit trigger.</li>
+    <li><b>Design deletion across four copies:</b> Postgres, Redis, Elasticsearch, backup. Which first, which last, and what can be left behind?</li>
+    <li><b>10× growth:</b> what breaks first, and which chapter answers it?</li>
+  </ol></div>
+
+  <h3><span class="fa">آزمایشگاه‌های تکمیلی</span><span class="en">Extended labs</span></h3>
+  <details><summary><span class="fa">۱. کدام منبع، کدام مشتق؟ (۳۰–۶۰ دقیقه)</span><span class="en">1. Which source, which derived? (30–60 min)</span></summary>
+    <div class="fa"><p>این‌ها را داری: دیتابیس سفارش، کش وضعیت، ایندکس جست‌وجو، گزارش ماهانه، مدل پیشنهاد. برای هر کدام بگو منبع است یا مشتق و چرا. بعد بگو با یک سفارش تازه، کدام‌ها باید به‌روز شوند و خبر با چه مکانیزمی پخش می‌شود.</p></div>
+    <div class="en"><p>Your lineup: the orders database, the status cache, the search index, the monthly report, the recommendation model. For each, say source or derived, and why. Then: when a new order lands, which ones update, and how does the news travel?</p></div>
+  </details>
+  <details><summary><span class="fa">۲. دو میلیون سفارش در روز (۳۰–۶۰ دقیقه)</span><span class="en">2. Two million orders a day (30–60 min)</span></summary>
+    <div class="fa"><p>روزانه ۲ میلیون سفارش، گزارش تحلیلی برای فروش، و قانونی که دادهٔ کاربر را داخل کشور نگه می‌دارد. برای هر سه بگو کِی از تک‌ماشین به توزیع‌شده می‌رسی، چرا، و ارزان‌ترین معماری که کار را راه می‌اندازد چیست.</p></div>
+    <div class="en"><p>Two million orders a day, analytical reports for sales, and a law keeping user data in the country. For each, say when you move from single-node to distributed, why, and the cheapest architecture that does the job.</p></div>
+  </details>
+  <details><summary><span class="fa">۳. حذف روی event log (۱–۲ ساعت)</span><span class="en">3. Deletion on an event log (1–2 hours)</span></summary>
+    <div class="fa"><p>سیستم روی یک append-only event log ساخته شده و کاربر می‌گوید داده‌ام را پاک کن. چه راه‌های مهندسی داری؟ هر راه را با تریدآفش بگو: tombstone، crypto-shredding، compaction، یا کپی جدا.</p></div>
+    <div class="en"><p>The system is built on an append-only event log, and a user asks you to delete their data. What engineering moves do you have? Give each with its trade-off: tombstones, crypto-shredding, compaction, or a separate copy.</p></div>
+  </details>
+</section>
+</main>
+</div>
+
+<script src="../assets/site.js"></script>
+<script src="../assets/concept-labs.js" defer></script>
+<script>
+(function(){
+  var b=document.getElementById('readbar');
+  if(!b) return;
+  function update(){
+    var h=document.documentElement;
+    var m=h.scrollHeight-h.clientHeight;
+    b.style.width=(m>0?(h.scrollTop/m*100):0)+'%';
+  }
+  addEventListener('scroll',update,{passive:true});
+  update();
+})();
+</script>
+</body>
+</html>

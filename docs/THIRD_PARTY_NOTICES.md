@@ -12,6 +12,9 @@ Archify-generated diagram exports retain their original notices. The Archify MIT
 license is reproduced in [ARCHIFY-LICENSE.txt](ARCHIFY-LICENSE.txt).
 Embedded JetBrains Mono fonts retain their SIL Open Font License notices in the exports.
 Nunito and Vazirmatn are requested from Google Fonts; they are not bundled here.
+Estedad (SIL Open Font License 1.1) is bundled at
+`assets/fonts/Estedad-Variable.woff2` for Persian text; its license and copyright
+notice are reproduced in `assets/fonts/OFL.txt`.
 
 Playwright is an optional Apache-2.0 development dependency, installed from npm with
 its own notices. External references remain under their original terms.

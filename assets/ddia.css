@@ -1,3 +1,6 @@
+/* Estedad: Persian body face (SIL OFL). Self-hosted so the page stays file:// safe. */
+@font-face{font-family:'Estedad';src:url('fonts/Estedad-Variable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+
 /* DDIA Study — shared design system, "Tiimo" direction.
    Palette extracted from Tiimo's own production CSS (Oct 2026):
    ink #302828, grounds #f6f5f4/#f8f7f3, greige #e5e0da, brand purple #9278ef,
@@ -15,6 +18,7 @@
   --line:#e2d8c2;            /* hairlines: tables + code only */
   --measure:72ch;
   --font-body:'Vazirmatn',Tahoma,system-ui,sans-serif;
+  --font-fa:'Estedad','Vazirmatn',Tahoma,system-ui,sans-serif;
   --font-display:'Nunito','Vazirmatn',system-ui,sans-serif;
   --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --ease:cubic-bezier(.22,.8,.24,1);
@@ -32,7 +36,7 @@ html[data-hue="rose"]{--hue:#ffc2da; --hue-deep:#c2437f}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 html[lang="en"]{direction:ltr}
-html[lang="fa"]{direction:rtl}
+html[lang="fa"]{direction:rtl;--font-body:var(--font-fa);--font-display:'Nunito','Estedad','Vazirmatn',system-ui,sans-serif}
 body{
   margin:0; background:var(--ground); color:var(--ink);
   font-family:var(--font-body); font-size:17px; line-height:2;
