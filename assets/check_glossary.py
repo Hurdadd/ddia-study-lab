@@ -225,7 +225,12 @@ elif m:
         if fa_n != want:
             problems.append('homepage says %d terms in Persian, glossary has %d' % (fa_n, want))
 
-# 9. the data file must not claim terms that have no page
+# 9. the data file's advertised count must be the real one
+if doc.get('meta', {}).get('count') != len(terms):
+    problems.append('glossary.json meta.count is %r but it holds %d terms'
+                    % (doc.get('meta', {}).get('count'), len(terms)))
+
+# 10. the data file must not claim terms that have no page
 declared = set(re.findall(r'"([a-z0-9-]+)":\{"term"', data))
 for tid in sorted(declared - set(ids)):
     problems.append('hover data declares an unknown term: %s' % tid)

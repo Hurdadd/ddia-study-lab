@@ -2,9 +2,11 @@
 """Build-time SEO: per-page meta and JSON-LD for public/, plus sitemap.xml.
 
 Single source of truth for the pages that have no hand-written head (chapters,
-solutions, capstone, exercise audit). index.html keeps its own head.
+solutions, capstone, exercise audit) and for the standalone Archify diagram
+exports, which are linked and embedded all over the site but ship with only a
+title. index.html keeps its own head.
 """
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 import json,re
 
@@ -45,6 +47,9 @@ PAGES={
   fa='ممیزی تمرین‌های DDIA برای مصاحبهٔ طراحی سیستم: تمرین‌ها به ترتیب اولویت و مسیر مطالعهٔ سنیور و استف.'),
 }
 
+DIAGRAM_RE=re.compile(r'^(?:(ch(\d+)-[^/]+)|(final-project))/diagrams/(.+)\.html$')
+PERSIAN_DIGITS=str.maketrans('0123456789','۰۱۲۳۴۵۶۷۸۹')
+
 def attr(s,name):
     m=re.search(r'\b'+name+r'="([^"]*)"',s)
     return m.group(1) if m else ''
@@ -78,9 +83,53 @@ def page_info(rel,s):
     crumb={'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i+1,'name':n,'item':u} for i,(n,u) in enumerate(crumbs)]}
     return title,desc,url,[node,crumb]
 
+def diagram_info(rel,s):
+    """(title, description, url, jsonld nodes) for a standalone diagram export."""
+    m=DIAGRAM_RE.match(rel)
+    if not m: return None
+    folder=rel.split('/')[0]
+    t=re.search(r'<title>(.*?)</title>',s,flags=re.S)
+    title=unescape(t[1]).strip() if t else 'DDIA interactive diagram'
+    url=BASE+'/'+rel
+    crumbs=[('DDIA Study Lab',BASE+'/')]
+    if m[2]:
+        n=int(m[2]);en,fa=CH[n]
+        lang=f'chapter {n} ({en.split(",")[0]})'
+        lang_fa=f'فصل {str(n).translate(PERSIAN_DIGITS)}'
+        crumbs.append((f'DDIA Chapter {n}',BASE+f'/{folder}/'))
+        node_type='diagram from the DDIA chapter '+str(n)+' study guide'
+    else:
+        lang='the AI platform capstone'
+        lang_fa='پروژهٔ نهایی'
+        crumbs.append(('AI Platform Capstone',BASE+'/final-project/'))
+        node_type='diagram from the DDIA AI platform capstone'
+    desc=(f'{title} — an interactive {node_type}: open the standalone view, step through the narration and share it. '
+          f'· نمودار تعاملی {lang_fa} در راهنمای DDIA؛ نسخهٔ مستقل با روایت گام‌به‌گام.')
+    crumbs.append((title,url))
+    node={'@type':'LearningResource','name':title,'description':desc,'url':url,'inLanguage':['en'],'isAccessibleForFree':True,
+          'learningResourceType':'interactive diagram','about':BOOK,'author':AUTHOR,
+          'isPartOf':{'@type':'Course','name':'DDIA Study Lab','url':BASE+'/'}}
+    crumb={'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i+1,'name':n,'item':u} for i,(n,u) in enumerate(crumbs)]}
+    return title,desc,url,[node,crumb]
+
 def inject(rel,s):
     """Insert SEO tags after </title>; pages that already declare a canonical are left alone."""
     if 'rel="canonical"' in s: return s
+    if DIAGRAM_RE.match(rel):
+        title,desc,url,nodes=diagram_info(rel,s)
+        e=lambda v:escape(v,quote=True)
+        tags=(f'<meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">'
+         f'<meta property="og:type" content="article"><meta property="og:site_name" content="DDIA Study Lab">'
+         f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">'
+         f'<meta property="og:url" content="{url}"><meta property="og:image" content="{OG}">'
+         f'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+         f'<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="fa_IR">'
+         f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}">'
+         f'<meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{OG}">'
+         '<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':nodes},ensure_ascii=False)+'</script>')
+        out=s.replace('</title>','</title>'+tags,1)
+        assert out!=s,rel
+        return out
     info=page_info(rel,s)
     if not info: return s
     title,desc,url,nodes=info
@@ -102,27 +151,50 @@ def inject(rel,s):
     assert out!=s,rel
     return out
 
-def sitemap(out):
+def sitemap_rels(out):
     rels=['index.html']+[str(p.relative_to(out)) for p in sorted(out.glob('ch[0-9]*/index.html'),key=lambda p:int(re.match(r'ch(\d+)',p.parent.name)[1]))]
     rels+=[str(p.relative_to(out)) for p in sorted(out.glob('ch[0-9]*/solutions.html'),key=lambda p:int(re.match(r'ch(\d+)',p.parent.name)[1]))]
     rels+=['glossary/index.html','final-project/index.html','studio/index.html','exercise-audit.html']
     rels+=[str(p.relative_to(out)) for p in sorted(out.glob('glossary/ch*/index.html'))]
-    urls=''.join(f'<url><loc>{BASE}/{r.removesuffix("index.html")}</loc></url>' for r in rels if (out/r).exists())
-    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls+'</urlset>\n'
+    rels+=[str(p.relative_to(out)) for p in sorted(out.glob('ch[0-9]*/diagrams/*.html'))]
+    rels+=[str(p.relative_to(out)) for p in sorted(out.glob('final-project/diagrams/*.html'))]
+    return rels
+
+def sitemap(out):
+    """EN + /fa/ URLs, with hreflang alternates when a Persian mirror exists."""
+    parts=[]
+    for r in sitemap_rels(out):
+        if not (out/r).exists(): continue
+        en=BASE+'/'+r.removesuffix('index.html')
+        if (out/'fa'/r).exists():
+            fa=BASE+'/fa/'+r.removesuffix('index.html')
+            alt=(f'<xhtml:link rel="alternate" hreflang="en" href="{en}"/>'
+                 f'<xhtml:link rel="alternate" hreflang="fa" href="{fa}"/>'
+                 f'<xhtml:link rel="alternate" hreflang="x-default" href="{en}"/>')
+            parts.append(f'<url><loc>{en}</loc>{alt}</url>')
+            parts.append(f'<url><loc>{fa}</loc>{alt}</url>')
+        else:
+            parts.append(f'<url><loc>{en}</loc></url>')
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:xhtml="http://www.w3.org/1999/xhtml">'+''.join(parts)+'</urlset>\n')
+
+def write_sitemap(out):
+    (out/'sitemap.xml').write_text(sitemap(out))
 
 def apply(out):
     for p in out.rglob('*.html'):
         rel=str(p.relative_to(out));s=p.read_text();t=inject(rel,s)
         if t!=s: p.write_text(t)
-    (out/'sitemap.xml').write_text(sitemap(out))
+    write_sitemap(out)
 
 if __name__=='__main__':
     # self-check: every chapter is covered and a second pass changes nothing
     import tempfile
     root=Path(__file__).resolve().parent.parent;tmp=Path(tempfile.mkdtemp())
-    for r in [*root.glob('ch[0-9]*/*.html'),root/'exercise-audit.html',root/'final-project/index.html',root/'studio/index.html']:
+    for r in [*root.glob('ch[0-9]*/*.html'),root/'ch1-tradeoffs/diagrams/oltp-olap-compare.html',root/'exercise-audit.html',root/'final-project/index.html',root/'studio/index.html']:
         d=tmp/r.relative_to(root);d.parent.mkdir(parents=True,exist_ok=True);d.write_text(r.read_text())
     apply(tmp);first={p:p.read_text() for p in tmp.rglob('*.html')}
     apply(tmp);assert all(p.read_text()==s for p,s in first.items()),'not idempotent'
-    assert sum('application/ld+json' in s for s in first.values())==31,'expected 14 chapters + 14 solutions + 3 pages'
+    assert sum('application/ld+json' in s for s in first.values())==32,'expected 14 chapters + 14 solutions + 3 pages + 1 diagram'
     print('seo_meta ok;',sitemap(tmp).count('<url>'),'urls')

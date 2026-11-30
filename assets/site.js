@@ -31,12 +31,28 @@
       var langs = navigator.languages || [navigator.language || ""];
       browserFa = langs.some(function(l){ return /^fa(-|$)/i.test(l); });
     }catch(e){}
-    var lang = savedLang === "fa" ? "fa" : savedLang === "en" ? "en" :
+    /* Pages with a static /fa/ mirror take their language from the URL, so a
+       crawler and a reader see the same document. Pages without one keep the
+       old in-place toggle. */
+    var path = location.pathname || "/";
+    var onFa = path === "/fa" || path === "/fa/" || path.indexOf("/fa/") === 0;
+    var mirrored = root.hasAttribute("data-fa-mirror");
+    var lang;
+    if (onFa) lang = "fa";
+    else if (mirrored) lang = "en";
+    else lang = savedLang === "fa" ? "fa" : savedLang === "en" ? "en" :
       (root.getAttribute("data-default-lang") === "fa" || browserFa ? "fa" : "en");
     applyLang(lang);
     applyTheme(savedTheme === "dark" ? "dark" : "light");
     document.querySelectorAll("[data-lang-toggle]").forEach(function(btn){
       btn.addEventListener("click", function(){
+        if (mirrored || onFa) {
+          var target;
+          if (onFa) target = path.replace(/^\/fa(?=\/|$)/, "") || "/";
+          else target = path === "/" ? "/fa/" : "/fa" + path;
+          location.href = target + (location.search || "") + (location.hash || "");
+          return;
+        }
         applyLang(root.getAttribute("lang") === "en" ? "fa" : "en");
       });
     });
