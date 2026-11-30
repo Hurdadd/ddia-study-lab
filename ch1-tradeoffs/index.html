@@ -358,6 +358,12 @@
     </table>
   </div>
 
+  <h3><span class="fa">آن شب چه‌کار می‌کردند؟</span><span class="en">What were they doing that night?</span></h3>
+  <div class="fa"><p>تیم زیرساخت در staging داشت <span class="ltr">pgpool-II</span> را تست می‌کرد تا بار کوئری‌ها را بین چند PostgreSQL پخش کند و فشار روی primary کم شود. برای load test واقعی، ساعت ۱۷:۲۰ یک snapshot تازه از <code dir="ltr">db1</code> گرفته و در staging بالا آورده بودند. همان موقع بار production بالا رفت (بخشی از آن یک job حذف کاربر بود) و replication <code dir="ltr">db2</code> عقب افتاد. چون WAL archiving نداشتند، برای resync باید db2 را از نو می‌ساختند: پاک کردن دایرکتوری و <span class="ltr">pg_basebackup</span>. مهندس به‌جای db2، دستور را روی db1 اجرا کرد.</p></div>
+  <div class="en"><p>The infrastructure team was testing <span class="ltr">pgpool-II</span> in staging to spread query load across several PostgreSQL servers and reduce pressure on the primary. For a realistic load test, they took a fresh snapshot of <code dir="ltr">db1</code> at 17:20 and loaded it into staging. At the same time, production load rose (partly a job deleting a user) and replication on <code dir="ltr">db2</code> fell behind. With no WAL archiving, resyncing meant rebuilding db2 from scratch: wipe the directory and run <span class="ltr">pg_basebackup</span>. The engineer ran the command on db1 instead of db2.</p></div>
+  <h3><span class="fa">چرا این‌قدر بد شد؟</span><span class="en">Why did it get so bad?</span></h3>
+  <p class="bridge"><span class="fa">بکاپ <span class="ltr">pg_dump</span> با نسخهٔ ۹.۲ روی دیتابیس ۹.۶ اجرا می‌شد و خطا می‌داد؛ هشدارهای ایمیل هم به‌خاطر DMARC رد می‌شدند. Azure snapshot برای دیتابیس فعال نبود. پس تنها نسخهٔ سالم، همان snapshot ساعت ۱۷:۲۰ بود: حدود ۶ ساعت داده از دست رفت و بازیابی ۱۸ ساعت طول کشید.</span><span class="en">The <span class="ltr">pg_dump</span> backup ran version 9.2 against a 9.6 database and errored; the alert emails were rejected by DMARC. Azure snapshots were not enabled for the database. The only healthy copy was the 17:20 snapshot: about six hours of data were lost and the restore took 18 hours.</span></p>
+
   <ul class="timeline fa">
     <li><time>۱۷:۲۰</time><p>از <code dir="ltr">db1 (primary)</code> یک snapshot گرفته می‌شود و به staging می‌رود، برای load test دقیق‌تر.</p></li>
     <li><time>۲۳:۳۰</time><p>replication عقب می‌افتد؛ مهندس می‌خواهد <code dir="ltr">db2 (standby)</code> را پاک کند و از db1 بازسازی کند؛ ولی دستور را روی <code dir="ltr">db1 (primary)</code> اجرا می‌کند.</p></li>
