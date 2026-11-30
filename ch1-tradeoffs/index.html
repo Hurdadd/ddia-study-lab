@@ -279,6 +279,8 @@
     <article class="card"><h4>Locks and snapshots</h4><p>A long report transaction holds back vacuum and locks.</p></article>
   </div>
 
+  <div class="decision"><div class="fa"><p><b>چهار دلیل کتاب برای جداسازی:</b> ۱) داده بین دهها سیستم پخش است (<span class="ltr">data silos</span>)؛ ۲) اسکیمای OLTP برای تحلیل مناسب نیست؛ ۳) اسکن سنگین با ترافیک زنده رقابت می‌کند؛ ۴) دسترسی و مجوزها باید جدا شود.</p></div><div class="en"><p><b>The book's four reasons to separate:</b> 1) data is spread across many systems (<span class="ltr">data silos</span>); 2) an OLTP schema does not fit analysis; 3) a heavy scan competes with live traffic; 4) access and permissions need separation.</p></div></div>
+
   <h3><span class="fa">پنج گزینه، پنج قربانی</span><span class="en">Five options, five trade-offs</span></h3>
   <div class="grid-3 fa">
     <article class="card"><span class="tagline">۱</span><h4>replica خواندنی</h4><p><b>مثال:</b> گزارش دیروز روی replica، حتی با ۴۰ ثانیه lag.</p><p><b>چه می‌گیری:</b> ارزانی و جدایی از primary. <b>چه می‌دهی:</b> تازگی و ظرفیت replica زیر اسکن سنگین.</p></article>
@@ -445,6 +447,18 @@
     <div class="fa"><p><b>قاعده:</b> بار spiky و تیم کوچک → cloud؛ بار ثابت و بزرگ → colo یا self-host؛ دادهٔ regulated → region و residency. اگر جواب «هر دو» است، احتمالاً بار را هنوز اندازه نگرفته‌ای.</p></div>
     <div class="en"><p><b>The rule:</b> spiky load and a small team → cloud; steady and large → colo or self-host; regulated data → region and residency. If the answer is "both", you probably have not measured the load.</p></div>
   </div>
+  <h3><span class="fa">ابر در برابر سوپرکامپیوتر</span><span class="en">Cloud versus supercomputing</span></h3>
+  <p class="bridge"><span class="fa">کتاب یک گزینهٔ سوم هم دارد: HPC. سوپرکامپیوتر برای محاسبات علمی دسته‌ای است، با checkpoint/restart، حافظهٔ مشترک و RDMA، و اعتماد بالا بین نودها. ابر برای سرویس آنلاین است: شبکهٔ IP/Ethernet، جداسازی و رمزنگاری، و تحمل خرابی بدون توقف کل کلاستر.</span><span class="en">The book adds a third option: HPC. A supercomputer runs scientific batch jobs with checkpoint/restart, shared memory and RDMA, and high trust between nodes. Cloud runs online services on IP/Ethernet, with isolation and encryption, and tolerates failure without stopping the whole cluster.</span></p>
+  <h3><span class="fa">نمونه‌های self-hosted و cloud-native</span><span class="en">Self-hosted and cloud-native examples</span></h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th><span class="fa">دسته</span><span class="en">Category</span></th><th><span class="fa">self-hosted</span><span class="en">self-hosted</span></th><th><span class="fa">cloud-native</span><span class="en">cloud-native</span></th></tr></thead>
+      <tbody>
+        <tr><td>OLTP</td><td>MySQL, PostgreSQL, MongoDB</td><td>Aurora, Azure SQL Hyperscale, Spanner</td></tr>
+        <tr><td>OLAP</td><td>Teradata, ClickHouse, Spark</td><td>Snowflake, BigQuery, Synapse</td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <section id="machine">
@@ -456,8 +470,8 @@
     <div class="stat"><b>۱ سرور</b><span class="fa">۵۱۲GB RAM + NVMe</span><span class="en">512 GB RAM + NVMe</span></div>
   </div>
   <div class="decision"><div class="fa"><p><b>این عددها چه می‌گویند؟</b> ۱۸۰ میلیون سفارش × ۲۰۰ بایت ≈ ۳۶ گیگابایت؛ یعنی کل سفارش‌ها روی یک لپ‌تاپ هم جا می‌شود. ۵۱۲ گیگ رم یعنی حتی با ایندکس و کش، یک سرور جا می‌دهد. پس تصمیم «یک ماشین یا چند» با اندازه شروع می‌شود، نه با حدس.</p></div><div class="en"><p><b>What do the numbers say?</b> 180 million orders × 200 bytes ≈ 36 GB; the whole order table fits on a laptop. 512 GB of RAM means one server carries it even with indexes and cache. So "one machine or many" starts with a measurement, not a guess.</p></div></div>
-  <div class="fa"><p>۳۶ گیگابایت روی یک سرور امروزی جا می‌شود. پس چرا توزیع؟ توزیع سه چیز می‌خرد: throughput بیشتر از یک جعبه، جدا کردن خرابی، و نزدیکی جغرافیایی. و سه چیز می‌فروشد: partial failure، retry و idempotency، و مشاهده‌پذیری سخت‌تر.</p></div>
-  <div class="en"><p>36 GB fits on a modern server. So why distribute? Distribution buys three things: throughput beyond one box, failure isolation, and geography. It costs three things: partial failure, retries and idempotency, and harder observability.</p></div>
+  <div class="fa"><p>۳۶ گیگابایت روی یک سرور امروزی جا می‌شود؛ کتاب مثال می‌زند به دیتابیس‌های تک‌نودی مثل DuckDB، SQLite و KùzuDB. پس چرا توزیع؟ توزیع سه چیز می‌خرد: throughput بیشتر از یک جعبه، جدا کردن خرابی، و نزدیکی جغرافیایی. و سه چیز می‌فروشد: partial failure، retry و idempotency، و مشاهده‌پذیری سخت‌تر.</p></div>
+  <div class="en"><p>36 GB fits on a modern server; the book points to single-node databases such as DuckDB, SQLite, and KùzuDB. So why distribute? Distribution buys three things: throughput beyond one box, failure isolation, and geography. It costs three things: partial failure, retries and idempotency, and harder observability.</p></div>
 
   <div class="diagram">
     <div class="cap"><b><span class="fa">اول یک ماشین: کِی توزیع کنیم؟</span><span class="en">Single node first: when to distribute</span></b><a class="open" href="diagrams/distribution-decision.html" target="_blank" rel="noopener"><span class="fa">باز کردن ↗</span><span class="en">Open ↗</span></a></div>
@@ -501,6 +515,14 @@
     <article class="card"><h4>Serverless</h4><p>Cold starts, per-call cost, limited state. Example: a heavy report on a function with a time cap; move it to a durable job.</p></article>
     <article class="card"><h4>The rule</h4><p>Start with a monolith; split when ownership, teams, and real scale demand it. Example: an independent team with its own SLO, not a fashion choice.</p></article>
   </div>
+  <div class="grid-2 fa">
+    <article class="card"><h4>SOA و مالکیت</h4><p>هر سرویس یک تیم و دیتابیس خودش؛ دیتابیس مشترک، اسکیمای مشترک را به API تبدیل می‌کند و تغییرش سخت می‌شود.</p></article>
+    <article class="card"><h4>FaaS</h4><p>تابع بدون سرور، خوب برای glue؛ cold start، سقف زمان و state محدود.</p></article>
+  </div>
+  <div class="grid-2 en">
+    <article class="card"><h4>SOA and ownership</h4><p>Each service has one team and its own database; a shared database turns the schema into an API and makes it hard to change.</p></article>
+    <article class="card"><h4>FaaS</h4><p>A serverless function is good glue; it brings cold starts, a time cap, and limited state.</p></article>
+  </div>
 </section>
 
 <section id="society">
@@ -516,6 +538,16 @@
     <p>The report is not neutral. That month-end report decides which city is "profitable", which salesperson gets a bonus, and which customer is labeled "risky".</p>
     <p>If you build the risk score from the data your own decisions produced, the model repeats those decisions and the loop closes. Architecture is not only latency; it is also who pays for a wrong answer.</p>
   </div>
+  <div class="fa"><ul>
+    <li><b>قانون:</b> GDPR از ۲۰۱۸، CCPA و EU AI Act؛ حق حذف داده و محدودیت استفاده.</li>
+    <li><b>اثر اجتماعی:</b> شبکه‌های اجتماعی مصرف خبر و انتخابات را عوض می‌کنند؛ مدل‌ها دربارهٔ وام، بیمه، استخدام و اتهام تصمیم می‌گیرند.</li>
+    <li><b>حق فراموش شدن:</b> با لاگ تغییرناپذیر تضاد دارد؛ tombstone، crypto-shredding یا جدا کردن دادهٔ شخصی.</li>
+  </ul></div>
+  <div class="en"><ul>
+    <li><b>Law:</b> GDPR since 2018, CCPA, and the EU AI Act; the right to erasure and limits on use.</li>
+    <li><b>Social impact:</b> social media shapes news and elections; models decide loans, insurance, hiring, and suspicion.</li>
+    <li><b>Right to be forgotten:</b> it clashes with an immutable log; tombstones, crypto-shredding, or keeping personal data out of the log.</li>
+  </ul></div>
   <p class="pull"><span class="fa">حریم خصوصی، رضایت و حق اعتراض، ضمیمهٔ طراحی نیستند؛ بخشی از طراحی‌اند.</span><span class="en">Privacy, consent, and a right to challenge are part of the design, not an appendix.</span></p>
 </section>
 
