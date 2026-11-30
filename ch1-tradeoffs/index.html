@@ -344,17 +344,29 @@
   <span id="s2"></span>
   <span class="kicker"><span class="fa">لنز ۲ · حقیقت</span><span class="en">Lens 2 · truth</span></span>
   <h2 class="reveal"><span class="secnum"><span class="fa">۳</span><span class="en">3</span></span> <span class="fa">کدام کپی اجازه دارد اشتباه باشد؟</span><span class="en">Which copy may be wrong?</span></h2>
-  <p class="lede-sm"><span class="fa">این بخش با یک حادثهٔ واقعی شروع می‌شود، چون تفاوت «کپی» و «پشتیبان» تا وقتی داده از دست نرفته، انتزاعی به نظر می‌رسد.</span><span class="en">This section starts with a real incident, because the difference between "copy" and "backup" feels abstract until data is gone.</span></p>
+  <p class="lede-sm"><span class="fa">GitLab.com یک سرویس میزبانی کد است. آن شب دو دیتابیس داشت: <code dir="ltr">db1 (primary)</code> که همهٔ نوشتن‌ها روی آن بود و منبع حقیقت بود، و <code dir="ltr">db2 (standby)</code> که کپی داغ برای failover بود. یک snapshot هم ساعت ۱۷:۲۰ از db1 به staging رفته بود.</span><span class="en">GitLab.com is a code-hosting service. That night it had two databases: <code dir="ltr">db1 (primary)</code>, which took every write and was the source of truth, and <code dir="ltr">db2 (standby)</code>, a hot copy kept for failover. A snapshot of db1 had also been copied to staging at 17:20.</span></p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th><span class="fa">نام</span><span class="en">Name</span></th><th><span class="fa">نقش</span><span class="en">Role</span></th><th><span class="fa">وضعیت آخر شب</span><span class="en">State at the end</span></th></tr></thead>
+      <tbody>
+        <tr><td><span class="ltr">db1 (primary)</span></td><td><span class="fa">همهٔ نوشتن‌ها؛ منبع حقیقت</span><span class="en">All writes; source of truth</span></td><td><span class="fa">پاک شد</span><span class="en">Wiped</span></td></tr>
+        <tr><td><span class="ltr">db2 (standby)</span></td><td><span class="fa">کپی داغ برای failover</span><span class="en">Hot copy for failover</span></td><td><span class="fa">پاک شد</span><span class="en">Wiped</span></td></tr>
+        <tr><td><span class="fa">snapshot staging (۱۷:۲۰)</span><span class="en">staging snapshot (17:20)</span></td><td><span class="fa">کپی تست برای load test</span><span class="en">Test copy for a load test</span></td><td><span class="fa">تنها نسخهٔ نجات‌بخش</span><span class="en">The only usable copy</span></td></tr>
+        <tr><td><span class="ltr">pg_dump</span> backup</td><td><span class="fa">بکاپ روزانه در S3</span><span class="en">Daily backup in S3</span></td><td><span class="fa">خالی</span><span class="en">Empty</span></td></tr>
+      </tbody>
+    </table>
+  </div>
 
   <ul class="timeline fa">
-    <li><time>۱۷:۲۰</time><p>یک snapshot از دیتابیس production گرفته می‌شود و به staging می‌رود، برای load test دقیق‌تر.</p></li>
-    <li><time>۲۳:۳۰</time><p>مهندس باید دایرکتوری دادهٔ <code dir="ltr">db2</code> را پاک کند و از primary بسازد؛ دستور روی <code dir="ltr">db1</code> اجرا می‌شود.</p></li>
-    <li><time>۰۰:۰۰</time><p>تغییرات بین ۱۷:۲۰ و ۰۰:۰۰ از دست می‌رود؛ replica هم پاک شده بود و بکاپ <code dir="ltr">pg_dump</code> خالی بود.</p></li>
+    <li><time>۱۷:۲۰</time><p>از <code dir="ltr">db1 (primary)</code> یک snapshot گرفته می‌شود و به staging می‌رود، برای load test دقیق‌تر.</p></li>
+    <li><time>۲۳:۳۰</time><p>replication عقب می‌افتد؛ مهندس می‌خواهد <code dir="ltr">db2 (standby)</code> را پاک کند و از db1 بازسازی کند؛ ولی دستور را روی <code dir="ltr">db1 (primary)</code> اجرا می‌کند.</p></li>
+    <li><time>۰۰:۰۰</time><p>دادهٔ db1 و db2 هر دو رفته؛ بکاپ <code dir="ltr">pg_dump</code> خالی است؛ فقط snapshot ساعت ۱۷:۲۰ مانده.</p></li>
   </ul>
   <ul class="timeline en">
-    <li><time>17:20</time><p>A snapshot of the production database is taken into staging, for a more accurate load test.</p></li>
-    <li><time>23:30</time><p>An engineer needs to wipe <code dir="ltr">db2</code> and rebuild it from the primary; the command runs on <code dir="ltr">db1</code>.</p></li>
-    <li><time>00:00</time><p>Changes between 17:20 and 00:00 are lost; the replica was wiped too, and the <code dir="ltr">pg_dump</code> backups were empty.</p></li>
+    <li><time>17:20</time><p>A snapshot of <code dir="ltr">db1 (primary)</code> is copied to staging, for a more accurate load test.</p></li>
+    <li><time>23:30</time><p>Replication falls behind; the engineer wants to wipe <code dir="ltr">db2 (standby)</code> and rebuild it from db1, but runs the command on <code dir="ltr">db1 (primary)</code>.</p></li>
+    <li><time>00:00</time><p>Both db1 and db2 are gone; the <code dir="ltr">pg_dump</code> backups are empty; only the 17:20 snapshot survives.</p></li>
   </ul>
 
   <div class="stat-row">
@@ -363,6 +375,8 @@
     <div class="stat"><b>۷۰۰</b><span class="fa">حساب</span><span class="en">accounts</span></div>
     <div class="stat"><b>۱۸h</b><span class="fa">بازیابی</span><span class="en">restore</span></div>
   </div>
+
+  <div class="decision"><div class="fa"><p><b>آخرش چه شد؟</b> GitLab با همان snapshot تست بازیابی شد: حدود ۶ ساعت داده از دست رفت و بازیابی ۱۸ ساعت طول کشید. بعد از حادثه backup را قابل‌تست کردند، snapshotها را فعال کردند و runbook نوشتند. درس: کپی‌ای که بازسازی‌اش را تست نکرده‌ای، پشتیبان نیست.</p></div><div class="en"><p><b>How did it end?</b> GitLab restored from that test snapshot: about six hours of data were lost and the restore took 18 hours. Afterward they made backups testable, enabled snapshots, and wrote runbooks. The lesson: a copy whose restore you have not tested is not a backup.</p></div></div>
 
   <p class="pull"><span class="fa">replica یک کپی است که همه چیز را تکرار می‌کند، حتی حذف اشتباهی را. backup یک نقطهٔ بازگشت است.</span><span class="en">A replica is a copy that repeats everything, including the wrong delete. A backup is a point you can return to.</span></p>
 
@@ -403,8 +417,8 @@
     <noscript><p><span class="en">Enable JavaScript to run this local experiment.</span><span class="fa">برای اجرای این آزمایش محلی جاوااسکریپت را فعال کن.</span></p></noscript>
   </section>
 
-  <p class="source">منبع حادثه: <a href="https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/" target="_blank" rel="noopener">GitLab, Postmortem of database outage of January 31</a>.</p>
-  <div class="decision"><div class="fa"><p><b>آخرش چه شد؟</b> GitLab با همان snapshot تست بازیابی شد: حدود ۶ ساعت داده از دست رفت و بازیابی ۱۸ ساعت طول کشید. بعد از حادثه backup را قابل‌تست کردند، snapshotها را فعال کردند و runbook نوشتند. درس: کپی‌ای که بازسازی‌اش را تست نکرده‌ای، پشتیبان نیست.</p></div><div class="en"><p><b>How did it end?</b> GitLab restored from that test snapshot: about six hours of data were lost and the restore took 18 hours. Afterward they made backups testable, enabled snapshots, and wrote runbooks. The lesson: a copy whose restore you have not tested is not a backup.</p></div></div>
+  <p class="source"><span class="fa">منبع حادثه: </span><span class="en">Incident source: </span><a href="https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/" target="_blank" rel="noopener">GitLab, Postmortem of database outage of January 31</a>.</p>
+  
 </section>
 
 <section id="failure">
@@ -476,7 +490,7 @@
   <p class="lede-sm"><span class="fa">حالا که کپی و خرابی را شناختی، سؤال چهارم: اصلاً چند ماشین لازم داری؟ اول عددها را ببین، بعد تصمیم بگیر.</span><span class="en">Now that you know copies and failure, the fourth question: how many machines do you actually need? Look at the numbers first, then decide.</span></p>
   <div class="stat-row">
     <div class="stat"><b>۱۸۰M × ۲۰۰B</b><span class="fa">≈ ۳۶ گیگابایت</span><span class="en">≈ 36 GB</span></div>
-    <div class="stat"><b>۱ سرور</b><span class="fa">۵۱۲GB RAM + NVMe</span><span class="en">512 GB RAM + NVMe</span></div>
+    <div class="stat"><b><span class="fa">۱ سرور</span><span class="en">1 server</span></b><span class="fa">۵۱۲GB RAM + NVMe</span><span class="en">512 GB RAM + NVMe</span></div>
   </div>
   <div class="decision"><div class="fa"><p><b>این عددها چه می‌گویند؟</b> ۱۸۰ میلیون سفارش × ۲۰۰ بایت ≈ ۳۶ گیگابایت؛ یعنی کل سفارش‌ها روی یک لپ‌تاپ هم جا می‌شود. ۵۱۲ گیگ رم یعنی حتی با ایندکس و کش، یک سرور جا می‌دهد. پس تصمیم «یک ماشین یا چند» با اندازه شروع می‌شود، نه با حدس.</p></div><div class="en"><p><b>What do the numbers say?</b> 180 million orders × 200 bytes ≈ 36 GB; the whole order table fits on a laptop. 512 GB of RAM means one server carries it even with indexes and cache. So "one machine or many" starts with a measurement, not a guess.</p></div></div>
   <div class="fa"><p>۳۶ گیگابایت روی یک سرور امروزی جا می‌شود؛ کتاب مثال می‌زند به دیتابیس‌های تک‌نودی مثل DuckDB، SQLite و KùzuDB. پس چرا توزیع؟ توزیع سه چیز می‌خرد: throughput بیشتر از یک جعبه، جدا کردن خرابی، و نزدیکی جغرافیایی. و سه چیز می‌فروشد: partial failure، retry و idempotency، و مشاهده‌پذیری سخت‌تر.</p></div>
@@ -579,7 +593,7 @@
   <h2 class="reveal"><span class="secnum"><span class="fa">۷</span><span class="en">7</span></span> <span class="fa">برگشت به ۳:۱۲</span><span class="en">Back to 3:12</span></h2>
   <div class="fa"><p>برگرد به همان شب. حالا می‌دانی گزارش و چکاوت دو شکل‌اند؛ replica یک کپی است نه backup؛ دیسک cloud یک trade-off است؛ و ۳۶ گیگابایت شاید روی یک ماشین جا شود.</p><p>هیچ‌کدام «بهترین» نیست. فقط می‌دانی چه چیزی را قربانی می‌کنی.</p></div>
   <div class="en"><p>Go back to that night. You now know the report and checkout are two shapes; a replica is a copy, not a backup; the cloud disk is a trade-off; and 36 GB may fit on one machine.</p><p>None of these is best. You just know what you are paying.</p></div>
-  <h3 id="summary">خلاصهٔ فصل: چهار لنز، شش تصمیم</h3>
+  <h3 id="summary"><span class="fa">خلاصهٔ فصل: چهار لنز، شش تصمیم</span><span class="en">Chapter summary: four lenses, six decisions</span></h3>
   <p class="bridge"><span class="fa">اگر فقط یک صفحه از این فصل را بخوانی، همین باشد: چهار سؤال، چهار تصمیم، و شش لحظه که هر کدام یک گزینه داشت.</span><span class="en">If you read one page of this chapter, read this: four questions, four decisions, and six moments that each had a choice.</span></p>
   <div class="table-wrap">
     <table>
