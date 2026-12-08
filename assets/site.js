@@ -4,17 +4,36 @@
   "use strict";
   var root = document.documentElement;
   var LANG_KEY = "ddia-lang", THEME_KEY = "ddia-theme";
+  var DEFAULT_LANGS = ["en", "fa"];
+  var NAMES = { en: "English", fa: "فارسی", vi: "Tiếng Việt",
+                zh: "中文", ar: "العربية", es: "Español", hi: "हिन्दी", pt: "Português" };
 
+  /* A page declares the languages it can show: data-langs="en fa vi". Pages written
+     before this attribute existed keep the original fa/en pair, so nothing changes
+     for them. A static mirror (/fa/, /vi/) declares one language and keeps it. */
+  function langsFor(){
+    var attr = (root.getAttribute("data-langs") || "").split(/[\s,]+/).filter(Boolean);
+    return attr.length ? attr : DEFAULT_LANGS.slice();
+  }
+  function dirFor(lang){
+    var attr = root.getAttribute("data-dir-" + lang);
+    if(attr) return attr;
+    return lang === "fa" || lang === "ar" || lang === "he" || lang === "ur" ? "rtl" : "ltr";
+  }
   function titleFor(lang){
-    return lang === "en" ? root.getAttribute("data-title-en") : root.getAttribute("data-title-fa");
+    return root.getAttribute("data-title-" + lang) || root.getAttribute("data-title-en");
   }
   function applyLang(lang){
     root.setAttribute("lang", lang);
-    root.setAttribute("dir", lang === "en" ? "ltr" : "rtl");
+    root.setAttribute("dir", dirFor(lang));
     var t = titleFor(lang);
     if(t) document.title = t;
     document.querySelectorAll("[data-theme-toggle]").forEach(function(btn){
-      btn.setAttribute("aria-label", lang === "en" ? "Toggle dark mode" : "تغییر حالت روشن و تیره");
+      btn.setAttribute("aria-label", lang === "fa" ? "تغییر حالت روشن و تیره" : "Toggle dark mode");
+    });
+    document.querySelectorAll("[data-lang-toggle]").forEach(function(btn){
+      var names = langsFor().filter(function(l){ return l !== lang; });
+      if(names.length) btn.setAttribute("aria-label", "Language: " + (NAMES[names[0]] || names[0]));
     });
     try{ localStorage.setItem(LANG_KEY, lang); }catch(e){}
   }
@@ -26,10 +45,9 @@
   function init(){
     var savedLang = null, savedTheme = null;
     try{ savedLang = localStorage.getItem(LANG_KEY); savedTheme = localStorage.getItem(THEME_KEY); }catch(e){}
-    var browserFa = false;
+    var browser = [];
     try{
-      var langs = navigator.languages || [navigator.language || ""];
-      browserFa = langs.some(function(l){ return /^fa(-|$)/i.test(l); });
+      browser = (navigator.languages || [navigator.language || ""]).map(function(l){ return String(l).toLowerCase(); });
     }catch(e){}
     /* Pages with a static /fa/ mirror take their language from the URL, so a
        crawler and a reader see the same document. Pages without one keep the
@@ -37,11 +55,20 @@
     var path = location.pathname || "/";
     var onFa = path === "/fa" || path === "/fa/" || path.indexOf("/fa/") === 0;
     var mirrored = root.hasAttribute("data-fa-mirror");
+    var available = langsFor();
+    var declared = root.getAttribute("data-default-lang");
     var lang;
-    if (onFa) lang = "fa";
+    if (available.length === 1) lang = available[0];
+    else if (onFa) lang = "fa";
     else if (mirrored) lang = "en";
-    else lang = savedLang === "fa" ? "fa" : savedLang === "en" ? "en" :
-      (root.getAttribute("data-default-lang") === "fa" || browserFa ? "fa" : "en");
+    else if (savedLang && available.indexOf(savedLang) >= 0) lang = savedLang;
+    else if (declared && available.indexOf(declared) >= 0) lang = declared;
+    else {
+      var matches = available.filter(function(l){
+        return browser.some(function(b){ return b.indexOf(l) === 0; });
+      });
+      lang = matches[0] || available[0];
+    }
     applyLang(lang);
     applyTheme(savedTheme === "dark" ? "dark" : "light");
     document.querySelectorAll("[data-lang-toggle]").forEach(function(btn){
@@ -53,7 +80,9 @@
           location.href = target + (location.search || "") + (location.hash || "");
           return;
         }
-        applyLang(root.getAttribute("lang") === "en" ? "fa" : "en");
+        var list = langsFor();
+        var i = list.indexOf(root.getAttribute("lang"));
+        applyLang(list[(i + 1) % list.length] || list[0]);
       });
     });
     document.querySelectorAll("[data-theme-toggle]").forEach(function(btn){
@@ -113,7 +142,10 @@
     btn.className = "toc-toggle";
     btn.setAttribute("aria-controls", toc.id);
     btn.setAttribute("aria-expanded", "false");
-    btn.innerHTML = '<span class="fa">فهرست مطالب این فصل</span><span class="en">Chapter contents</span><span class="toc-chevron" aria-hidden="true">▾</span>';
+    var tocLabels = { en: "Chapter contents", fa: "فهرست مطالب این فصل", vi: "Mục lục chương này" };
+    btn.innerHTML = langsFor().map(function(l){
+      return '<span class="' + l + '">' + (tocLabels[l] || tocLabels.en) + '</span>';
+    }).join('') + '<span class="toc-chevron" aria-hidden="true">▾</span>';
     toc.parentNode.insertBefore(btn, toc);
     var mq = window.matchMedia("(max-width: 980px)");
     function sync(){

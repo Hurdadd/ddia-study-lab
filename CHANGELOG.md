@@ -2,6 +2,30 @@
 
 ## Unreleased
 
+- Chapter 1 is now generated from `content/ch1-tradeoffs/content.json` plus a template
+  instead of being hand-edited markup. `assets/build_chapter.py --check` rebuilds the page
+  in memory and fails unless it matches the file byte for byte, so the split is provably
+  lossless: 337 bilingual blocks, including the `grid-3 fa`/`grid-3 en` card grids that a
+  naive `class="fa"` scan misses. Text edits go to the JSON, not to the page.
+- Each record can carry a third language with its review status. A machine draft is
+  marked `vi_status: "machine"` and rendered with a visible "not reviewed" note; only a
+  native speaker sets `reviewed`. Chapter 1 carries a Vietnamese draft of its opening
+  (47 of 337 blocks) as the first real test of that path.
+- `--lang` renders a single-language page for a static tree. Untranslated blocks fall
+  back to English, marked `data-fallback="1"`, and internal links are rewritten to the
+  canonical page when a language does not have one. Verified locally at
+  `/vi/ch1-tradeoffs/`: `lang="vi"`, LTR, Vietnamese title and description, no Persian
+  text left on the page.
+- `assets/site.js` now reads the language list from `data-langs` (with a per-page
+  `data-default-lang` and `data-dir-<lang>`), keeps a saved language only when the page
+  offers it, and picks the browser's language when it can. Pages without the attribute
+  keep the original `en fa` behaviour, so the other thirteen chapters are unchanged.
+- `assets/ddia.css` gained the one-time `.lang-note` bar used by a partially translated
+  page.
+- The extractor also accepts a *single-language* block (a `class="fa"` element with no
+  English twin) and reports it, because chapters 2–14 ship Persian-only blocks today.
+  `--stats` lists them, so the gap is visible instead of being mistaken for a translation.
+
 - The scheduled star refresh is now idempotent: `stars.json`, the chart JSON, the badge and
   the SVG are left byte-identical when the list has not moved, and the chart ends at the
   newest star rather than at "now". A half-hourly run that finds nothing new therefore

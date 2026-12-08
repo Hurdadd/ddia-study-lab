@@ -8,6 +8,47 @@ JSON ledgers, then `python3 assets/check_final_project.py` and
 `python3 assets/structcheck.py index.html final-project/index.html`.
 Run `python3 assets/build_site.py` to create the isolated `public/` export.
 
+## Chapter content pipeline
+
+A chapter page keeps both languages in one file, so the toggle needs no fetch and no
+backend. `assets/build_chapter.py` splits that page into text and layout:
+
+    content/ch<N>-<slug>/content.json    one record per bilingual block
+    content/ch<N>-<slug>/template.html   the page with {{b001}} where each block was
+
+The split is lossless: `--check` rebuilds the page in memory and fails unless the bytes
+match the file on disk, so the first migration of a chapter changes nothing a reader sees.
+
+    python3 assets/build_chapter.py ch1-tradeoffs --extract    # first time only
+    python3 assets/build_chapter.py ch1-tradeoffs --check      # gate after any text edit
+    python3 assets/build_chapter.py ch1-tradeoffs --build      # render the page
+    python3 assets/build_chapter.py ch1-tradeoffs --stats      # translation coverage
+
+A block is two adjacent siblings whose class lists differ only by the language token:
+`<span class="fa">…</span><span class="en">…</span>`, but also `<div class="grid-3 fa">`
+next to `<div class="grid-3 en">`, which wraps a whole card grid. A translated element
+with *no* twin is kept as a single-language record and listed, because chapters 2–14 carry
+Persian-only blocks today; the tool reports them instead of pretending they are translated.
+
+Edit text in `content.json`, never in the rendered page. A record can carry further
+languages next to `fa` and `en`, and the status says who verified them:
+
+    "b042": {"section": "s3-payment", "tag": "span", "order": ["fa", "en"], "sep": "",
+             "classes": {"fa": "fa", "en": "en"}, "fa": "…", "en": "…",
+             "vi": "…", "vi_status": "machine"}
+
+`machine` means a draft nobody has reviewed; only a native speaker sets `reviewed`.
+`--lang` renders a single-language page for a static tree, with English for blocks that
+language does not have yet and a visible note from the `notices` field:
+
+    python3 assets/build_site.py
+    python3 assets/build_chapter.py ch1-tradeoffs --build --lang vi \
+        --out public/vi/ch1-tradeoffs/index.html
+
+`assets/site.js` reads `data-langs` from the page and falls back to the `en fa` pair when
+a page does not declare one, so chapters that have not been migrated behave exactly as
+before.
+
 ## Glossary
 
 `assets/glossary.json` is the single source of truth for the technical terms. Each
