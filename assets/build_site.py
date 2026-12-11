@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a static allowlisted deployment, never copy workspace metadata."""
 from pathlib import Path
-import shutil,sys
+import os,shutil,sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 ROOT=Path(__file__).resolve().parent.parent
 OUT=ROOT/'public'
@@ -45,10 +45,27 @@ def inject_web_analytics(output_dir: Path) -> int:
   count += 1
  return count
 
-tracked_pages = inject_web_analytics(OUT)
-if tracked_pages == 0:
- raise RuntimeError('No HTML pages were instrumented for Web Analytics')
-print(f'Injected Vercel Web Analytics into {tracked_pages} HTML pages')
+if os.environ.get('ENABLE_VERCEL_ANALYTICS') == '1':
+ tracked_pages = inject_web_analytics(OUT)
+ if tracked_pages == 0:
+  raise RuntimeError('No HTML pages were instrumented for Web Analytics')
+ print(f'Injected Vercel Web Analytics into {tracked_pages} HTML pages')
+else:
+ print('Vercel Web Analytics injection skipped (set ENABLE_VERCEL_ANALYTICS=1 to enable)')
+
+# Cloudflare Pages routing/header files, generated into the export root.
+# Other static hosts ignore these; docs/HOSTING.md tracks the host switch.
+(OUT/'_redirects').write_text(
+ '/star https://github.com/Hurdadd/ddia-study-lab 302\n'
+ '/stargazers https://github.com/Hurdadd/ddia-study-lab?tab=stargazers 302\n'
+ '/ch1-tradeoffs/full.html /ch1-tradeoffs/ 301\n'
+ '/ch1-tradeoffs/redesign.html /ch1-tradeoffs/ 301\n',
+ encoding='utf-8')
+(OUT/'_headers').write_text(
+ '/*\n'
+ '  X-Content-Type-Options: nosniff\n'
+ '  Referrer-Policy: strict-origin-when-cross-origin\n',
+ encoding='utf-8')
 assert not list(OUT.rglob('.env*'))
 assert not (OUT/'PRODUCT.md').exists()
 assert not (OUT/'HANDOFF_EXERCISE_SOLUTIONS_FA.md').exists()
